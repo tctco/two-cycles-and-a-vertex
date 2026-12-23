@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\iq}{\alpha_{\omega}}
+\title{Two Cycles and a Vertex: A Counterexample to the Half-Size Bound for 2-Degenerate Graphs}
+\author{GPT (ChatGPT, OpenAI)$^{\dagger}$, Zihan Zhang$^{*}$, and Cheng Tang$^{*}$\\[4pt]
+\small Department of Nuclear Medicine, Union Hospital, Tongji Medical College,\\
+\small Huazhong University of Science and Technology, Wuhan 430022, China\\[3pt]
+\small $^{*}$Co-correspondence: \href{mailto:U202010327@hust.edu.cn}{U202010327@hust.edu.cn}; \href{mailto:chengtang@hust.edu.cn}{chengtang@hust.edu.cn}\\[5pt]
+\small $^{\dagger}$\textit{AI research contributor (not a human author)}}
+\date{23 December 2026 --- working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+An indeque set in a graph is a set of vertices whose induced subgraph is a disjoint union of cliques. Motivated by the sharp half-size bound for series--parallel graphs, Bickle asked whether every 2-degenerate graph admits an indeque set containing at least half its vertices. We give a negative answer by constructing a connected graph on nine vertices whose largest indeque set has size four. Its structure consists of two induced four-cycles, one additional vertex, and one edge between the cycles. The proof is elementary and does not require a computer. Exhaustive enumeration establishes that no smaller counterexample exists. Moreover, connected graphs of arbitrary order divisible by nine can be constructed with indeque ratio exactly $4/9$.
+\end{abstract}
+
+\section{Introduction}
+Imagine cleaning up a network by discarding vertices until the remaining network decomposes into noninteracting groups, each of which is internally complete. How many vertices must be discarded? In graph-theoretic terms, the problem is to find a largest induced subgraph that is a disjoint union of cliques. Such a vertex set is called an \emph{indeque set} \cite{biro,bickle}. The complementary optimization problem is known as Cluster Vertex Deletion \cite{ertem}.
+
+Throughout the note, all graphs are finite, simple, and undirected. For a graph $G$, write
+\[
+\iq(G)=\max\{|S|: S\subseteq V(G),\ G[S]\text{ is a disjoint union of cliques}\}.
+\]
+A graph is a disjoint union of cliques if and only if it has no induced path on three vertices (an induced $P_3$). Indeed, a connected noncomplete component contains two nonadjacent vertices, and the first three vertices of a shortest path between them form an induced $P_3$.
+
+One might expect sparse graphs to contain particularly large indeque sets. Bir\'{o}, Collado and Zamora \cite{biro} investigated this parameter for planar graphs and several subclasses. Bickle \cite[Problem~4.12]{bickle} asked whether the following extension of the half-size bound holds:
+\begin{quote}
+Does every 2-degenerate graph $G$ satisfy $\iq(G)\geq |V(G)|/2$?
+\end{quote}
+A graph is \emph{2-degenerate} if every nonempty subgraph has a vertex of degree at most two. Equivalently, its vertices admit an ordering in which each vertex has at most two earlier neighbors. This condition is weaker than being a partial 2-tree. The half-size bound has been established for $K_4$-minor-free graphs, equivalently graphs of treewidth at most two, by Xiao and Ye \cite{xiao}; Bickle also gives a proof for partial 2-trees \cite{bickle}. The construction below shows that allowing arbitrary 2-degenerate graphs changes the answer.
+
+\section{A nine-vertex counterexample}
+\begin{theorem}\label{thm:counter}
+There exists a connected 2-degenerate graph $H$ on nine vertices with $\iq(H)=4$.
+\end{theorem}
+\begin{proof}
+Let $H$ have vertex set $\{0,1,\ldots,8\}$. Begin with two disjoint four-cycles
+\[
+A: 4-5-7-6-4,\qquad B: 1-2-3-8-1.
+\]
+Join vertex $0$ to $1,2,3,5,6$, and add the edge $\{2,4\}$. There are no other edges. Figure~\ref{fig:graph} shows this 14-edge graph.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}, v/.style={circle,draw=black,fill=white,minimum size=6.7mm,inner sep=0pt}, cycle/.style={very thick}, spoke/.style={thick,blue!55!black}, bridge/.style={very thick,red!65!black}]
+\node[v] (z) at (0,0) {$0$};
+\node[v] (a4) at (-3.4,0) {$4$};
+\node[v] (a5) at (-2.1,1.2) {$5$};
+\node[v] (a7) at (-1.0,0) {$7$};
+\node[v] (a6) at (-2.1,-1.2) {$6$};
+\node[v] (b2) at (1.7,0) {$2$};
+\node[v] (b1) at (2.8,1.2) {$1$};
+\node[v] (b8) at (4.0,0) {$8$};
+\node[v] (b3) at (2.8,-1.2) {$3$};
+\draw[cycle] (a4)--(a5)--(a7)--(a6)--(a4);
+\draw[cycle] (b1)--(b2)--(b3)--(b8)--(b1);
+\draw[spoke] (z)--(a5) (z)--(a6) (z)--(b1) (z)--(b2) (z)--(b3);
+\draw[bridge] (a4) to[out=120,in=180] (-2.7,2.05) -- (0.65,2.05) to[out=0,in=90] (b2);
+\node at (-2.2,-1.8) {Cycle $A$};
+\node at (2.8,-1.8) {Cycle $B$};
+\end{tikzpicture}
+\caption{The graph $H$. Black edges form the two four-cycles, blue edges are incident to vertex $0$, and the red edge joins the cycles. Edge crossings do not represent vertices.}
+\label{fig:graph}
+\end{figure}
+
+The ordering $0,1,\ldots,8$ has at most two earlier neighbors per vertex, as witnessed by the lists
+\[
+\begin{array}{c|ccccccccc}
+v &0&1&2&3&4&5&6&7&8\\ \hline
+N(v)\cap\{0,\dots,v-1\}
+&\varnothing&\{0\}&\{0,1\}&\{0,2\}&\{2\}&\{0,4\}&\{0,4\}&\{5,6\}&\{1,3\}.
+\end{array}
+\]
+Hence $H$ is 2-degenerate. It is connected by construction.
+
+Any three vertices of an induced four-cycle form an induced $P_3$, so an indeque set meets each of $A$ and $B$ in at most two vertices. If an indeque set $S$ has size five, it must contain vertex $0$ and exactly two vertices from each cycle.
+
+Consider which pairs of vertices in a cycle can coexist with $0$ without forming an induced $P_3$. In $A$, the only allowed pair is $\{4,7\}$: the other five pairs induce a path together with $0$. In $B$, the allowed pairs are $\{1,2\}$, $\{2,3\}$, and $\{2,8\}$. Each contains vertex $2$; the remaining three pairs induce a path together with $0$. Thus any such $S$ would contain $0,2,4$. But $02,24\in E(H)$ while $04\notin E(H)$, so these three vertices form an induced $P_3$, a contradiction.
+
+Therefore $\iq(H)\leq4$. Equality holds since $\{1,2,5,6\}$ induces one edge and two isolated vertices.
+\end{proof}
+
+\section{Minimal order and arbitrarily large examples}
+\begin{proposition}\label{prop:min}
+The minimum order of a 2-degenerate graph violating the half-size bound is nine.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:counter} gives the upper bound. It suffices to check orders $1,3,5,7$: if every graph of odd order $2k-1$ satisfies the assertion, any 2-degenerate graph of order $2k$ has an induced subgraph of order $2k-1$, and hence an indeque set of size at least $\lceil(2k-1)/2\rceil=k$.
+
+For each of the four odd orders, we enumerate all graphs on $\{0,\ldots,n-1\}$ in which each vertex $i$ has at most two neighbors with smaller label. Every 2-degenerate graph admits such a labeling, so this enumeration is exhaustive up to relabeling, although it can list several isomorphic graphs. The number of generated graphs is
+\[
+M_n=\prod_{i=0}^{n-1}\left(1+i+\binom{i}{2}\right).
+\]
+For each graph we test every subset of size $\lceil n/2\rceil$ until an induced-$P_3$-free subset is found. A graph fails precisely when every subset of that size contains a triple inducing exactly two edges. The complete counts are:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & Graphs in the fixed ordering & Failures\\
+\midrule
+1 & 1 & 0\\
+3 & 8 & 0\\
+5 & 616 & 0\\
+7 & 216,832 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying Python program implements this check using only the standard library. Thus the exclusion of smaller orders is computer-assisted, whereas the counterexample itself is established by the preceding elementary proof.
+\end{proof}
+
+\begin{corollary}
+For every positive integer $t$, there is a connected 2-degenerate graph $H_t$ on $9t$ vertices with $\iq(H_t)=4t$.
+\end{corollary}
+\begin{proof}
+Take $t$ disjoint copies of $H$, and join the copies of vertex $0$ consecutively by $t-1$ edges to form a path. Remove the other eight vertices in reverse numerical order within each copy. Each removed vertex has at most two remaining neighbors. The remaining graph is a path, so the whole graph is 2-degenerate. It is connected.
+
+The restriction of any indeque set of $H_t$ to a copy of $H$ is an indeque set in that copy and contains at most four vertices. Hence $\iq(H_t)\leq4t$. Conversely, use the four-vertex witness $\{1,2,5,6\}$ in every copy. None of these witnesses meets the added edges, so their union is an indeque set of size $4t$.
+\end{proof}
+
+\section{What lower bound remains possible?}
+The counterexample gives an upper bound on the best possible universal proportion for 2-degenerate graphs, rather than determining that proportion. Let
+\[
+c_2=\inf_{G\ne\varnothing,\ G\text{ 2-degenerate}}\frac{\iq(G)}{|V(G)|}.
+\]
+An elementary lower bound is $c_2\geq2/5$. For completeness, take a degeneracy ordering and partition the vertices into sets $I$ and $F$ greedily. Put a vertex into $I$ if it has no earlier neighbor in $I$, and into $F$ otherwise. Then $I$ is independent and each vertex in $F$ has at most one earlier neighbor there. Consequently $G[F]$ is a forest. The sharp lower bound for forests is $\iq(G[F])\geq 2|F|/3$ \cite{biro}. Since $|I|+|F|=|V(G)|$, it follows that
+\[
+\iq(G)\geq \max\{|I|,2|F|/3\}\geq 2|V(G)|/5.
+\]
+Together with the connected family above this yields
+\[
+\boxed{\frac25\leq c_2\leq\frac49.}
+\]
+Determining $c_2$ exactly is a natural direction for further work. In particular, the construction does not prove that the upper bound $4/9$ is optimal.
+
+\medskip
+\noindent\textbf{Reproducibility.} The file \texttt{verify.py} checks the 14-edge graph and performs the exhaustive minimum-order verification. No external libraries are needed.
+
+\section*{Disclosure of AI assistance}
+ChatGPT (OpenAI) was used to screen mathematical literature, search for and construct the counterexample, develop the proof, implement exhaustive verification, and draft the manuscript. The precise underlying GPT model identifier was not exposed in the assistant interface. The human authors are responsible for independently checking the mathematical arguments, computational results and references before public dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{biro}
+C. Bir\'{o}, G. Collado, and O. Zamora,
+Packing independent cliques into planar graphs,
+\emph{Theory and Applications of Graphs} 12(2) (2025), Article 3.
+\href{https://doi.org/10.20429/tag.2025.120203}{doi:10.20429/tag.2025.120203}.
+
+\bibitem{bickle}
+A. Bickle,
+\emph{Independent Sets of Cliques in Graphs},
+preprint dated October 16, 2025, Problem 4.12.
+\href{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}{Author's manuscript}.
+
+\bibitem{ertem}
+Z. Ertem, E. Lykhovyd, Y. Wang, and S. Butenko,
+The maximum independent union of cliques problem: complexity and exact approaches,
+\emph{Journal of Global Optimization} 76 (2020), 545--562.
+\href{https://doi.org/10.1007/s10898-018-0694-2}{doi:10.1007/s10898-018-0694-2}.
+ 
+\bibitem{xiao}
+B. Xiao and D. Ye,
+Packing Independent Cliques in $K_4$-minor-free Graphs,
+arXiv:2512.18090 (2025).
+\href{https://arxiv.org/abs/2512.18090}{arXiv:2512.18090}.
+\end{thebibliography}
+\end{document}
