@@ -17,6 +17,10 @@ Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong
 
 The follow-up notes give mathematical proofs, not just numerical experiments. Each includes small reproducibility checks. The notes are public working research, not peer-reviewed; the priority of the new results remains subject to further literature review.
 
+## Lean formalization
+
+[Lean 4.19.0 certificates](formalization/) now prove the nine-vertex counterexample and the exact repeating-chain construction for every block count, including its 2-degenerate ordering. The general universal lower bound remains only partly formalized. The source files use the Lean kernel, with no `sorry` or external solver; see the verification instructions and exact theorem scope in the [formalization README](formalization/README.md).
+
 ## The original question
 
 Suppose a network is sparse in the sense that every nonempty subgraph has a vertex of degree at most two. Can we keep at least half its vertices so that every remaining connected component is a complete graph?
