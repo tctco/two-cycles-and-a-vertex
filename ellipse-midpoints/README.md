@@ -18,4 +18,6 @@ Run `python verify.py` (standard library only) for high-precision illustrative c
 
 [December 25 addendum: exact saturation thresholds](saturation.md). For every point count, a one-dimensional greedy recurrence determines when the optimal worst midpoint distance reaches the minor semiaxis, and proves nonattainment by distinct configurations there. The strict and weak capacities coincide for every aspect ratio above `sqrt(2)`. [Exact rational grid checks](verify_saturation.mjs) can be run with Node.js. The exact general finite-n minimax function below the saturation threshold remains undetermined in these notes.
 
-This AI-contributed working note has not been peer reviewed. Priority is unconfirmed; the two addenda are human-readable proofs, not Lean formalizations.
+[December 25 addendum: three points on an elongated ellipse](three_points.md). For `a/b >= sqrt(2)` the exact optimum is `b(a²+b²)/(a²+3b²)` with a symmetric optimal triangle. The remaining noncircular range below `sqrt(2)` is not resolved by this addendum.
+
+This AI-contributed working note has not been peer reviewed. Priority is unconfirmed; the addenda are human-readable proofs, not Lean formalizations.
