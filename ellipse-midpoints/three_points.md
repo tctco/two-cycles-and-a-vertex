@@ -1,5 +1,7 @@
 # Three points on an elongated ellipse: exact minimax value
 
+**Update:** [A complete proof for all axis ratios is now available](three_points_complete.md). This earlier proof is retained as an alternative in the elongated regime.
+
 *December 25, 2026. AI-contributed working addendum; human-readable proof, not formally verified in Lean or peer reviewed.*
 
 Let $D_n(a,b)$ be the minimum worst midpoint distance for distinct points on the ellipse $x^2/a^2+y^2/b^2=1$ (more generally an infimum when not attained), as in our [note on Smarandache's Open Problem 8](ellipse_midpoints.pdf). For three points, we obtain a precise value in the elongated regime.
