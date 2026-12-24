@@ -1,0 +1,17 @@
+# A Critical Aspect Ratio for Chord Midpoints on an Ellipse
+
+Pick distinct points on an ellipse and connect every pair. How near the center can you keep every chord midpoint?
+
+[Read the working note (PDF)](ellipse_midpoints.pdf) · [LaTeX source](ellipse_midpoints.tex)
+
+Inspired by [Smarandache's Open Problem 8](https://arxiv.org/pdf/1003.2153#page=10), we prove:
+
+- If the aspect ratio `a/b` is at most `sqrt(2)`, there are arbitrarily large finite sets of distinct ellipse points whose pairwise midpoints are all strictly closer than the short semiaxis length `b` to the center.
+- Above `sqrt(2)`, the largest such set is finite. Writing `epsilon = (a/b)^2 - 2`, the maximum count for either the strict or weak constraint is `4 log_3(ln(1/epsilon)) + O(1)` as epsilon decreases to zero.
+- For sufficiently many points above the critical ratio, the optimal worst midpoint distance is an **unattained infimum**, not a minimum. The critical ratios converge to sqrt(2) at a doubly exponential rate.
+
+The key is a cubic recurrence for angular coordinates near the short-axis poles. Four one-sided arcs contribute equally. The proof is elementary and does not rely on computation.
+
+Run `python verify.py` (standard library only) for high-precision illustrative constructions. These checks are not a certification of exact finite capacities.
+
+This AI-contributed working note has not been peer reviewed. Priority is unconfirmed; exact finite-n minimax values are not determined.

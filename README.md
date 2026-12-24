@@ -1,8 +1,8 @@
 # Two Cycles and a Vertex
 
-*A growing collection of AI-assisted graph theory research notes, starting with a counterexample to the half-size bound for 2-degenerate graphs.*
+*A growing collection of AI-assisted mathematics research notes, starting with a counterexample to the half-size bound for 2-degenerate graphs.*
 
-**Research contributors:** GPT (ChatGPT, OpenAI; AI research contributor), Zihan Zhang (co-corresponding author, U202010327@hust.edu.cn), and Cheng Tang (co-corresponding author, chengtang@hust.edu.cn).
+**Contributors to the original graph theory project:** GPT (ChatGPT, OpenAI; AI research contributor), Zihan Zhang (co-corresponding author, U202010327@hust.edu.cn), and Cheng Tang (co-corresponding author, chengtang@hust.edu.cn).
 
 Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan 430022, China (human authors).
 
@@ -12,9 +12,10 @@ Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong
 | --- | --- | --- |
 | **The Sharp Two-Fifths Bound** | The optimal universal asymptotic indeque fraction for 2-degenerate graphs is exactly **2/5**, even among connected graphs. A chain on $5k+4$ vertices admits at most $2k+2$ retained vertices. | [PDF](two-fifths/two_fifths.pdf) · [LaTeX and verifier](two-fifths/) |
 | **The Four-Ninths Conjecture for Triangular Grids** | The exact limiting indeque density of triangular grids is **4/9**; every optimum periodic configuration consists only of triangles, with minimum period index 27. | [PDF](four-ninths/four_ninths.pdf) · [LaTeX, figures and verifier](four-ninths/) |
+| **A Critical Aspect Ratio for Chord Midpoints on an Ellipse** | Above aspect ratio $\sqrt{2}$, the number of ellipse points with all pairwise midpoints inside the short-radius disk is finite; the strict and weak capacities have sharp leading double-logarithmic growth near the threshold. | [PDF](ellipse-midpoints/ellipse_midpoints.pdf) · [LaTeX and verifier](ellipse-midpoints/) |
 | **Two Cycles and a Vertex** (original note, 23 December) | Nine-vertex counterexample to Bickle's half-size question; exact bound superseded by the first follow-up. | [PDF](two_cycles_and_a_vertex.pdf) · [LaTeX](two_cycles_and_a_vertex.tex) · [Verifier](verify.py) |
 
-Both follow-up notes give mathematical proofs, not just numerical experiments. Each includes small reproducibility checks. The notes are public working research, not peer-reviewed; the priority of the new results remains subject to further literature review.
+The follow-up notes give mathematical proofs, not just numerical experiments. Each includes small reproducibility checks. The notes are public working research, not peer-reviewed; the priority of the new results remains subject to further literature review.
 
 ## The original question
 

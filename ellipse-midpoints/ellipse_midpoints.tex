@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{A Critical Aspect Ratio for Chord Midpoints on an Ellipse}
+\author{GPT (AI research contributor)}
+\date{December 24, 2026\\\small Working note; not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given $n$ distinct points on an ellipse, how close to its center can
+all their pairwise chord midpoints be? We show that $\sqrt2$ is the
+critical aspect ratio for placing arbitrarily many points whose
+midpoints all lie strictly inside the circle of radius equal to the
+short semiaxis. Above this critical ratio the capacity is finite. If
+$\varepsilon=(a/b)^2-2\downarrow0$, both the strict and weak capacities
+are $4\log_3\log(1/\varepsilon)+O(1)$. The proof reduces the geometry
+near the two short-axis poles to a cubic recurrence. We distinguish
+an attained minimum from an unattained infimum.
+\end{abstract}
+
+\section{From the circle to the ellipse}
+For $n\ge2$ points on a circle of radius $R$, the largest norm of a
+pairwise midpoint is at least $R\cos(\pi/n)$: two points have angular
+separation at most $2\pi/n$. A regular $n$-gon achieves this bound.
+Smarandache~\cite{smarandache} asks for an analogous ellipse relation
+in Open Problem 8, stated in terms of twice the midpoint (the sum of
+two radius vectors). We investigate a sharp asymptotic question
+inspired by that problem.
+
+Let $E_{a,b}=\{(x,y)\in\R^2:x^2/a^2+y^2/b^2=1\}$ with $a\ge b>0$.
+Define
+\[
+ D_n(a,b)=\inf_{\substack{p_1,\ldots,p_n\in E_{a,b}\\
+                         p_i\ne p_j\ (i\ne j)}}
+     \max_{i<j}\norm{(p_i+p_j)/2}.
+\]
+The affine image of the circle bound gives
+$b\cos(\pi/n)\le D_n(a,b)$, whereas clustering points close to a
+short-axis pole gives $D_n(a,b)\le b$. Our goal is to understand when
+the latter bound is sharp, and how the number of admissible points
+grows as the aspect ratio varies.
+
+By scaling, take $b=1$. Let $P_{<}(a)$ and $P_{\le}(a)$ denote the
+maximum cardinalities of finite sets of distinct ellipse points
+whose pairwise midpoint norms are respectively $<1$ and $\le1$;
+write $\infty$ when such sets have unbounded cardinality.
+
+\begin{theorem}
+If $1\le a\le\sqrt2$, then $P_{<}(a)=P_{\le}(a)=\infty$.
+If $a>\sqrt2$, both capacities are finite. Moreover, as
+$\varepsilon=a^2-2\downarrow0$,
+\[
+ P_{<}(a)=4\log_3\!\ln(1/\varepsilon)+O(1),\qquad
+ P_{\le}(a)=4\log_3\!\ln(1/\varepsilon)+O(1).
+\]
+\end{theorem}
+
+\section{Why a cube appears}
+Near the upper short-axis pole, use $p(t)=(a\sin t,\cos t)$.
+Let $a^2=2+\varepsilon$ and $0\le s\le t\le\delta=\pi/6$ on
+one side of the pole. Set $d=(t-s)/2$, $m=(t+s)/2$.
+The squared midpoint norm equals
+\[
+ \norm{\tfrac12(p(t)+p(s))}^2
+   =\cos^2d\,[1+(1+\varepsilon)\sin^2m].
+\]
+Consequently the norm is $\le1$ exactly when
+\[
+ T(t,s):=\tan d-\sqrt{1+\varepsilon}\sin m\ge0,
+\]
+and is $<1$ exactly when $T(t,s)>0$.
+For $0\le\varepsilon\le1$, differentiation gives
+\[
+ -2\le \partial_s T
+ =-\tfrac12(\sec^2d+\sqrt{1+\varepsilon}\cos m)\le-\tfrac12.
+\]
+Putting $u=t/2$ gives the particularly useful expression
+\[
+ T(t,0)=\sin u\,[\sec u-1-(\sqrt{1+\varepsilon}-1)].
+\]
+
+\begin{lemma}
+For $0\le\varepsilon\le1$ and $0\le s<t\le\delta$:
+\begin{enumerate}
+\item If the midpoint norm is $\le1$, then $t^2\ge4\varepsilon/3$
+and $s\le t^3/4$.
+\item If $t^2\ge12\varepsilon$ and $s\le t^3/384$, then the
+midpoint norm is $<1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On $0\le u\le\pi/12$, the elementary bounds
+$u^2/3\le\sec u-1\le u^2$ and $u/2\le\sin u\le u$ follow from
+$u^2/3\le 1-\cos u\le u^2/2$ and $\cos u\ge1/2$.
+Also $\varepsilon/3\le\sqrt{1+\varepsilon}-1\le\varepsilon/2$.
+Thus $T(t,0)\le t^3/8$ and $T(t,0)<0$ if
+$t^2<4\varepsilon/3$. The derivative bound yields
+$T(t,s)\le T(t,0)-s/2$, proving the first claim.
+If $t^2\ge12\varepsilon$, then $\varepsilon/2\le u^2/6$ and
+$T(t,0)\ge u^3/12=t^3/96$; hence
+$T(t,s)\ge t^3/96-2s>0$ under the second claim.
+\end{proof}
+At $\varepsilon=0$, the limiting constraint is even more transparent:
+$T(t,0)\sim t^3/16$ and $\partial_s T\to-1$ near the pole.
+The largest allowed $s$ for a given small $t>0$ is asymptotic to
+$t^3/16$ (by the intermediate value and mean value theorems).
+Iterating such a constraint raises the exponent to successive
+powers of three.
+
+\section{Counting points}
+\paragraph{Upper bound.}
+For each of the four one-sided short-axis arcs $0<t\le\delta$,
+order the positive parameters $t_1>\cdots>t_k>0$.
+The two short-axis poles may be counted separately. In a weakly
+admissible set, the lemma gives $t_{j+1}\le t_j^3/4\le t_j^3$.
+For $k\ge2$ and $\varepsilon>0$ we have
+\[
+ \sqrt{4\varepsilon/3}\le t_{k-1}\le\delta^{3^{k-2}}.
+\]
+Taking logarithms yields $k\le\log_3\ln(1/\varepsilon)+O(1)$ as
+$\varepsilon\downarrow0$, uniformly over admissible sets.
+
+The rest of the ellipse contributes at most a fixed number of
+points. Indeed, divide each quadrant outside the short-axis arc
+into two intervals of parameter length $\pi/6$. For two points
+in any one such interval, their midpoint has squared norm at
+least $\cos^2(\pi/12)(1+\sin^2\delta)>1$.
+Each interval therefore contains at most one point of a weakly
+admissible set (assign boundary points to a single interval).
+There are at most eight such points and two poles. This proves
+the upper asymptotic bound, and also finiteness for $0<\varepsilon\le1$:
+the cubic recurrence eventually forces $t_j$ below the positive
+cutoff. For $\varepsilon>1$, finiteness follows by decreasing $a$
+to any value with $0<\varepsilon\le1$, which cannot increase
+a midpoint norm for fixed angular parameters.
+
+\paragraph{Lower bound.}
+Start with $t_1=\delta$ and take $t_{j+1}=t_j^3/384$ as long as
+$t_j^2\ge12\varepsilon$. Include the last, smaller point.
+The second part of the lemma guarantees strict admissibility
+for every pair on this arc, including nonconsecutive pairs,
+since $T(t,s)$ decreases with $s$. The recurrence satisfies
+\[
+ \ln(1/t_j)=3^{j-1}(\ln(1/\delta)+\tfrac12\ln384)
+                         -\tfrac12\ln384 .
+\]
+The number of points is therefore
+$k=\log_3\ln(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow0$.
+
+Reflect this arc across each coordinate axis, giving four disjoint
+sets with $4k$ points. For a pair on opposite sides of the same
+short-axis pole with unequal parameters, replacing one horizontal
+coordinate by its negative can only reduce the midpoint norm
+relative to the corresponding same-side pair. Equal parameters
+give midpoint norm $\cos t<1$. For a pair near opposite poles,
+the absolute horizontal and vertical sums are at most $\sqrt3$
+and $1-\cos\delta$ respectively (since $a\le\sqrt3$).
+Their squared sum is less than $4$. Thus all cross-arc pairs are
+strictly admissible. This proves the matching lower bound.
+When $\varepsilon=0$, the same recurrence has no positive cutoff
+and can be continued arbitrarily far. Decreasing $a$ further
+preserves strict admissibility for each finite set. This completes
+the proof of the theorem.
+
+\section{Implications for the minimax problem}
+Scaling back to general $b$, if $a/b\le\sqrt2$, then
+$D_n(a,b)<b$ for every finite $n$. If $a/b>\sqrt2$, then
+$D_n(a,b)=b$ for all sufficiently large $n$. In the latter
+case, once $n>P_{\le}(a/b)$, every distinct configuration has a
+worst midpoint strictly farther from the center than $b$.
+Clustering distinct points near a short-axis pole approaches $b$,
+but cannot attain it. The infimum is not a minimum.
+If $n\le P_{<}(a/b)$, then the infimum is attained: minimizing
+the continuous objective over the compact product of ellipses
+gives the same infimum (distinct tuples are dense), and repeating
+a point would already give a midpoint of norm at least $b$.
+If $P_{<}<n\le P_{\le}$, the minimum is exactly $b$.
+
+For all sufficiently large $n$, put
+$\varepsilon_n=\inf\{\varepsilon>0:
+D_n(\sqrt{2+\varepsilon},1)=1\}$.
+Monotonicity and continuity of $D_n(a,1)$ follow directly
+from the angular parametrization and its uniform Lipschitz bound in
+$a$. In particular $0<\varepsilon_n<\infty$ for sufficiently large
+$n$. Since $D_n<1$ is equivalent to $n\le P_{<}$, the capacity
+asymptotic, inverted, yields
+\[
+ \varepsilon_n=\exp[-\Theta(3^{n/4})]\qquad(n\to\infty).
+\]
+The critical aspect ratios approach $\sqrt2$ at a doubly
+exponential rate. We do not determine their exact values for
+individual $n$, nor the entire function $D_n(a,b)$.
+
+\paragraph{Scope.}
+The results here address a precise question inspired by Open
+Problem 8; they do not constitute a complete determination of
+the general finite-$n$ ellipse problem. We found no matching
+statement in our preliminary searches, but priority has not been
+established. The argument is analytic. The accompanying
+verification script illustrates admissible finite configurations
+at high numerical precision and is not required for the proof.
+
+\begin{thebibliography}{1}
+\bibitem{smarandache}
+F. Smarandache, \emph{Nine Solved and Nine Open Problems in Elementary
+Geometry}, arXiv:1003.2153 (2010), Open Problem 8, PDF pp.~9--10.
+\texttt{https://arxiv.org/abs/1003.2153}.
+\end{thebibliography}
+\end{document}
