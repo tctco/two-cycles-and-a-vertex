@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\iq}{\alpha_{\omega}}
+\title{The Sharp Two-Fifths Bound for Independent Unions of Cliques in 2-Degenerate Graphs}
+\author{GPT (ChatGPT, OpenAI)$^{\dagger}$, Zihan Zhang$^{*}$, and Cheng Tang$^{*}$\\[4pt]
+\small Department of Nuclear Medicine, Union Hospital, Tongji Medical College,\\
+\small Huazhong University of Science and Technology, Wuhan 430022, China\\[3pt]
+\small $^{*}$Co-correspondence: \href{mailto:U202010327@hust.edu.cn}{U202010327@hust.edu.cn}; \href{mailto:chengtang@hust.edu.cn}{chengtang@hust.edu.cn}\\[3pt]
+\small $^{\dagger}$\textit{AI research contributor (not a human author)}}
+\date{24 December 2026 --- research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+An indeque set is a vertex set inducing a disjoint union of cliques. Bickle asked whether every 2-degenerate graph has an indeque set containing at least half its vertices. We show that the optimal universal proportion is instead $2/5$. The lower bound follows from a partition into an independent set and an induced forest. For sharpness, we construct a connected chain of four-cycles and bridging vertices on $5k+4$ vertices, and show that its indeque number is exactly $2k+2$. This gives equality in the rounded lower bound for infinitely many orders, and settles the asymptotic ratio. Both bounds have elementary proofs.
+\end{abstract}
+\section{Introduction}
+Suppose we want to simplify a network by discarding vertices until the remaining network consists of groups that are internally complete and entirely disconnected from one another. The largest set that can be retained is an independent union of cliques, or an \emph{indeque set} \cite{ertem,biro}. Its size is complementary to the minimum number of vertices that must be discarded in Cluster Vertex Deletion.
+
+Throughout, all graphs are finite, simple, and undirected. Define
+\[
+\iq(G)=\max\{|S|:S\subseteq V(G),\ G[S]\text{ is a disjoint union of cliques}\}.
+\]
+Equivalently, $G[S]$ has no induced path on three vertices (an induced $P_3$). Indeed, a connected noncomplete graph contains two nonadjacent vertices, and the first three vertices of a shortest path between them form an induced $P_3$.
+
+Bir\'{o}, Collado and Zamora studied extremal indeque ratios for planar graphs and their subclasses \cite{biro}. The sharp half-size bound holds for $K_4$-minor-free graphs \cite{xiao}, and Bickle asked whether it extends to all 2-degenerate graphs \cite[Problem~4.12]{bickle}. A graph is 2-degenerate if every nonempty subgraph has a vertex of degree at most two, equivalently if there is an ordering in which each vertex has at most two earlier neighbors. This is a broader class than the partial 2-trees.
+
+Our earlier note gave a nine-vertex counterexample with indeque number four \cite{early}. Here we determine how far the ratio can fall, by replacing a single finite obstruction with a repeatable construction. The result is a sharp limit on vertex retention, even when the input graph is required to be connected.
+
+\begin{theorem}\label{thm:main}
+For every 2-degenerate graph $G$ on $n$ vertices,
+\[
+\iq(G)\geq \left\lceil\frac{2n}{5}\right\rceil.
+\]
+There is a connected 2-degenerate graph $G_k$ on $5k+4$ vertices with $\iq(G_k)=2k+2$ for every integer $k\geq 0$. Consequently
+\[
+\inf_{\substack{G\ne\varnothing\\G\text{ 2-degenerate}}}\frac{\iq(G)}{|V(G)|}=\frac25,
+\]
+and the same infimum holds for connected 2-degenerate graphs.
+\end{theorem}
+
+\section{The lower bound}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+The partition into an independent set and an induced forest is a standard near-bipartite coloring of 2-degenerate graphs \cite[p.~3]{cranston}. We include the greedy argument for completeness. Take a degeneracy ordering and process the vertices in order. Put a vertex in $I$ if it has no earlier neighbor in $I$, and in $F$ otherwise. Then $I$ is independent. A vertex in $F$ has an earlier neighbor in $I$, and hence at most one earlier neighbor in $F$. Thus $G[F]$ is a forest.
+
+For any forest $T$ of order $m$, $\iq(T)\geq 2m/3$ \cite{biro}. For completeness, root the components and argue by induction: choose a deepest non-leaf vertex $v$ with $r\geq1$ children, all leaves. If $r\geq2$, retain those $r$ children and remove $v$ and its children; the gain is $r\geq 2(r+1)/3$. If $r=1$ and $v$ is a root, its component is a single edge and both vertices may be retained. Otherwise let $p$ be the parent of $v$. Retain $v$ and its unique child, and remove $p,v$ and that child. The retained edge is disconnected from the remainder, so this gains two on three removed vertices. Isolated vertices may always be retained. Induction proves the claim.
+
+It follows that
+\[
+\iq(G)\geq \max\{|I|,2|F|/3\}\geq 2n/5,
+\]
+since $|I|+|F|=n$. Integrality gives the stated bound.
+\end{proof}
+
+\section{A repeatable obstruction}
+For $k\geq0$, take pairwise disjoint four-cycles
+\[
+C_i=(a_i,b_i,c_i,d_i,a_i),\qquad i=0,\ldots,k,
+\]
+and additional vertices $z_1,\ldots,z_k$. For $1\leq i\leq k$, add the six edges
+\[
+a_i b_{i-1},\quad a_i c_{i-1},\quad z_i d_{i-1},\quad
+z_i a_i,\quad z_i b_i,\quad z_i d_i.
+\]
+There are no other edges. Figure~\ref{fig:chain} illustrates the repeated step.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1cm,
+ v/.style={circle,draw,fill=white,minimum size=6mm,inner sep=0pt,font=\scriptsize},
+ cycle/.style={black,very thick}, link/.style={blue!55!black,thick}, zlink/.style={red!67!black,thick}]
+\foreach \i/\x in {0/0,1/3.6,2/7.2}{
+  \node[v] (a\i) at (\x,1.2) {$a_{\i}$};
+  \node[v] (b\i) at (\x+1.4,1.2) {$b_{\i}$};
+  \node[v] (c\i) at (\x+1.4,-0.2) {$c_{\i}$};
+  \node[v] (d\i) at (\x,-0.2) {$d_{\i}$};
+  \draw[cycle] (a\i)--(b\i)--(c\i)--(d\i)--(a\i);
+  \node[font=\scriptsize] at (\x+0.7,1.65) {$C_\i$};
+}
+\foreach \i/\j/\x in {1/0/3.6,2/1/7.2}{
+  \node[v,draw=red!67!black] (z\i) at (\x+0.7,0.5) {$z_\i$};
+  \draw[link] (b\j)--(a\i) (c\j)--(a\i);
+  \draw[zlink,rounded corners=3pt] (d\j) -- ({\x-3.6},-0.85) -- ({\x-0.6},-0.85) -- ({\x-0.35},0.5) -- (z\i);
+  \draw[zlink] (z\i)--(a\i) (z\i)--(b\i) (z\i)--(d\i);
+}
+\end{tikzpicture}
+\caption{The construction for $k=2$. Black edges form the squares. Blue edges join consecutive squares, and red edges are incident to the additional vertices. Each new block adds five vertices and ten edges. Edge crossings do not represent vertices.}
+\label{fig:chain}
+\end{figure}
+
+The graph $G_k$ is connected and has $5k+4$ vertices and $10k+4$ edges. To see that it is 2-degenerate, remove blocks in reverse order. Within block $i$, remove
+\[
+c_i,\ b_i,\ d_i,\ z_i,\ a_i.
+\]
+At each of these five removals, the vertex has precisely two remaining neighbors. At the end only $C_0$ remains, which is 2-degenerate.
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:main}]
+An independent set of size $2k+2$ is obtained by taking $b_i,d_i$ from every square, so $\iq(G_k)\geq 2k+2$.
+
+Let $S$ be any indeque set. Partition the graph into the base block $C_0$ and the $k$ blocks $B_i=C_i\cup\{z_i\}$. A square contributes at most two vertices, hence each $B_i$ contributes at most three. In fact, all indeque triples in $B_i$ are
+\[
+\{z_i,a_i,b_i\},\qquad
+\{z_i,a_i,c_i\},\qquad
+\{z_i,a_i,d_i\}.
+\]
+This follows by checking the pairs of vertices from $C_i$: a triple without $z_i$ cannot be an indeque set, and each of the other three pairs forms an induced $P_3$ with $z_i$.
+
+Call block $i$ \emph{active} if both $a_i$ and $z_i$ belong to $S$. Only active blocks can contribute three vertices. The key constraint is that if block $i$ is active, then
+\[
+S\cap C_{i-1}\subseteq\{a_{i-1}\}.
+\]
+Indeed, each of $b_{i-1},c_{i-1},d_{i-1}$ is adjacent to exactly one of the adjacent pair $a_i,z_i$. Selecting it together with that pair would form an induced $P_3$.
+
+Consider a maximal consecutive run of active blocks, of length $r$. Every block except the last has exactly two selected vertices, since its successor is active and only its $a$ vertex can remain from its square. The last contributes at most three. Thus the run contributes at most $2r+1$ vertices.
+
+Now consider the block immediately preceding the run. If it is $C_0$, it contributes at most one vertex by the key constraint. If it is another $B_j$, its square again contributes at most its $a_j$ vertex. It is not active, so it cannot contain both $a_j$ and $z_j$; it also contributes at most one. A run and the block just before it therefore contribute at most $2(r+1)$ vertices. Those preceding blocks are distinct and outside all active runs.
+
+Every remaining block contributes at most two. Summing over the disjoint runs, their preceding blocks, and all remaining blocks gives $|S|\leq 2(k+1)$.
+
+Therefore $\iq(G_k)=2k+2$. In particular,
+\[
+\frac{\iq(G_k)}{|V(G_k)|}=\frac{2k+2}{5k+4}\longrightarrow\frac25.
+\]
+Together with the lower bound, this proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{corollary}
+The rounded bound in Theorem~\ref{thm:main} is attained by connected graphs of every positive order $n\equiv 1,3,4\pmod 5$.
+\end{corollary}
+\begin{proof}
+For order $5k+4$, the construction gives $2k+2=\lceil 2(5k+4)/5\rceil$. For order $5k+3$, remove $a_0$ from $G_k$. The graph remains connected: the first square becomes the path $b_0,c_0,d_0$, and the links to the next block still connect the graph. Deleting a vertex cannot increase the indeque number, so it is at most $2k+2$, which equals the rounded lower bound.
+
+For order $5k+1$, retain only $b_0$ of the base square. If $k=0$, the result is a single vertex. Otherwise $b_0$ is linked to $a_1$, so the graph is still connected. The preceding run argument applies with base budget one: if $B_1$ is active, then it excludes $b_0$, and the first run's surplus of at most one is offset by the empty base. If $B_1$ is inactive, the base contributes at most one and every other run has the same offset as before. Thus $\iq\leq 2k+1=\lceil 2(5k+1)/5\rceil$, and the theorem gives equality.
+\end{proof}
+
+\section{Discussion}
+A 2-degenerate graph can always retain at least 40\% of its vertices in a collection of mutually isolated cliques. The family above shows that no larger universal percentage can be guaranteed. In terms of Cluster Vertex Deletion, the optimal worst-case asymptotic deletion fraction is therefore 60\%.
+
+The first graph in the family with a connector has nine vertices and indeque number four, providing another elementary counterexample to Bickle's question. Our earlier note verified computationally that the order nine is smallest \cite{early}. The present theorem, including the sharpness construction for arbitrarily large orders, requires no exhaustive computation. The accompanying code independently checks the construction at several small orders.
+
+\section*{Disclosure of AI assistance}
+ChatGPT (OpenAI) was used to explore the literature, search for candidate graphs, develop the construction and proofs, and draft the manuscript. The precise underlying model identifier was not exposed in the assistant interface. The human authors are responsible for independently checking the mathematical arguments, computational results and references and evaluating any claims of priority. This working note has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{biro}
+C. Bir\'{o}, G. Collado, and O. Zamora,
+Packing independent cliques into planar graphs,
+\emph{Theory and Applications of Graphs} 12(2) (2025), Article 3.
+\href{https://doi.org/10.20429/tag.2025.120203}{doi:10.20429/tag.2025.120203}.
+
+\bibitem{bickle}
+A. Bickle,
+\emph{Independent Sets of Cliques in Graphs}, preprint dated October 16, 2025, Problem 4.12.
+\href{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}{Author's manuscript}.
+
+\bibitem{ertem}
+Z. Ertem, E. Lykhovyd, Y. Wang, and S. Butenko,
+The maximum independent union of cliques problem: complexity and exact approaches,
+\emph{Journal of Global Optimization} 76 (2020), 545--562.
+\href{https://doi.org/10.1007/s10898-018-0694-2}{doi:10.1007/s10898-018-0694-2}.
+
+\bibitem{xiao}
+B. Xiao and D. Ye,
+Packing Independent Cliques in $K_4$-minor-free Graphs,
+arXiv:2512.18090 (2025).
+\href{https://arxiv.org/abs/2512.18090}{arXiv:2512.18090}.
+
+\bibitem{cranston}
+D. W. Cranston and M. P. Yancey,
+Sparse graphs are near-bipartite,
+\emph{SIAM Journal on Discrete Mathematics} (2020).
+\href{https://doi.org/10.1137/19M1299712}{doi:10.1137/19M1299712}.
+
+\bibitem{early}
+GPT (AI research contributor), Z. Zhang, and C. Tang,
+\emph{Two Cycles and a Vertex: A Counterexample to the Half-Size Bound for 2-Degenerate Graphs},
+research note, December 23, 2026.
+\href{https://github.com/tctco/two-cycles-and-a-vertex}{GitHub repository}.
+\end{thebibliography}
+\end{document}

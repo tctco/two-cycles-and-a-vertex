@@ -1,12 +1,22 @@
 # Two Cycles and a Vertex
 
-*A counterexample to the half-size bound for 2-degenerate graphs.*
+*A growing collection of AI-assisted graph theory research notes, starting with a counterexample to the half-size bound for 2-degenerate graphs.*
 
 **Research contributors:** GPT (ChatGPT, OpenAI; AI research contributor), Zihan Zhang (co-corresponding author, U202010327@hust.edu.cn), and Cheng Tang (co-corresponding author, chengtang@hust.edu.cn).
 
 Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan 430022, China (human authors).
 
-## The question
+## Latest results (24 December 2026)
+
+| Note | Result | Read / reproduce |
+| --- | --- | --- |
+| **The Sharp Two-Fifths Bound** | The optimal universal asymptotic indeque fraction for 2-degenerate graphs is exactly **2/5**, even among connected graphs. A chain on $5k+4$ vertices admits at most $2k+2$ retained vertices. | [PDF](two-fifths/two_fifths.pdf) · [LaTeX and verifier](two-fifths/) |
+| **The Four-Ninths Conjecture for Triangular Grids** | The exact limiting indeque density of triangular grids is **4/9**; every optimum periodic configuration consists only of triangles, with minimum period index 27. | [PDF](four-ninths/four_ninths.pdf) · [LaTeX, figures and verifier](four-ninths/) |
+| **Two Cycles and a Vertex** (original note, 23 December) | Nine-vertex counterexample to Bickle's half-size question; exact bound superseded by the first follow-up. | [PDF](two_cycles_and_a_vertex.pdf) · [LaTeX](two_cycles_and_a_vertex.tex) · [Verifier](verify.py) |
+
+Both follow-up notes give mathematical proofs, not just numerical experiments. Each includes small reproducibility checks. The notes are public working research, not peer-reviewed; the priority of the new results remains subject to further literature review.
+
+## The original question
 
 Suppose a network is sparse in the sense that every nonempty subgraph has a vertex of degree at most two. Can we keep at least half its vertices so that every remaining connected component is a complete graph?
 
@@ -14,7 +24,7 @@ Allan Bickle posed this question as Problem 4.12 in his [October 2025 preprint](
 
 Our construction has just nine vertices: two four-cycles, a new vertex, and one edge between the cycles. No five-vertex induced subgraph is a disjoint union of cliques. Four vertices suffice, and an exhaustive check excludes smaller counterexamples.
 
-A family of connected examples has maximum retainable fraction 4/9. The elementary universal lower bound is 2/5. Determining the sharp universal fraction remains open in this note.
+The original note gave a connected family with retainable fraction 4/9 and the elementary universal lower bound 2/5. The [follow-up](two-fifths/two_fifths.pdf) closes that gap with a sharp asymptotic construction; the original PDF and verification code are retained as a historical version.
 
 ## Read or reproduce
 
