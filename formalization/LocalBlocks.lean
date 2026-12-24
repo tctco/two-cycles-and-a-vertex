@@ -477,3 +477,68 @@ theorem family_size_and_optimum (k : Nat) :
 #print axioms global_symmetric
 #print axioms family_size_and_optimum
 end SharpFamily
+
+namespace SharpFamily
+
+/-- Every rational proposed universal retention fraction p/q greater than
+    2/5 is violated by an explicit member of the sharp family. The strict
+    inequality is expressed without any floating point or real analysis. -/
+theorem no_larger_rational_bound (p q : Nat) (h : 2*q < 5*p) :
+    ∃ k : Nat, q * (2*(k+1)) < p * (5*k+4) := by
+  refine ⟨2*q, ?_⟩
+  have hgap : 2*q+1 ≤ 5*p := by omega
+  have hm := Nat.mul_le_mul_right (2*q) hgap
+  have hppos : 0 < p := by omega
+  calc
+    q * (2*(2*q+1)) = (2*q+1)*(2*q) := by
+      simp [Nat.mul_comm, Nat.mul_assoc, Nat.mul_left_comm]
+    _ ≤ (5*p)*(2*q) := hm
+    _ < p*(5*(2*q)+4) := by
+      have he : p * (5*(2*q)) = (5*p)*(2*q) := by
+        simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      rw [Nat.mul_add, he]
+      omega
+
+#print axioms no_larger_rational_bound
+end SharpFamily
+
+namespace SharpFamily
+
+theorem at_most_two_of_choices {α : Type} (xs : List α) (hn : xs.Nodup) (a b : α)
+    (h : ∀ x ∈ xs, x = a ∨ x = b) : xs.length ≤ 2 := by
+  cases xs with
+  | nil => simp
+  | cons x xs =>
+    cases xs with
+    | nil => simp
+    | cons y xs =>
+      cases xs with
+      | nil => simp
+      | cons z xs =>
+        have hxy : x ≠ y := fun e => (List.nodup_cons.mp hn).1 (by simp [e])
+        have hxz : x ≠ z := fun e => (List.nodup_cons.mp hn).1 (by simp [e])
+        have hyz : y ≠ z := fun e => (List.nodup_cons.mp (List.nodup_cons.mp hn).2).1 (by simp [e])
+        have hx := h x (by simp)
+        have hy := h y (by simp)
+        have hz := h z (by simp)
+        rcases hx with hx | hx <;> rcases hy with hy | hy <;> rcases hz with hz | hz <;>
+          first
+          | exact False.elim (hxy (hx.trans hy.symm))
+          | exact False.elim (hxz (hx.trans hz.symm))
+          | exact False.elim (hyz (hy.trans hz.symm))
+
+/-- In the standard degree-as-neighbor-count formulation, every nonempty
+    finite induced subgraph of the chain has minimum degree at most two. -/
+theorem finite_subset_degree_count (vs : List GlobalVertex) (hn : vs.Nodup)
+    (hne : vs ≠ []) :
+    ∃ u ∈ vs, (vs.filter (globalAdj u)).length ≤ 2 := by
+  obtain ⟨u,hu,hc⟩ := finite_subset_two_degenerate vs hne
+  refine ⟨u,hu,?_⟩
+  apply at_most_two_of_choices (vs.filter (globalAdj u))
+      (List.filter_sublist.nodup hn) (predOne u) (predTwo u)
+  intro v hv
+  have h := List.mem_filter.mp hv
+  exact hc v h.1 h.2
+
+#print axioms finite_subset_degree_count
+end SharpFamily

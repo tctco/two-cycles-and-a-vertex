@@ -19,7 +19,7 @@ The follow-up notes give mathematical proofs, not just numerical experiments. Ea
 
 ## Lean formalization
 
-[Lean 4.19.0 certificates](formalization/) now prove the nine-vertex counterexample and the exact repeating-chain construction for every block count, including its 2-degenerate ordering. The general universal lower bound remains only partly formalized. The source files use the Lean kernel, with no `sorry` or external solver; see the verification instructions and exact theorem scope in the [formalization README](formalization/README.md).
+[Lean 4.19.0 certificates](formalization/) now prove the nine-vertex counterexample and the exact repeating-chain construction for every block count, including its 2-degenerate ordering. The complete universal 2/5 lower bound is also formalized, including the degeneracy ordering, independent-set/forest partition and the forest two-thirds lemma. The source files use the Lean kernel, with no `sorry` or external solver; see the verification instructions and exact theorem scope in the [formalization README](formalization/README.md).
 
 ## The original question
 
