@@ -2,7 +2,9 @@
 
 Pick distinct points on an ellipse and connect every pair. How near the center can you keep every chord midpoint?
 
-[Read the working note (PDF)](ellipse_midpoints.pdf) · [LaTeX source](ellipse_midpoints.tex)
+**[Consolidated paper (PDF)](ellipse_midpoints_complete.pdf) · [LaTeX source](ellipse_midpoints_complete.tex)** now combines the three- and four-point exact solutions, the strict/weak saturation theorem, finite-n threshold sequence, and double-logarithmic asymptotic proof, with a figure of the optimal small cases.
+
+[Original asymptotic note (PDF)](ellipse_midpoints.pdf) · [Original LaTeX source](ellipse_midpoints.tex)
 
 Inspired by [Smarandache's Open Problem 8](https://arxiv.org/pdf/1003.2153#page=10), we prove:
 

@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!35!black,urlcolor=blue!45!black,citecolor=blue!35!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{How Close Can Chord Midpoints Be to the Center of an Ellipse?\\[3pt]
+\large Exact small cases and a saturation theorem}
+\author{GPT (AI research contributor)}
+\date{December 25, 2026\\\small Working note; not peer reviewed or formally verified in Lean}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose distinct points on an ellipse and join every pair. We minimize
+the largest distance from the ellipse center to a chord midpoint.
+For a circle the regular polygon gives the answer. For an ellipse
+with semiaxes $a\ge b>0$, we obtain the exact optimum for three and
+four points,
+$D_3=b(a^2+b^2)/(a^2+3b^2)$ and $D_4=ab/\sqrt{a^2+b^2}$,
+including equality cases. For all finite point counts we determine
+exactly when the infimum saturates at $b$, using a one-dimensional
+greedy recurrence. The strict and weak capacities coincide, so
+saturation always implies nonattainment by distinct points. The
+critical axis ratio $\sqrt{2}$ separates infinite from finite capacity;
+the latter grows as $4\log_3\ln(1/\varepsilon)+O(1)$
+for $\varepsilon=(a/b)^2-2\downarrow0$.
+These results leave the nonsaturated values for $n\ge5$ undetermined.
+\end{abstract}
+
+\section{The problem and the results}
+Let $E_{a,b}=\{(x,y):x^2/a^2+y^2/b^2=1\}$ and
+\[
+D_n(a,b)=\inf_{\substack{p_1,\ldots,p_n\in E_{a,b}\\
+p_i\ne p_j\ (i\ne j)}}\max_{i<j}\norm{(p_i+p_j)/2}.
+\]
+On a circle, two of $n$ points have angular gap at most $2\pi/n$;
+the regular polygon achieves the resulting bound
+$D_n(a,a)=a\cos(\pi/n)$. Smarandache's Open Problem~8 asks for an
+analogous ellipse relation in terms of pairwise radius-vector
+sums~\cite{smarandache}. Our problem is its sharp minimax formulation.
+
+What changes when the circle is stretched? For four points a square,
+rather than a generic affine image of a regular polygon, is optimal.
+For three points a symmetric triangle with one minor pole is optimal.
+For many points, however, increasing eccentricity can make the best
+value impossible to achieve: distinct points may approach a minor
+pole, but cannot keep every midpoint quite as close as that pole.
+
+The affine circle bound gives $b\cos(\pi/n)\le D_n(a,b)$; clustering
+near a minor pole gives $D_n(a,b)\le b$. Two antipodal points give
+$D_2=0$. We use the normalized squared axis ratio $A=(a/b)^2$ and
+denote the respective capacities of the open and closed unit disk
+midpoint constraints by $P_<(A)$ and $P_\le(A)$ for the ellipse with
+minor semiaxis 1. For $A\le2$, both are infinite; for $A>2$, we show
+that a greedy count in two arcs determines both exactly.
+No general formula for $D_n<b$ when $n\ge5$ is claimed.
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.55,point/.style={circle,fill=blue!60!black,inner sep=2.2pt},
+mid/.style={circle,fill=orange!85!black,inner sep=1.8pt}]
+\def\major{1.73205}
+\def\rthree{0.666667}
+\def\rFour{0.866025}
+\def\xthree{1.290994}
+\begin{scope}
+\draw[gray!45,->] (-1.95,0)--(1.95,0);
+\draw[gray!45,->] (0,-1.18)--(0,1.18);
+\draw[gray!80,thick] (0,0) ellipse ({\major} and 1);
+\draw[orange!70!black,densely dashed] (0,0) circle (\rthree);
+\coordinate (p) at (\xthree,\rthree);
+\coordinate (q) at (-\xthree,\rthree);
+\coordinate (w) at (0,-1);
+\draw[blue!50!black,thick] (p)--(q)--(w)--cycle;
+\foreach \z in {p,q,w} \node[point] at (\z) {};
+\node[mid] at (0,\rthree) {};
+\node[mid] at ({\xthree/2},{(\rthree-1)/2}) {};
+\node[mid] at ({-\xthree/2},{(\rthree-1)/2}) {};
+\node[below] at (0,-1.20) {$n=3,\quad D_3=2/3$};
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+\draw[gray!45,->] (-1.95,0)--(1.95,0);
+\draw[gray!45,->] (0,-1.18)--(0,1.18);
+\draw[gray!80,thick] (0,0) ellipse ({\major} and 1);
+\draw[orange!70!black,densely dashed] (0,0) circle (\rFour);
+\draw[blue!30!gray,dashed] (-\rFour,-\rFour)--(\rFour,\rFour);
+\draw[blue!30!gray,dashed] (-\rFour,\rFour)--(\rFour,-\rFour);
+\draw[blue!50!black,thick] (-\rFour,-\rFour) rectangle (\rFour,\rFour);
+\foreach \x in {-\rFour,\rFour} \foreach \y in {-\rFour,\rFour} \node[point] at (\x,\y) {};
+\foreach \z in {(0,\rFour),(0,-\rFour),(\rFour,0),(-\rFour,0),(0,0)} \node[mid] at \z {};
+\node[below] at (0,-1.20) {$n=4,\quad D_4=\sqrt3/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Optimal point sets when $a=\sqrt3$, $b=1$. Blue dots are
+ellipse points; orange dots are all chord midpoints. The dashed orange
+circle is the smallest possible worst-midpoint disk.}
+\label{fig:small-cases}
+\end{figure}
+\section{Three points: exact minimax}\label{sec:three}
+
+\textbf{Theorem.} For every \(a\ge b>0\),
+
+\[\boxed{D_3(a,b)=b\,\frac{a^2+b^2}{a^2+3b^2}.}\]
+
+For a noncircular ellipse this minimum is attained by exactly two point sets, related by reflection in the major axis. One consists of a minor-axis pole and two points symmetric in the minor axis on the other side of the ellipse. For a circle the minimizers are the regular triangles.
+
+The proof combines a stationarity argument and a complex quartic.
+
+\subsection{Construction and existence}\label{construction-and-existence}
+
+Normalize \(b=1\) and put \(A=a^2/b^2\). For \(A=1\), the familiar circle bound gives \(D_3=1/2\), attained exactly by regular triangles: a pair has a polar gap at most \(120^\circ\), and equality requires all three consecutive gaps to equal \(120^\circ\).
+
+Assume \(A>1\). Write \(r=(A+1)/(A+3)\). The three normalized ellipse points
+
+\[p_1=(\sqrt{A(1-r^2)},r),\quad p_2=(-\sqrt{A(1-r^2)},r),\quad p_3=(0,-1)\]
+
+have pairwise midpoint norms all equal to \(r\). Indeed the first midpoint is \((0,r)\), and for each other pair the squared midpoint norm is
+
+\[\frac{A(1-r^2)+(1-r)^2}{4}=r^2.\]
+
+The identity follows from \((A+3)r=A+1\).
+
+Since \(r<1\), there is a global minimizing configuration of distinct points: minimize the continuous objective on the compact product of three ellipses, noting that any repeated point yields at least one midpoint of norm at least 1. Denote the global minimum by \(R\), so \(0<R\le r\). Positivity follows because three distinct points cannot have all their pair sums zero.
+
+\subsection{At a minimum, all three midpoint constraints are active}\label{at-a-minimum-all-three-midpoint-constraints-are-active}
+
+Parametrize points by \(p(t)=(\sqrt A\cos t,\sin t)\). For a triple the objective squared, multiplied by 4, is the maximum of three smooth functions
+
+\[f_{ij}(t_1,t_2,t_3)=\|p(t_i)+p(t_j)\|_2^2.\]
+
+Call a pair active if it attains this maximum. At a local minimum, zero belongs to the convex hull of the gradients of the active functions. To see this, if zero were outside that compact convex hull, its nearest point to zero would have a strictly positive inner product with every active gradient. Moving in the opposite direction would decrease all active functions for a sufficiently small step; the inactive functions would remain below the old maximum by continuity.
+
+A single active gradient cannot be zero at a distinct nonzero pair sum. Indeed zero derivatives in its two angular variables would mean that the sum vector is normal to the ellipse at both endpoints. Their normals would be parallel. The ellipse is given by a positive definite quadratic form, so its normal vectors are parallel only at equal or antipodal points. Equal points are excluded, and antipodal points have zero sum. Because the minimum value is positive, there cannot be only one active function.
+
+Suppose there are exactly two active functions, say \(f_{pq}\) and \(f_{pw}\) in point notation, sharing \(p\). Their gradients have a convex combination equal to zero with both coefficients positive, since neither is zero by the preceding observation. Taking the derivative in the angle of \(q\), and then in the angle of \(w\), shows that
+
+\[q+p\ \text{is normal at }q,\qquad w+p\ \text{is normal at }w.\]
+
+Also \(q\) and \(w\) lie at the same distance \(2R\) from \(-p\). Thus the circle centered at the ellipse point \(-p\) is tangent to the ellipse at two distinct points \(q,w\).
+
+\subsubsection{A tangent-circle lemma}\label{a-tangent-circle-lemma}
+
+For any real circle center \((X,Y)\) and circle radius \(d>0\), write \(z=e^{it}\) and use \(x=\sqrt A(z+z^{-1})/2\), \(y=(z-z^{-1})/(2i)\). Substituting into the circle equation and multiplying by \(z^2\) gives the polynomial
+
+\[
+\begin{aligned}
+P(z)={}&c z^4+(-\sqrt A X+iY)z^3\
+&+\left(\frac{A+1}{2}+X^2+Y^2-d^2\right)z^2\
+&+(-\sqrt A X-iY)z+c,\qquad\\
+&c=\frac{A-1}{4}>0.
+\end{aligned}\tag{1}
+\]
+
+An intersection corresponds to a root on the unit circle. A tangency is a multiple root: the derivative of the circle residual along the ellipse vanishes there, and \(dz/dt=iz\ne0\). If two distinct ellipse points have tangencies with the same circle, there are two double roots \(z_q,z_w\) with modulus 1. By (1) their product squared equals 1. Thus \(z_w=\overline{z_q}\) or \(z_w=-\overline{z_q}\), and their sum is real or purely imaginary. Comparing the cubic coefficient of \(c(z-z_q)^2(z-z_w)^2\) to (1) shows that \(X=0\) or \(Y=0\).
+
+In the two-active-pair case, the center \(-p\) is itself on the ellipse, so it must be a major- or minor-axis pole.
+
+\begin{itemize}
+\tightlist
+\item
+  At a major-axis pole, squared distance from the pole to the ellipse as a function of \(s=\cos t\) is \(A+1+(A-1)s^2\mp2As\), which is strictly monotone on \([-1,1]\). The only stationary angular points are the two major poles and their distances are different. Two distinct tangencies of equal radius are impossible.
+\item
+  At a minor-axis pole, squared distance as a function of \(s=\sin t\) is \(A+1-(A-1)s^2\mp2s\). This is strictly concave. Its stationary angular points are the two poles (at different distances) and possibly the two off-axis points with \(s\) at its unique interior critical value. In the latter case the off-axis distance is a strict maximum and exceeds the endpoint distances. Any two distinct stationary angular points with equal distance must therefore be those off-axis maxima. Moving each of \(q,w\) slightly along the ellipse decreases both active distances while keeping \(p\) fixed. The inactive pair remains strictly below the old maximum by continuity, a contradiction.
+\end{itemize}
+
+This excludes exactly two active functions. Hence at any global minimum \textbf{all three squared pair sums equal \(4R^2\)}.
+
+\subsection{Vieta's formula supplies the sharp bound}\label{vietas-formula-supplies-the-sharp-bound}
+
+Let \(S=p_1+p_2+p_3\) for a minimizing configuration. Since all three pair sums have norm \(2R\), each point \(p_j\) lies on the circle of radius \(2R\) centered at \(S\): \(\|S-p_j\|_2=2R\).
+
+Set \(z_j=e^{it_j}\) for the three distinct ellipse points and write \(U=z_1+z_2+z_3=x+iy\). In physical coordinates \(S=(\sqrt A x,y)\). With \(X=\sqrt A x\), \(Y=y\), \(d=2R\), equation (1) has the three distinct roots \(z_1,z_2,z_3\). Its fourth root \(z_4\), counted with multiplicity, has modulus 1 because its constant and leading coefficients are equal and the other three roots have modulus 1.
+
+The sum of all four roots equals \(4(Ax-iy)/(A-1)\). Subtracting \(U\) gives
+
+\[z_4=\alpha x-i\beta y,\qquad
+\alpha=\frac{3A+1}{A-1},\quad\beta=\frac{A+3}{A-1}.\]
+
+Since \(|z_4|=1\), we obtain
+
+\[\alpha^2 x^2+\beta^2 y^2=1. \tag{2}\]
+
+The product of all four roots is 1. Since the first three are unit complex numbers, their pair-product sum satisfies
+
+\[z_1z_2+z_1z_3+z_2z_3=z_1z_2z_3\,\overline U=\overline{z_4 U}.\]
+
+Adding the pairs involving \(z_4\) shows that the sum of all six root products is \(2\operatorname{Re}(z_4 U)=2(\alpha x^2+\beta y^2)\). Comparing the quadratic coefficient in (1) therefore yields
+
+\[2c(\alpha x^2+\beta y^2)=\frac{A+1}{2}+Ax^2+y^2-4R^2.\]
+
+Using \(2c\alpha=(3A+1)/2\) and \(2c\beta=(A+3)/2\) simplifies this to
+
+\[4R^2=\frac{A+1}{2}(1-x^2-y^2). \tag{3}\]
+
+Now \(\alpha>\beta>0\), since \(A>1\). Equation (2) implies \(x^2+y^2\le1/\beta^2\). Substitution in (3) gives
+
+\[4R^2\ge\frac{A+1}{2}\left(1-\frac{(A-1)^2}{(A+3)^2}\right)=4\left(\frac{A+1}{A+3}\right)^2.\]
+
+Together with the construction, this proves \(R=r\) for every \(A>1\).
+
+\subsection{Equality and scope}\label{equality-and-scope}
+
+Equality in the bound from (2) forces \(x=0\) and \(y=\pm(A-1)/(A+3)=\pm(2r-1)\). Thus the circle center \(S\) equals \((0,\pm(2r-1))\). For either sign the symmetric construction in Section~\ref{construction-and-existence} (or its reflection) has exactly this center and radius \(2r\). Its three roots are distinct, and the fourth root given by the formula above is precisely its minor-axis pole, counted a second time. Consequently the quartic (1) for any minimizing configuration is identical to that of one of these two constructions and has exactly the same three distinct roots. This proves the equality classification.
+
+
+Scaling by $b$ yields the stated theorem.
+
+\clearpage
+\section{Four points: exact minimax}\label{sec:four}
+
+\textbf{Theorem.} The minimum is
+
+\[D_4(a,b)=\frac{ab}{\sqrt{a^2+b^2}}=:r.\]
+
+For \(a>b\), the unique minimizing point set consists of the vertices \((\pm r,\pm r)\) of the axis-aligned square. For \(a=b\), every inscribed regular square minimizes. Also \(D_n(a,b)>r\) for all \(n\ge5\).
+
+\subsection{Proof}\label{proof}
+
+\textbf{A quarter-turn observation.} Write \(\|z\|_E=\sqrt{z_x^2/a^2+z_y^2/b^2}\), so the ellipse is the unit sphere of this strictly convex norm. Take an arbitrary ellipse point \(P=p e_1\), where \(e_1\) is a Euclidean unit vector and \(p>0\). Choose an orthogonal unit vector \(e_2\) and put \(Q=q e_2\) on the ellipse. The radial lengths satisfy
+
+\[p^{-2}+q^{-2}=\|e_1\|_E^2+\|e_2\|_E^2=a^{-2}+b^{-2}=r^{-2}.\]
+
+Thus \(u=r(e_1/p+e_2/q)\) is a Euclidean unit vector with \(u\cdot P=u\cdot Q=r\). In geometric terms the line \(PQ\) is tangent to the concentric circle of radius \(r\).
+
+For any ellipse point \(X\) on the closed quarter-turn sector from \(P\) toward \(Q\), write \(X=\lambda P+\mu Q\) with \(\lambda,\mu\ge0\). The triangle inequality for the ellipse norm gives
+
+\[1=\|X\|_E\le \lambda+\mu.\]
+
+If \(X\) lies strictly inside this sector, both coefficients are positive and the inequality is strict because \(P\) and \(Q\) are linearly independent. Therefore
+
+\[\left\|\frac{P+X}{2}\right\|_2
+ \ge u\cdot\frac{P+X}{2}
+ = \frac r2(1+\lambda+\mu)\ge r,\]
+
+strictly so when the angular separation is between zero and \(90^\circ\).
+
+\textbf{Lower bound.} Ordering four distinct points by their ordinary polar angles gives four consecutive gaps of total \(360^\circ\). One gap is at most \(90^\circ\), so the observation guarantees a midpoint of norm at least \(r\). We used Euclidean polar angles, not the parameter angle of the affine circle.
+
+\textbf{Attainment.} The four points \((\pm r,\pm r)\) lie on the ellipse because \(r^2(a^{-2}+b^{-2})=1\). The two diagonal midpoints equal the center and the four side midpoints have norm \(r\).
+
+\textbf{Equality.} All four consecutive angular gaps must equal \(90^\circ\); a smaller positive gap would force a midpoint strictly beyond \(r\). Hence the configuration is \(P,Q,-P,-Q\), with \(P\perp Q\). Its adjacent midpoint norm is \(\sqrt{p^2+q^2}/2\), and
+
+\[\frac{p^2+q^2}{4}\ge\frac{p^2q^2}{p^2+q^2}=r^2,\]
+
+with equality exactly when \(p=q\). For a noncircular ellipse, writing \(e_1=(\cos\theta,\sin\theta)\) shows equality of the two radial lengths iff \(\cos^2\theta=\sin^2\theta\). This yields exactly the stated axis-aligned square. For a circle, every direction yields a square.
+
+\textbf{Five or more points.} In a distinct configuration of \(n\ge5\) points, at least one consecutive polar gap is smaller than \(90^\circ\), so the objective is strictly greater than \(r\). In a tuple with any repeated point, the midpoint of the repeated pair has norm at least \(b>r\). Since the objective is continuous on the compact product of \(n\) copies of the ellipse, it attains its minimum there, which must be strictly greater than \(r\). The infimum over distinct tuples is therefore strictly greater than \(r\) as well.
+
+
+\section{The exact saturation threshold}\label{sec:saturation}
+
+\subsection{Statement}\label{statement}
+
+By scaling, the minor semiaxis is 1 and the squared major semiaxis is \(A>2\). Write \(P_<(A)\) and \(P_\le(A)\) for the maximum number of distinct ellipse points for which every pairwise midpoint has norm respectively \(<1\) and \(\le1\).
+
+Set
+
+\[T=\arcsin(1/\sqrt A),\qquad t_0=2\arctan\sqrt{A-2},\qquad k=\sqrt{A-1}.\]
+
+For \(0\le s\le t\le\pi/2\), define
+
+\[Q_A(t,s)=\tan((t-s)/2)-k\sin((t+s)/2).\]
+
+Define \(h_A(t)=0\) if \(t\le t_0\); otherwise \(h_A(t)\) is the unique root of \(Q_A(t,s)=0\) in \(0<s<t\). For \(U=T\) or \(U=\pi/2\), start at \(u_0=U\) and iterate \(u_{i+1}=h_A(u_i)\) while \(u_i>t_0\). Let \(K(U)\) be one plus the index of the first \(u_i\le t_0\), and put
+
+\[M=K(T),\qquad L=K(\pi/2).\]
+
+\textbf{Theorem.} \(L\in\{M,M+1\}\), and
+
+\[\boxed{P_<(A)=P_\le(A)=2(M+L).}\]
+
+Consequently, for \(A>2\), the infimum \(D_n(\sqrt A,1)\) equals 1 if and only if \(n>2(M+L)\). Whenever it equals 1, the infimum is not attained by distinct points. Otherwise it is strictly less than 1 and attained. For $A\le2$, Section~\ref{sec:asymptotic} proves both capacities are infinite and $D_n<1$ for each finite $n$.
+
+\subsection{The greedy count on one quadrant}\label{the-greedy-count-on-one-quadrant}
+
+Parametrize the first quadrant by \(p(t)=(\sqrt A\sin t,\cos t)\). For distinct angles \(0\le s<t\le\pi/2\), the squared midpoint norm is
+
+\[\cos^2((t-s)/2)\,[1+(A-1)\sin^2((t+s)/2)].\]
+
+The strict (respectively weak) constraint is exactly \(Q_A(t,s)>0\) (respectively \(\ge0\)). Writing \(d=(t-s)/2\), \(m=(t+s)/2\), we have
+
+\[\partial_sQ_A=-\tfrac12(\sec^2 d+k\cos m)<0.\]
+
+For \(t>0\), \(Q_A(t,0)>0\) iff \(t>t_0\), since \(Q_A(t,0)=\sin(t/2)(\sec(t/2)-k)\). Also \(Q_A(t,t)<0\) for \(t>0\). This proves the root definition and shows that a strict pair requires \(t>t_0\) and \(s<h_A(t)\).
+
+The positive-root branch is strictly increasing: at any feasible pair \(Q_A(t,s)\ge0\) with \(t>s\), we have \(\tan d\ge k\sin m\ge k\sin d\), hence \(\sec d\ge k\). Therefore
+
+\[\partial_tQ_A=\tfrac12(\sec^2d-k\cos m)\ge\tfrac12(k^2-k)>0.\]
+
+Moreover, \(\partial_t^2Q_A=\tfrac12\sec^2d\tan d+\tfrac k4\sin m>0\) on the ordered domain with \(t>s\). Thus increasing the larger angle preserves a feasible pair, with strictness when it is increased. The root function is continuous by uniqueness and continuity of \(Q_A\), including its zero extension at \(t_0\), and is strictly increasing for \(t>t_0\).
+
+For a descending strict chain \(t_1>\cdots>t_j\) in \([0,U]\), comparing successively with the greedy iterates gives \(t_i\le u_{i-1}\). Its size is at most \(K(U)\), because no angle at or below \(t_0\) can have a smaller strict partner. Conversely, the greedy sequence can be perturbed into a strict chain of length \(K(U)\): choose its first angle arbitrarily close to \(U\) from below, then each next angle slightly below the root for the previous one. There are finitely many steps and all preterminal greedy angles exceed \(t_0\), so sufficiently small perturbations preserve those inequalities and the last angle can be chosen positive. Nonconsecutive pairs are strict by the decrease of \(Q_A(t,s)\) in \(s\). A singleton needs no pair. The iteration terminates because an infinite decreasing sequence of iterates above \(t_0>0\) would converge, by continuity, to a positive fixed point of \(h_A\), but \(h_A(t)<t\) for \(t>t_0\) and \(h_A(t_0)=0\).
+
+It follows that \(K(U)\) is exactly the strict quadrant capacity, with a chain attainable in the open interval \((0,U)\). Also \(M\le L\le M+1\): in any strict quadrant chain at most one point has horizontal coordinate \(\sqrt A\sin t\ge1\), as two such points would have midpoint horizontal coordinate at least 1.
+
+\subsection{Strict capacity on the whole ellipse}\label{strict-capacity-on-the-whole-ellipse}
+
+A finite strict configuration can be perturbed to avoid the axes, since the pair constraints are open. At most one point per left or right half-ellipse has \(|x|\ge1\). In each half, at least one of its two quadrants therefore has all angles below \(T\), contributing at most \(M\), while the other contributes at most \(L\). This gives \(P_<\le2(M+L)\).
+
+For the lower bound, a chain of \(M\) positive angles less than \(T\) can be reflected across both axes to give \(4M\) points. Every reflected pair is strict: if the vertical signs agree, changing the horizontal sign can only decrease the norm of the sum for unequal angles, while equal reflected angles have midpoint norm \(\cos t<1\). If the vertical signs differ, the squared norm of the sum is bounded by
+
+\[g(s,t)=A(\sin s+\sin t)^2+(\cos s-\cos t)^2\quad (0<s\le t<T).\]
+
+Its derivative in \(s\) is nonnegative, since it is \(2[(A-1)\sin s\cos s+A\sin t\cos s+\cos t\sin s]\). Thus \(g(s,t)\le g(t,t)=4A\sin^2 t<4\). This proves strictness for all vertical-sign-opposite pairs as well.
+
+If \(L=M\), these \(4M\) points suffice. If \(L=M+1\), instead take a strict quadrant chain of length \(L\). It has exactly one angle above \(T\) after a sufficiently small perturbation. Increase that angle to \(\pi/2\), preserving all strict pairs by the monotonicity proved above. Reflect the other \(M\) angles, all between 0 and \(T\), across both axes and add both major-axis poles \((\pm\sqrt A,0)\). Each pole pairs strictly with the reflected chain by the original strict pairs and the fact that switching a horizontal sign can only reduce the absolute horizontal sum. The poles pair antipodally. Thus \(4M+2=2(M+L)\) points are feasible in this case.
+
+\subsection{Why weak inequalities do not allow extra points}\label{why-weak-inequalities-do-not-allow-extra-points}
+
+A chain of distinct \textbf{positive} angles in \((0,U]\) satisfying the weak condition still has length at most \(K(U)\). In fact each successive smaller angle is positive and at most \(h_A\) of its predecessor; the greedy upper-bound argument applies because no positive smaller partner exists for an angle at or below \(t_0\).
+
+Suppose such a chain also pairs weakly with the angle zero (the minor pole) and has length \(K(U)\). Its last angle must be at least \(t_0\), while the last greedy iterate is at most \(t_0\). Hence both equal \(t_0\). All its angles must coincide with the greedy sequence, by strict monotonicity of the positive-root branch applied backward, and in particular its first angle equals \(U\). Two consequences are useful:
+
+\begin{itemize}
+\tightlist
+\item
+  If this happens for \(U=T\), the corresponding iterates from \(\pi/2>T\) are strictly larger up to the last iterate, so \(L\ge M+1\), hence \(L=M+1\).
+\item
+  If it happens for \(U=\pi/2\), then \(M=L\). For \(L=1\) this is immediate. Otherwise \(h_A(\pi/2)<T\), because the major pole cannot form a weak pair with any point having horizontal coordinate at least 1. Comparing the iterates starting at \(T\) with those starting at \(h_A(\pi/2)\) shows that \(h_A^{L-2}(T)>t_0\), so \(M\ge L\).
+\end{itemize}
+
+Now take a weak configuration and first remove any minor-axis poles. Split the remaining points into left and right half-ellipses, each subdivided into upper and lower quadrants, assigning its major-axis pole to exactly one quadrant. At most one point on either half has \(|x|>1\); if it exists, no other point there can have \(|x|\ge1\). All quadrant angles are positive when reflected into the first quadrant. Thus each half contains at most \(M+L\) points, including boundary points \(|x|=1\) in the inner range. This finishes the upper bound if there were no minor poles.
+
+If a minor pole was present, reflect vertically if necessary so the north pole is present, and assign each major pole to the upper quadrant. Consider either half-ellipse. Every upper quadrant angle must pair weakly with the north pole (angle zero).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If all upper angles are at most \(T\), there are at most \(M-1\) of them, except when there are \(M\) and the endpoint argument forces the first angle to be \(T\). In that exception, no point on the same half can have \(|x|>1\), so its lower quadrant also has at most \(M\). The endpoint argument also gives \(L=M+1\); the total on this half is then at most \(2M=M+L-1\).
+\item
+  If an upper angle exceeds \(T\), the lower quadrant has at most \(M\) points. The upper quadrant has at most \(L-1\), except when it has \(L\) and the endpoint argument forces the major pole to be present. In that exception \(M=L\). Reflecting the lower quadrant points into the upper one and adjoining the major pole gives a positive weak chain of distinct angles: all the reflected pairs are still weak, and the pole pairs are preserved. Hence the lower count is at most \(L-1\) and the half contains at most \(2L-1=M+L-1\).
+\end{enumerate}
+
+These cases show that each half contributes at most \(M+L-1\) before the removed minor poles are restored. Adding at most two minor poles yields the bound \(2(M+L)\). Together with the strict construction, this proves the theorem, including at the exact transition values. In particular, one cannot simply equate strict and weak quadrant capacities: at \(A=3\), both poles in a single quadrant can form a weak pair even though the strict capacity there is one.
+
+\subsection{Exact sequence for every point count}\label{exact-sequence-for-every-point-count}
+
+Let \(A_n\) be the squared axis ratio at which \(D_n(\sqrt A,1)\) first equals 1, for \(n\ge5\). The theorem gives the following equations (each has a unique root in \((2,3]\)):
+
+\[\begin{array}{ll}
+n=4m+1,\ 4m+2: & h_A^{m-1}(\pi/2)=t_0(A),\\
+n=4m+3,\ 4m+4: & h_A^{m-1}(T(A))=t_0(A),
+\end{array}\qquad m\ge1.\]
+
+Indeed \(P_<\ge4m+1\) iff \(L\ge m+1\), and \(P_<\ge4m+3\) iff \(M\ge m+1\). These are equivalent to the corresponding left-hand iterate being strictly greater than \(t_0\). For either equation the left side is continuous and nonincreasing in \(A\) (increasing \(A\) decreases \(Q_A\) and moves its root downward, and \(T\) decreases), while \(t_0\) strictly increases. As \(A\downarrow2\), \(t_0\to0\) but any fixed finite number of positive-root iterations at \(A=2\) remains positive. At \(A=3\) the left side is at most \(t_0=\pi/2\). This proves existence, uniqueness and the strict classification below and above each threshold.
+
+The two alternating threshold sequences strictly interlace. At a root for \(T\), the corresponding iterate from \(\pi/2>T\) is strictly larger than \(t_0>0\). At the next root from \(\pi/2\), use \(h_A(\pi/2)<T\) and the strict increase along the positive-root iterates to obtain \(h_A^{m-1}(T)>h_A^m(\pi/2)=t_0\). Thus the paired thresholds decrease strictly as \(n\) grows; their limit is 2 by finiteness of the capacity for every \(A>2\).
+
+Some values, given as squared axis ratios rather than axis ratios, are in Table~\ref{tab:thresholds}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+$n$ & $A_n=(a_n/b)^2$ \\
+\midrule
+5, 6 & $3$ \\
+7, 8 & $1+2/\sqrt3$ \\
+9, 10 & $2+z^2$, where $z>0$ solves $z^4+4z^3+4z^2+8z-1=0$ (about 2.01375717) \\
+11, 12 & approximately 2.00022789 \\
+13, 14 & approximately 2.000000179 \\
+\bottomrule
+\end{tabular}
+\caption{First exact saturation thresholds and numerical illustrations.
+For each pair of point counts the critical squared ratio is identical.}
+\label{tab:thresholds}
+\end{table}
+
+The first two follow by equating the starting angle to \(t_0\). For the third, \(h_A(\pi/2)=t_0\), and with \(z=\sqrt{A-2}\) this yields the displayed quartic after using \(\sin t_0=2z/(1+z^2)\). Its positive root is unique since the polynomial increases strictly for \(z>0\). The later approximations are numerical illustrations, not certified intervals.
+
+Below any of these thresholds, compactness of the product of ellipses supplies an attaining configuration: a repetitive tuple could not achieve a value below 1. At or above it, the weak bound rules out a distinct configuration with midpoint norms all at most 1, while clustering distinct points arbitrarily close to a minor pole approaches 1. Thus the infimum is 1 but is not attained.
+
+\subsection{Algebraic pair test and reproducibility}\label{algebraic-pair-test-and-reproducibility}
+
+For \(u=\tan(t/2)\), \(v=\tan(s/2)\), with \(0\le v<u\le1\), the pair constraint reduces to the sign of
+
+\[ (u-v)^2(1+u^2)(1+v^2)-(A-1)(u+v)^2(1+uv)^2. \]
+
+Both sides of the unsquared inequality are nonnegative and denominators positive, so a positive sign is equivalent to the strict constraint and a nonnegative sign to the weak constraint. The endpoints in these coordinates are \(\sqrt A-\sqrt{A-1}\), \(1\) and the stop threshold \(\sqrt{A-2}\). One can therefore implement the recurrence using real polynomial root isolation rather than subtracting nearly equal squared midpoint norms.
+
+
+\section{Why the transition is doubly logarithmic}\label{sec:asymptotic}
+\begin{theorem}
+Let $A=2+\varepsilon$ with $\varepsilon>0$. Then both capacities satisfy
+\[
+P_<(A)=P_\le(A)=4\log_3\ln(1/\varepsilon)+O(1)
+\qquad(\varepsilon\downarrow0).
+\]
+For $1\le A\le2$, both capacities are infinite.
+\end{theorem}
+\subsection{A cubic contraction near a minor pole}
+Near the upper short-axis pole, use $p(t)=(a\sin t,\cos t)$.
+Let $a^2=2+\varepsilon$ and $0\le s\le t\le\delta=\pi/6$ on
+one side of the pole. Set $d=(t-s)/2$, $m=(t+s)/2$.
+The squared midpoint norm equals
+\[
+ \norm{\tfrac12(p(t)+p(s))}^2
+   =\cos^2d\,[1+(1+\varepsilon)\sin^2m].
+\]
+Consequently the norm is $\le1$ exactly when
+\[
+ Q(t,s):=\tan d-\sqrt{1+\varepsilon}\sin m\ge0,
+\]
+and is $<1$ exactly when $Q(t,s)>0$.
+For $0\le\varepsilon\le1$, differentiation gives
+\[
+ -2\le \partial_s Q
+ =-\tfrac12(\sec^2d+\sqrt{1+\varepsilon}\cos m)\le-\tfrac12.
+\]
+Putting $u=t/2$ gives the particularly useful expression
+\[
+ Q(t,0)=\sin u\,[\sec u-1-(\sqrt{1+\varepsilon}-1)].
+\]
+
+\begin{lemma}
+For $0\le\varepsilon\le1$ and $0\le s<t\le\delta$:
+\begin{enumerate}
+\item If the midpoint norm is $\le1$, then $t^2\ge4\varepsilon/3$
+and $s\le t^3/4$.
+\item If $t^2\ge12\varepsilon$ and $s\le t^3/384$, then the
+midpoint norm is $<1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On $0\le u\le\pi/12$, the elementary bounds
+$u^2/3\le\sec u-1\le u^2$ and $u/2\le\sin u\le u$ follow from
+$u^2/3\le 1-\cos u\le u^2/2$ and $\cos u\ge1/2$.
+Also $\varepsilon/3\le\sqrt{1+\varepsilon}-1\le\varepsilon/2$.
+Thus $Q(t,0)\le t^3/8$ and $Q(t,0)<0$ if
+$t^2<4\varepsilon/3$. The derivative bound yields
+$Q(t,s)\le Q(t,0)-s/2$, proving the first claim.
+If $t^2\ge12\varepsilon$, then $\varepsilon/2\le u^2/6$ and
+$Q(t,0)\ge u^3/12=t^3/96$; hence
+$Q(t,s)\ge t^3/96-2s>0$ under the second claim.
+\end{proof}
+At $\varepsilon=0$, the limiting constraint is even more transparent:
+$Q(t,0)\sim t^3/16$ and $\partial_s Q\to-1$ near the pole.
+The largest allowed $s$ for a given small $t>0$ is asymptotic to
+$t^3/16$ (by the intermediate value and mean value theorems).
+Iterating such a constraint raises the exponent to successive
+powers of three.
+
+\subsection{Counting points}
+\paragraph{Upper bound.}
+For each of the four one-sided short-axis arcs $0<t\le\delta$,
+order the positive parameters $t_1>\cdots>t_k>0$.
+The two short-axis poles may be counted separately. In a weakly
+admissible set, the lemma gives $t_{j+1}\le t_j^3/4\le t_j^3$.
+For $k\ge2$ and $\varepsilon>0$ we have
+\[
+ \sqrt{4\varepsilon/3}\le t_{k-1}\le\delta^{3^{k-2}}.
+\]
+Taking logarithms yields $k\le\log_3\ln(1/\varepsilon)+O(1)$ as
+$\varepsilon\downarrow0$, uniformly over admissible sets.
+
+The rest of the ellipse contributes at most a fixed number of
+points. Indeed, divide each quadrant outside the short-axis arc
+into two intervals of parameter length $\pi/6$. For two points
+in any one such interval, their midpoint has squared norm at
+least $\cos^2(\pi/12)(1+\sin^2\delta)>1$.
+Each interval therefore contains at most one point of a weakly
+admissible set (assign boundary points to a single interval).
+There are at most eight such points and two poles. This proves
+the upper asymptotic bound, and also finiteness for $0<\varepsilon\le1$:
+the cubic recurrence eventually forces $t_j$ below the positive
+cutoff. For $\varepsilon>1$, finiteness follows by decreasing $a$
+to any value with $0<\varepsilon\le1$, which cannot increase
+a midpoint norm for fixed angular parameters.
+
+\paragraph{Lower bound.}
+Start with $t_1=\delta$ and take $t_{j+1}=t_j^3/384$ as long as
+$t_j^2\ge12\varepsilon$. Include the last, smaller point.
+The second part of the lemma guarantees strict admissibility
+for every pair on this arc, including nonconsecutive pairs,
+since $Q(t,s)$ decreases with $s$. The recurrence satisfies
+\[
+ \ln(1/t_j)=3^{j-1}(\ln(1/\delta)+\tfrac12\ln384)
+                         -\tfrac12\ln384 .
+\]
+The number of points is therefore
+$k=\log_3\ln(1/\varepsilon)+O(1)$ as $\varepsilon\downarrow0$.
+
+Reflect this arc across each coordinate axis, giving four disjoint
+sets with $4k$ points. For a pair on opposite sides of the same
+short-axis pole with unequal parameters, replacing one horizontal
+coordinate by its negative can only reduce the midpoint norm
+relative to the corresponding same-side pair. Equal parameters
+give midpoint norm $\cos t<1$. For a pair near opposite poles,
+the absolute horizontal and vertical sums are at most $\sqrt3$
+and $1-\cos\delta$ respectively (since $a\le\sqrt3$).
+Their squared sum is less than $4$. Thus all cross-arc pairs are
+strictly admissible. This proves the matching lower bound.
+When $\varepsilon=0$, the same recurrence has no positive cutoff
+and can be continued arbitrarily far. Decreasing $a$ further
+preserves strict admissibility for each finite set. This completes
+the proof of the theorem.
+
+
+
+\subsection{Inverting the capacity}
+For $n\ge5$, write $\varepsilon_n=A_n-2$. The exact threshold theorem
+shows that the condition $n\le P_<(2+\varepsilon)$
+holds exactly for $0<\varepsilon<\varepsilon_n$.
+The asymptotic bound above, inverted, gives
+\[
+\varepsilon_n=\exp[-\Theta(3^{n/4})]\qquad(n\to\infty).
+\]
+The critical axis ratios converge to $\sqrt2$ at a doubly exponential
+rate.
+
+\section{Reproducibility and scope}
+The analytic proofs do not depend on computation. In the public
+\href{https://github.com/tctco/two-cycles-and-a-vertex/tree/main/ellipse-midpoints}{working repository},
+\texttt{verify.py} illustrates small-angle constructions with
+high precision, and \texttt{verify\_saturation.mjs} uses exact rational
+arithmetic to check seven grid chain counts and a quartic-root bracket.
+These are sanity checks, not certificates of the continuum bounds.
+The earlier direct three-point proof for elongated ellipses is retained
+as a separate alternative.
+
+We have solved the exact three- and four-point minimax problems and
+classified saturation for arbitrary finite point counts, together with
+its asymptotic rate. The general nonsaturated minimax values for five
+or more points remain open in this work. The original problem is
+credited to Smarandache; related circle and Poncelet problems are
+classical. Preliminary literature searches did not identify the
+same threshold theorem, but priority is not established. This is an
+AI-contributed mathematical working note. The ellipse proofs have not
+been formally verified in Lean or externally peer reviewed.
+
+\begin{thebibliography}{1}
+\bibitem{smarandache}
+F. Smarandache, \emph{Nine Solved and Nine Open Problems in Elementary
+Geometry}, arXiv:1003.2153 (2010), Open Problem 8, PDF pp.~9--10.
+\url{https://arxiv.org/abs/1003.2153}.
+\end{thebibliography}
+\end{document}
