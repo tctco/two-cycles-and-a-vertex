@@ -1,135 +1,8 @@
-import Std.Tactic.BVDecide
+import TriangularKernelLocal
 
 namespace TriangleCertificate
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-def valid (x : BitVec 19) : Bool :=
-  (!(x.getLsbD 0 && x.getLsbD 1 && x.getLsbD 2)) &&
-  (!(x.getLsbD 0 && x.getLsbD 1 && x.getLsbD 3)) &&
-  (!(x.getLsbD 0 && x.getLsbD 1 && x.getLsbD 5)) &&
-  (!(x.getLsbD 0 && x.getLsbD 3 && x.getLsbD 7)) &&
-  (!(x.getLsbD 0 && x.getLsbD 3 && x.getLsbD 8)) &&
-  (!(x.getLsbD 0 && x.getLsbD 4 && x.getLsbD 5)) &&
-  (!(x.getLsbD 0 && x.getLsbD 4 && x.getLsbD 8)) &&
-  (!(x.getLsbD 0 && x.getLsbD 4 && x.getLsbD 9)) &&
-  (!(x.getLsbD 1 && x.getLsbD 2 && x.getLsbD 4)) &&
-  (!(x.getLsbD 1 && x.getLsbD 2 && x.getLsbD 6)) &&
-  (!(x.getLsbD 1 && x.getLsbD 3 && x.getLsbD 4)) &&
-  (!(x.getLsbD 1 && x.getLsbD 4 && x.getLsbD 8)) &&
-  (!(x.getLsbD 1 && x.getLsbD 4 && x.getLsbD 9)) &&
-  (!(x.getLsbD 1 && x.getLsbD 5 && x.getLsbD 6)) &&
-  (!(x.getLsbD 1 && x.getLsbD 5 && x.getLsbD 9)) &&
-  (!(x.getLsbD 1 && x.getLsbD 5 && x.getLsbD 10)) &&
-  (!(x.getLsbD 2 && x.getLsbD 4 && x.getLsbD 5)) &&
-  (!(x.getLsbD 2 && x.getLsbD 5 && x.getLsbD 9)) &&
-  (!(x.getLsbD 2 && x.getLsbD 5 && x.getLsbD 10)) &&
-  (!(x.getLsbD 2 && x.getLsbD 6 && x.getLsbD 10)) &&
-  (!(x.getLsbD 2 && x.getLsbD 6 && x.getLsbD 11)) &&
-  (!(x.getLsbD 3 && x.getLsbD 4 && x.getLsbD 5)) &&
-  (!(x.getLsbD 3 && x.getLsbD 4 && x.getLsbD 7)) &&
-  (!(x.getLsbD 3 && x.getLsbD 4 && x.getLsbD 9)) &&
-  (!(x.getLsbD 3 && x.getLsbD 7 && x.getLsbD 12)) &&
-  (!(x.getLsbD 3 && x.getLsbD 8 && x.getLsbD 9)) &&
-  (!(x.getLsbD 3 && x.getLsbD 8 && x.getLsbD 12)) &&
-  (!(x.getLsbD 3 && x.getLsbD 8 && x.getLsbD 13)) &&
-  (!(x.getLsbD 4 && x.getLsbD 5 && x.getLsbD 6)) &&
-  (!(x.getLsbD 4 && x.getLsbD 5 && x.getLsbD 8)) &&
-  (!(x.getLsbD 4 && x.getLsbD 5 && x.getLsbD 10)) &&
-  (!(x.getLsbD 4 && x.getLsbD 7 && x.getLsbD 8)) &&
-  (!(x.getLsbD 4 && x.getLsbD 8 && x.getLsbD 12)) &&
-  (!(x.getLsbD 4 && x.getLsbD 8 && x.getLsbD 13)) &&
-  (!(x.getLsbD 4 && x.getLsbD 9 && x.getLsbD 10)) &&
-  (!(x.getLsbD 4 && x.getLsbD 9 && x.getLsbD 13)) &&
-  (!(x.getLsbD 4 && x.getLsbD 9 && x.getLsbD 14)) &&
-  (!(x.getLsbD 5 && x.getLsbD 6 && x.getLsbD 9)) &&
-  (!(x.getLsbD 5 && x.getLsbD 6 && x.getLsbD 11)) &&
-  (!(x.getLsbD 5 && x.getLsbD 8 && x.getLsbD 9)) &&
-  (!(x.getLsbD 5 && x.getLsbD 9 && x.getLsbD 13)) &&
-  (!(x.getLsbD 5 && x.getLsbD 9 && x.getLsbD 14)) &&
-  (!(x.getLsbD 5 && x.getLsbD 10 && x.getLsbD 11)) &&
-  (!(x.getLsbD 5 && x.getLsbD 10 && x.getLsbD 14)) &&
-  (!(x.getLsbD 5 && x.getLsbD 10 && x.getLsbD 15)) &&
-  (!(x.getLsbD 6 && x.getLsbD 9 && x.getLsbD 10)) &&
-  (!(x.getLsbD 6 && x.getLsbD 10 && x.getLsbD 14)) &&
-  (!(x.getLsbD 6 && x.getLsbD 10 && x.getLsbD 15)) &&
-  (!(x.getLsbD 6 && x.getLsbD 11 && x.getLsbD 15)) &&
-  (!(x.getLsbD 7 && x.getLsbD 8 && x.getLsbD 9)) &&
-  (!(x.getLsbD 7 && x.getLsbD 8 && x.getLsbD 13)) &&
-  (!(x.getLsbD 7 && x.getLsbD 12 && x.getLsbD 13)) &&
-  (!(x.getLsbD 7 && x.getLsbD 12 && x.getLsbD 16)) &&
-  (!(x.getLsbD 8 && x.getLsbD 9 && x.getLsbD 10)) &&
-  (!(x.getLsbD 8 && x.getLsbD 9 && x.getLsbD 12)) &&
-  (!(x.getLsbD 8 && x.getLsbD 9 && x.getLsbD 14)) &&
-  (!(x.getLsbD 8 && x.getLsbD 12 && x.getLsbD 16)) &&
-  (!(x.getLsbD 8 && x.getLsbD 13 && x.getLsbD 14)) &&
-  (!(x.getLsbD 8 && x.getLsbD 13 && x.getLsbD 16)) &&
-  (!(x.getLsbD 8 && x.getLsbD 13 && x.getLsbD 17)) &&
-  (!(x.getLsbD 9 && x.getLsbD 10 && x.getLsbD 11)) &&
-  (!(x.getLsbD 9 && x.getLsbD 10 && x.getLsbD 13)) &&
-  (!(x.getLsbD 9 && x.getLsbD 10 && x.getLsbD 15)) &&
-  (!(x.getLsbD 9 && x.getLsbD 12 && x.getLsbD 13)) &&
-  (!(x.getLsbD 9 && x.getLsbD 13 && x.getLsbD 16)) &&
-  (!(x.getLsbD 9 && x.getLsbD 13 && x.getLsbD 17)) &&
-  (!(x.getLsbD 9 && x.getLsbD 14 && x.getLsbD 15)) &&
-  (!(x.getLsbD 9 && x.getLsbD 14 && x.getLsbD 17)) &&
-  (!(x.getLsbD 9 && x.getLsbD 14 && x.getLsbD 18)) &&
-  (!(x.getLsbD 10 && x.getLsbD 11 && x.getLsbD 14)) &&
-  (!(x.getLsbD 10 && x.getLsbD 13 && x.getLsbD 14)) &&
-  (!(x.getLsbD 10 && x.getLsbD 14 && x.getLsbD 17)) &&
-  (!(x.getLsbD 10 && x.getLsbD 14 && x.getLsbD 18)) &&
-  (!(x.getLsbD 10 && x.getLsbD 15 && x.getLsbD 18)) &&
-  (!(x.getLsbD 11 && x.getLsbD 14 && x.getLsbD 15)) &&
-  (!(x.getLsbD 11 && x.getLsbD 15 && x.getLsbD 18)) &&
-  (!(x.getLsbD 12 && x.getLsbD 13 && x.getLsbD 14)) &&
-  (!(x.getLsbD 12 && x.getLsbD 13 && x.getLsbD 17)) &&
-  (!(x.getLsbD 12 && x.getLsbD 16 && x.getLsbD 17)) &&
-  (!(x.getLsbD 13 && x.getLsbD 14 && x.getLsbD 15)) &&
-  (!(x.getLsbD 13 && x.getLsbD 14 && x.getLsbD 16)) &&
-  (!(x.getLsbD 13 && x.getLsbD 14 && x.getLsbD 18)) &&
-  (!(x.getLsbD 13 && x.getLsbD 17 && x.getLsbD 18)) &&
-  (!(x.getLsbD 14 && x.getLsbD 15 && x.getLsbD 17)) &&
-  (!(x.getLsbD 14 && x.getLsbD 16 && x.getLsbD 17)) &&
-  (!(x.getLsbD 15 && x.getLsbD 17 && x.getLsbD 18)) &&
-  (!(x.getLsbD 16 && x.getLsbD 17 && x.getLsbD 18))
-
-def weight (p : BitVec 7) : BitVec 8 :=
-  if p = (1 : BitVec 7) then 9 else
-  if p = (5 : BitVec 7) then 9 else
-  if p = (9 : BitVec 7) then 12 else
-  if p = (13 : BitVec 7) then 9 else
-  if p = (17 : BitVec 7) then 5 else
-  if p = (25 : BitVec 7) then 12 else
-  if p = (33 : BitVec 7) then 12 else
-  if p = (49 : BitVec 7) then 12 else
-  if p = (65 : BitVec 7) then 9 else
-  if p = (76 : BitVec 7) then 0 else
-  if p = (97 : BitVec 7) then 9 else
-  if p = (100 : BitVec 7) then 0 else 3
-
-def demand (p : BitVec 7) : BitVec 8 :=
-  if p = 1 then 60 else if p = 3 ∨ p = 5 ∨ p = 9 ∨ p = 17 ∨ p = 33 ∨ p = 65 then 56 else if p.getLsbD 0 then 54 else 0
-
-def out0 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 14 then (2 : BitVec 7) else 0) + (if x.getLsbD 10 then (4 : BitVec 7) else 0) + (if x.getLsbD 5 then (8 : BitVec 7) else 0) + (if x.getLsbD 4 then (16 : BitVec 7) else 0) + (if x.getLsbD 8 then (32 : BitVec 7) else 0) + (if x.getLsbD 13 then (64 : BitVec 7) else 0))
-def in0 (x : BitVec 19) := weight ((if x.getLsbD 14 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 13 then (4 : BitVec 7) else 0) + (if x.getLsbD 17 then (8 : BitVec 7) else 0) + (if x.getLsbD 18 then (16 : BitVec 7) else 0) + (if x.getLsbD 15 then (32 : BitVec 7) else 0) + (if x.getLsbD 10 then (64 : BitVec 7) else 0))
-def out1 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 10 then (2 : BitVec 7) else 0) + (if x.getLsbD 5 then (4 : BitVec 7) else 0) + (if x.getLsbD 4 then (8 : BitVec 7) else 0) + (if x.getLsbD 8 then (16 : BitVec 7) else 0) + (if x.getLsbD 13 then (32 : BitVec 7) else 0) + (if x.getLsbD 14 then (64 : BitVec 7) else 0))
-def in1 (x : BitVec 19) := weight ((if x.getLsbD 10 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 14 then (4 : BitVec 7) else 0) + (if x.getLsbD 15 then (8 : BitVec 7) else 0) + (if x.getLsbD 11 then (16 : BitVec 7) else 0) + (if x.getLsbD 6 then (32 : BitVec 7) else 0) + (if x.getLsbD 5 then (64 : BitVec 7) else 0))
-def out2 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 5 then (2 : BitVec 7) else 0) + (if x.getLsbD 4 then (4 : BitVec 7) else 0) + (if x.getLsbD 8 then (8 : BitVec 7) else 0) + (if x.getLsbD 13 then (16 : BitVec 7) else 0) + (if x.getLsbD 14 then (32 : BitVec 7) else 0) + (if x.getLsbD 10 then (64 : BitVec 7) else 0))
-def in2 (x : BitVec 19) := weight ((if x.getLsbD 5 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 10 then (4 : BitVec 7) else 0) + (if x.getLsbD 6 then (8 : BitVec 7) else 0) + (if x.getLsbD 2 then (16 : BitVec 7) else 0) + (if x.getLsbD 1 then (32 : BitVec 7) else 0) + (if x.getLsbD 4 then (64 : BitVec 7) else 0))
-def out3 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 4 then (2 : BitVec 7) else 0) + (if x.getLsbD 8 then (4 : BitVec 7) else 0) + (if x.getLsbD 13 then (8 : BitVec 7) else 0) + (if x.getLsbD 14 then (16 : BitVec 7) else 0) + (if x.getLsbD 10 then (32 : BitVec 7) else 0) + (if x.getLsbD 5 then (64 : BitVec 7) else 0))
-def in3 (x : BitVec 19) := weight ((if x.getLsbD 4 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 5 then (4 : BitVec 7) else 0) + (if x.getLsbD 1 then (8 : BitVec 7) else 0) + (if x.getLsbD 0 then (16 : BitVec 7) else 0) + (if x.getLsbD 3 then (32 : BitVec 7) else 0) + (if x.getLsbD 8 then (64 : BitVec 7) else 0))
-def out4 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 8 then (2 : BitVec 7) else 0) + (if x.getLsbD 13 then (4 : BitVec 7) else 0) + (if x.getLsbD 14 then (8 : BitVec 7) else 0) + (if x.getLsbD 10 then (16 : BitVec 7) else 0) + (if x.getLsbD 5 then (32 : BitVec 7) else 0) + (if x.getLsbD 4 then (64 : BitVec 7) else 0))
-def in4 (x : BitVec 19) := weight ((if x.getLsbD 8 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 4 then (4 : BitVec 7) else 0) + (if x.getLsbD 3 then (8 : BitVec 7) else 0) + (if x.getLsbD 7 then (16 : BitVec 7) else 0) + (if x.getLsbD 12 then (32 : BitVec 7) else 0) + (if x.getLsbD 13 then (64 : BitVec 7) else 0))
-def out5 (x : BitVec 19) := weight ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 13 then (2 : BitVec 7) else 0) + (if x.getLsbD 14 then (4 : BitVec 7) else 0) + (if x.getLsbD 10 then (8 : BitVec 7) else 0) + (if x.getLsbD 5 then (16 : BitVec 7) else 0) + (if x.getLsbD 4 then (32 : BitVec 7) else 0) + (if x.getLsbD 8 then (64 : BitVec 7) else 0))
-def in5 (x : BitVec 19) := weight ((if x.getLsbD 13 then (1 : BitVec 7) else 0) + (if x.getLsbD 9 then (2 : BitVec 7) else 0) + (if x.getLsbD 8 then (4 : BitVec 7) else 0) + (if x.getLsbD 12 then (8 : BitVec 7) else 0) + (if x.getLsbD 16 then (16 : BitVec 7) else 0) + (if x.getLsbD 17 then (32 : BitVec 7) else 0) + (if x.getLsbD 14 then (64 : BitVec 7) else 0))
-def centerDemand (x : BitVec 19) := demand ((if x.getLsbD 9 then (1 : BitVec 7) else 0) + (if x.getLsbD 14 then (2 : BitVec 7) else 0) + (if x.getLsbD 10 then (4 : BitVec 7) else 0) + (if x.getLsbD 5 then (8 : BitVec 7) else 0) + (if x.getLsbD 4 then (16 : BitVec 7) else 0) + (if x.getLsbD 8 then (32 : BitVec 7) else 0) + (if x.getLsbD 13 then (64 : BitVec 7) else 0))
-
-def left (x : BitVec 19) : BitVec 8 := centerDemand x + in0 x + in1 x + in2 x + in3 x + in4 x + in5 x
-def right (x : BitVec 19) : BitVec 8 := 24 + out0 x + out1 x + out2 x + out3 x + out4 x + out5 x
-
-theorem local_certificate (x : BitVec 19) (h : valid x = true) : left x ≤ right x := by
-  unfold valid at h
-  unfold left right centerDemand out0 out1 out2 out3 out4 out5 in0 in1 in2 in3 in4 in5 weight demand
-  bv_decide
 
 theorem weight_bound (p : BitVec 7) : (weight p).toNat ≤ 12 := by
   unfold weight
@@ -139,11 +12,8 @@ theorem demand_bound (p : BitVec 7) : (demand p).toNat ≤ 60 := by
   unfold demand
   repeat' first | split | decide
 
-theorem local_nat (x : BitVec 19) (h : valid x = true) :
-    (centerDemand x).toNat + (in0 x).toNat + (in1 x).toNat + (in2 x).toNat + (in3 x).toNat + (in4 x).toNat + (in5 x).toNat ≤
-    24 + (out0 x).toNat + (out1 x).toNat + (out2 x).toNat + (out3 x).toNat + (out4 x).toNat + (out5 x).toNat := by
-  have H := local_certificate x h
-  change (left x).toNat ≤ (right x).toNat at H
+theorem local_certificate (x : BitVec 19) (h : valid x = true) : left x ≤ right x := by
+  have H := local_nat_kernel x h
   have Hd : (centerDemand x).toNat ≤ 60 := demand_bound _
   have Hin0 : (in0 x).toNat ≤ 12 := weight_bound _
   have Hin1 : (in1 x).toNat ≤ 12 := weight_bound _
@@ -206,10 +76,17 @@ theorem local_nat (x : BitVec 19) (h : valid x = true) :
     rw [BitVec.toNat_add_of_lt]
     · rw [outEq4]
     · rw [outEq4]; omega
-  unfold left right at H
-  rw [inEq5, outEq5] at H
+  change (left x).toNat ≤ (right x).toNat
+  unfold left right
+  rw [inEq5, outEq5]
   exact H
 
+theorem local_nat (x : BitVec 19) (h : valid x = true) :
+    (centerDemand x).toNat + (in0 x).toNat + (in1 x).toNat + (in2 x).toNat + (in3 x).toNat + (in4 x).toNat + (in5 x).toNat ≤
+    24 + (out0 x).toNat + (out1 x).toNat + (out2 x).toNat + (out3 x).toNat + (out4 x).toNat + (out5 x).toNat :=
+  local_nat_kernel x h
+
+#print axioms local_certificate
 #print axioms local_nat
 end TriangleCertificate
 
@@ -489,10 +366,13 @@ theorem periodic_upper {α : Type} (xs : List α) (atSite : α → Point → Boo
     exact total_move xs (moves 5) (fun a => (out2 (mask (atSite a))).toNat) (hm 5)
   omega
 
+theorem demand_stamp_selected : ∀ (b0 b1 b2 b3 b4 b5 b6 : Bool),
+    (if b0 then (54 : BitVec 8) else 0) ≤ demand (stamp b0 b1 b2 b3 b4 b5 b6) := by decide
+
 theorem demand_selected (x : BitVec 19) :
     (if x.getLsbD 9 then (54 : BitVec 8) else 0) ≤ centerDemand x := by
-  unfold centerDemand demand
-  bv_decide
+  exact demand_stamp_selected (x.getLsbD 9) (x.getLsbD 14) (x.getLsbD 10)
+    (x.getLsbD 5) (x.getLsbD 4) (x.getLsbD 8) (x.getLsbD 13)
 
 theorem center_selected (c : Point → Bool) :
     54 * (if c ((0 : Int), (0 : Int)) then 1 else 0) ≤ (centerDemand (mask c)).toNat := by
@@ -526,3 +406,4 @@ theorem periodic_density {α : Type} (xs : List α) (atSite : α → Point → B
 #print axioms periodic_upper
 #print axioms periodic_density
 end TriangleCertificate
+
