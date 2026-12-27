@@ -32,7 +32,8 @@ $2n/3$, resolving every length, including $8$ and $11$. We give small
 explicit extremizers of only 14 or 16 vertices for every length not
 divisible by three, and a single 22-vertex factor for all lengths at
 least six. The minimum cluster number of any attaining first factor
-is exactly six when $3\nmid n$. This is a cluster analogue
+is exactly six when $3\nmid n$. The minimum factor orders for $C_7$
+and $C_8$ are exactly 14 and 16. This is a cluster analogue
 of a classical independence-number identity due to Hales, not a new
 claim about the independence-number identity.
 \end{abstract}
@@ -401,11 +402,43 @@ equal, contradicting distinctness of consecutive coordinates.
 Therefore $D\ne3$, so $D\ge6$. Theorem~\ref{thm:small} attains six.
 \end{proof}
 
+\begin{corollary}[Exact minimum factor order for $C_7$ and $C_8$]
+If $n\in\{7,8\}$ and an unweighted factor $G$ attains the
+amplification $2n/3$, then $|V(G)|\ge2n$. The factors $F_7,F_8$
+show that these bounds are sharp. Consequently the minimum order
+of a single factor attaining $2n/3$ for every $n\ge6$ lies
+between 16 and 22.
+\end{corollary}
+\begin{proof}
+In the tight row decomposition above, let $W_i$ be the set of first
+coordinates in rows of type $E_i$. The same first coordinate cannot
+occur twice at one start, since both rows would contain the same
+product points. Thus $|W_i|=D/3$. Each $W_i$ is a cluster: its rows
+in the same product component give a clique of first coordinates,
+and different components are anticomplete. For distinct starts at
+cyclic distance one or two their vertical edges touch, and they
+cannot lie in the same product clique. Their first-coordinate sets
+are therefore disjoint and anticomplete. In particular the union
+of any three consecutive $W_i$ is a cluster of size $D$.
+
+Suppose $x\in W_i\cap W_j$ for distinct starts. Rotate and reflect
+so $i=0$ and $j=d$ is the shorter cyclic distance. Necessarily
+$d\ge3$. For $n=7$ only $d=3$ is possible; for $n=8$, $d=3$ or
+$d=4$. If $d=3$, consider starts $4,5,6$; if $d=4$, consider
+$1,2,3$. Each of these three starts is at distance one or two
+from at least one of $i,j$. Hence $x$ is distinct from and
+nonadjacent to every vertex in their union. Adding $x$ gives a
+cluster of size $D+1$, a contradiction. All $W_i$ are pairwise
+disjoint, so $|V(G)|\ge nD/3\ge2n$. The construction above supplies
+equality at $C_7$ and $C_8$; the universal lower bound follows from
+$C_8$ and the upper bound from $F_*$.
+\end{proof}
+
 For instance the previous 22-vertex test factor for $C_{11}$
 can now be replaced by the same 16-vertex factor as for $C_8$.
 Even for $C_{100}$, a 14-vertex factor attains the exact product
-optimum $400$ from $\A(F_7)=6$. We make no claim that any of the
-listed factor orders is minimal.
+optimum $400$ from $\A(F_7)=6$. The minimum orders at larger lengths, and the minimum order
+of a universal factor, remain undetermined here.
 
 \section{Relation to fractional IUC and verification}
 Hosseinian and Butenko \cite[Sec. 3.1]{hb} study a fractional
@@ -436,11 +469,14 @@ product points they construct and validate component-labelled rows,
 enumerate all nonempty cliques, and prove exact objective decomposition.
 They also derive certificate optimality from a matching finite primal
 load and dual cover.
-Four additional modules establish the cyclic word's distance properties,
+Five additional modules establish the cyclic word's distance properties,
 its explicit $4n$-vertex P3-free product witness, the exact cluster
 capacities six of $F_7,F_8$ by kernel reduction, and the period-three
-rigidity lemmas. The row-count connection for the final rigidity theorem
-and the shared-type amalgamation are conventional proofs. The existence
+rigidity lemmas. The minimum-order argument's finite covering
+certificates, no-reuse lemma and cardinality bound from tight row
+projections are checked in \texttt{MinOrder.lean}. The row-count
+connection from an arbitrary attaining product cluster and the
+shared-type amalgamation are conventional proofs. The existence
 of an optimal rational LP certificate and the extension to real weights
 also use conventional proofs. The independent Python verifier checks
 cycle certificates, the 22-vertex amalgamation, small examples and random

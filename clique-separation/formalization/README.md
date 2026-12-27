@@ -6,7 +6,7 @@ Lean 4.19.0, no Mathlib. Run from this directory:
 bash check.sh
 ```
 
-The checker copies the nine source files to a fresh temporary directory,
+The checker copies the ten source files to a fresh temporary directory,
 compiles their dependencies and checks the final theorems. All printed
 axiom lists contain only standard Lean axioms (`propext`,
 `Classical.choice`, and `Quot.sound`).
@@ -91,4 +91,20 @@ The original-graph row-count bridge in the minimal cluster number
 theorem, the fixed 22-vertex amalgamation, and the general cycle
 upper ratio rely on the conventional paper proofs. The 22-vertex
 factor and all explicit cycles n=6..100 also have independent Python
-checks. There is no claim of minimum factor order or of priority.
+checks. There is no claim of priority.
+
+## Exact factor order at C7 and C8 (28 December)
+
+- `MinOrder.lean` (221 lines): `cover_seven` and `cover_eight`
+  check the finite covering property by explicit index cases and kernel
+  reduction. `no_reuse` rules out reuse of any base vertex across
+  distinct edge starts under tight projection constraints.
+  `tight_projection_order` proves the resulting uniform-size counting
+  bound; `order_seven_or_eight` derives the sharp lower bound 2n from
+  rows of size at least two. The row hypotheses follow from an attaining
+  graph's product cluster by the conventional proof in the paper.
+
+Together with the previously checked small-factor construction, the
+corollary gives minimum orders 14 and 16, and the conventional
+universal order interval [16, 22]. No claim is made about priority or
+minimum orders at larger lengths.

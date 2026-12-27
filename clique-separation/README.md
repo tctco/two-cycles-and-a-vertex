@@ -22,7 +22,9 @@ For all n >= 7 not divisible by three, the attaining factor can have only
 14 or 16 vertices, and **one fixed 22-vertex factor** works for every
 n >= 6. Its cluster number is six. An attaining unweighted factor
 must have cluster number at least six (and divisible by three) when
-n is not divisible by three. We do not claim minimum factor order. The unweighted cycle classification
+n is not divisible by three. Moreover the minimum factor orders for C7 and C8 are exactly 14 and 16.
+The minimum order of a universal factor lies in [16, 22]; larger-cycle
+minimum orders are not determined here. The unweighted cycle classification
 here complements the previous [weighted-cycle note](../weighted-cycles/).
 
 ## Reproduce
@@ -42,9 +44,10 @@ See [the exact theorem scope and reproduction commands](formalization/README.md)
 Only standard Lean axioms are reported. The existence of an optimal
 rational certificate from LP theory, the extension to arbitrary
 nonnegative real weights, are conventional proofs; the real LP theorem is not fully formalized.
-Four additional Lean modules (480 lines) verify the cyclic word, original
+Five additional Lean modules (701 lines) verify the cyclic word, original
 4n-vertex construction, exact capacities of both small factors, and
-period-three rigidity. The connection of rigidity to arbitrary
+period-three rigidity. The finite covering certificates and minimum-order
+bound from tight row projections are checked in MinOrder.lean. The connection of rigidity to arbitrary
 optimal product rows, and the 22-vertex amalgamation, remain conventional. The independent verifier
 is finite evidence, not a proof of the universal result.
 

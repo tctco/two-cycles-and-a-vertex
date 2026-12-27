@@ -153,6 +153,22 @@ def small_cycle_amplifiers():
     print(f'Fixed 22-vertex factor: all {count} seven-subsets excluded, {checks} cycle witnesses verified (n=6..100)')
 
 
+def minimum_order_cover():
+    # Independent arithmetic check for the no-reuse argument.
+    count=0
+    for n in (7,8):
+        def dist(i,j): return min((i-j)%n,(j-i)%n)
+        def near(i,j): return dist(i,j) in (1,2)
+        for i,j in combinations(range(n),2):
+            if near(i,j): continue
+            assert any(all(near(i,k) or near(j,k)
+                           for k in (a,(a+1)%n,(a+2)%n))
+                       for a in range(n))
+            count+=1
+    assert count==19
+    print(f'Minimum-order cover: {count} non-near pairs certified in C7 and C8')
+
+
 def random_checks():
     rng=Random(0x52c391)
     count=0
@@ -199,4 +215,5 @@ def random_checks():
 if __name__=='__main__':
     cycle_checks()
     small_cycle_amplifiers()
+    minimum_order_cover()
     random_checks()
