@@ -35,9 +35,9 @@ claim about the independence-number identity.
 \end{abstract}
 
 \noindent\textit{Status.} Research working note, not peer reviewed.
-The combinatorial upper and lower mechanisms have accompanying Lean 4
-checks for integer weights; the full real-weight LP result and applications
-are conventional proofs. Priority has not been established.
+The original-graph upper bound and exact attaining construction have
+Lean 4 proofs for integer weights from a rational LP certificate;
+the full real-weight LP result and applications are conventional proofs. Priority has not been established.
 
 \section{Motivation and notation}
 When a network is to be divided into internally complete and mutually
@@ -325,17 +325,16 @@ fractional colouring and relative independence did not identify the
 same induced-cluster formula; this is not a proof of priority.
 
 \paragraph{Formal and computational checks.}
-The accompanying Lean 4.19.0 file proves the finite integer
-independent-clone graph bound and attainment
-(\texttt{blowup\_graph\_exact}), stable-type projection loads
-(\texttt{all\_independent\_loads}), objective decomposition
-(\texttt{load\_objective}), upper bound conditional on the prescribed
-integer dual bound (\texttt{upper\_from\_dual}), and product witness
-structure and score. The formal model represents finite selections by
-ordered fibres and component-labelled rows. It does not formalize
-the row construction from arbitrary finite graph data, enumerate all
-cliques, or prove rational polytope attainment for real objectives.
-The remaining steps and corollaries are conventional proofs. The
+The accompanying five Lean 4.19.0 modules prove the original finite
+graph upper bound and exact first-factor and product optima for an
+attaining construction, given a rational LP optimum certificate
+(see the final theorems in \texttt{IntegerMain.lean}). From actual selected
+product points they construct and validate component-labelled rows,
+enumerate all nonempty cliques, and prove exact objective decomposition.
+They also derive certificate optimality from a matching finite primal
+load and dual cover.
+Existence of an optimal rational LP certificate, the extension to real
+weights, and the corollaries remain conventional proofs. The
 independent Python verifier checks the explicit cycle certificates,
 small examples and a range of random finite instances. These checks
 support, but cannot replace, the general mathematical argument.

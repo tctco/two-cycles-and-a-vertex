@@ -23,18 +23,21 @@ here complements the previous [weighted-cycle note](../weighted-cycles/).
 ## Reproduce
 
 - `python verify.py` (standard library; checks cycle certificates, literal witness adjacency, clone-block optimum and 24 seeded random finite trials).
-- `lean formalization/Separation.lean` with Lean 4.19.0, no Mathlib needed.
+- `bash formalization/check.sh` with Lean 4.19.0, no Mathlib needed.
 - The LaTeX source builds with ordinary pdfLaTeX (two passes).
 
-The Lean file verifies the actual finite ordered-fibre clone optimum,
-stable-set projection capacity of labelled product rows, finite objective
-decomposition, integer upper bound conditional on the specified dual bound,
-and the lower witness adjacency and score. It reports only the standard
-Lean axioms propext, Classical.choice and Quot.sound. The real-weight LP
-attainment argument, construction of the row representation from an
-arbitrary finite graph, and corollaries are conventional proofs, not an
-end-to-end Lean theorem. The independent verifier is finite evidence,
-not a proof of the universal result.
+The five Lean modules (1,644 lines) now verify both the original finite
+graph upper bound and exact attaining first-factor and product optima,
+given an optimal rational LP certificate. They construct the actual
+component-labelled rows, enumerate all nonempty clique types, verify
+the finite clone graph and its product, and derive certificate
+optimality from a matching finite integer primal/dual cover.
+See [the exact theorem scope and reproduction commands](formalization/README.md).
+Only standard Lean axioms are reported. The existence of an optimal
+rational certificate from LP theory, the extension to arbitrary
+nonnegative real weights, and corollaries are conventional proofs;
+the real LP theorem is not fully formalized. The independent verifier
+is finite evidence, not a proof of the universal result.
 
 ## Prior art and status
 
