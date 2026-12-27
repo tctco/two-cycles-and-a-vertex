@@ -10,6 +10,7 @@ Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong
 
 | Note | Result | Read / reproduce |
 | --- | --- | --- |
+| **How much can a factor amplify an induced cluster?** | Exact maximum strong-product amplification for any weighted graph factor via fractional colouring of its clique-separation graph. The integer combinatorial core is Lean-checked; the full LP theorem has a conventional proof. | [PDF](clique-separation/clique_separation.pdf) · [LaTeX, Lean and verifier](clique-separation/) |
 | **When Vertex Weights Break the Strong-Product Formula** | For weighted cyclic king boards, an infinite family has exact product optimum **42+8k**, rather than the factorwise 40+8k, even though the unweighted factor is universally multiplicative. The infinite counterexample family is fully Lean-verified. | [PDF](weighted-cycles/weighted_cycles.pdf) · [LaTeX, Lean and verifier](weighted-cycles/) |
 | **The Sharp Two-Fifths Bound** | The optimal universal asymptotic indeque fraction for 2-degenerate graphs is exactly **2/5**, even among connected graphs. A chain on $5k+4$ vertices admits at most $2k+2$ retained vertices. | [PDF](two-fifths/two_fifths.pdf) · [LaTeX and verifier](two-fifths/) |
 | **The Four-Ninths Conjecture for Triangular Grids** | The exact limiting indeque density of triangular grids is **4/9**; every optimum periodic configuration consists only of triangles, with minimum period index 27. | [PDF](four-ninths/four_ninths.pdf) · [LaTeX, figures and verifier](four-ninths/) |
