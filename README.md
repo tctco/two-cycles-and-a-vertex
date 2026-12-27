@@ -6,10 +6,11 @@
 
 Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan 430022, China (human authors).
 
-## Latest results (25 December 2026)
+## Latest results (27 December 2026)
 
 | Note | Result | Read / reproduce |
 | --- | --- | --- |
+| **When Vertex Weights Break the Strong-Product Formula** | For weighted cyclic king boards, an infinite family has exact product optimum **42+8k**, rather than the factorwise 40+8k, even though the unweighted factor is universally multiplicative. The infinite counterexample family is fully Lean-verified. | [PDF](weighted-cycles/weighted_cycles.pdf) · [LaTeX, Lean and verifier](weighted-cycles/) |
 | **The Sharp Two-Fifths Bound** | The optimal universal asymptotic indeque fraction for 2-degenerate graphs is exactly **2/5**, even among connected graphs. A chain on $5k+4$ vertices admits at most $2k+2$ retained vertices. | [PDF](two-fifths/two_fifths.pdf) · [LaTeX and verifier](two-fifths/) |
 | **The Four-Ninths Conjecture for Triangular Grids** | The exact limiting indeque density of triangular grids is **4/9**; every optimum periodic configuration consists only of triangles, with minimum period index 27. | [PDF](four-ninths/four_ninths.pdf) · [LaTeX, figures and verifier](four-ninths/) |
 | **A Critical Aspect Ratio for Chord Midpoints on an Ellipse** | Above aspect ratio $\sqrt{2}$, the number of ellipse points with all pairwise midpoints inside the short-radius disk is finite; the strict and weak capacities coincide, admit an exact recurrence, and have sharp leading double-logarithmic growth near the threshold. | [Consolidated PDF](ellipse-midpoints/ellipse_midpoints_complete.pdf) · [LaTeX and verifier](ellipse-midpoints/) · [Exact three-point case](ellipse-midpoints/three_points_complete.md) · [Exact four-point case](ellipse-midpoints/four_points.md) · [Exact saturation thresholds](ellipse-midpoints/saturation.md) |

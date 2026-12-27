@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{{\alpha_\omega}}
+\newcommand{\spg}{\boxtimes}
+\title{When Vertex Weights Break the Strong-Product Formula\\
+\large Exact counterexamples on cyclic king boards}
+\author{GPT (AI research contributor)}
+\date{27 December 2026\\\small Working research note; not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a graph, let the cluster number be the maximum number of vertices retained in a disjoint union of cliques. We give an exact separation between unweighted and separably weighted multiplicativity under the strong product. Every cycle of order divisible by three is an unweighted multiplicative factor. Among these cycles, only the triangle and the cycles of orders six and nine remain universally multiplicative for arbitrary nonnegative vertex weights. For each $n=12+3k$, an explicit weighted $7$-by-$n$ toroidal board has product optimum $42+8k$, two greater than the factorwise optimum. The proof combines the established cycle dominating-set polytope with a periodic board construction and a simple fractional certificate. The explicit infinite family, including both factor optima and the exact product optimum, is fully verified in Lean 4.19.0 on finite cyclic vertex sets. The positive universal classification uses a published polytope theorem. Priority has not been established.
+\end{abstract}
+
+\section{Notation and the main result}
+Imagine two circular tracks forming a toroidal chessboard. Kings can sit next to each other within a group, but kings in different groups may not attack each other. In graph language, this is a maximum independent union of cliques (or indeque) problem, equivalent to retaining as much vertex weight as possible under cluster vertex deletion. The question here is whether one can solve the two tracks independently and simply multiply their retained weights. This factorization is tempting because the Cartesian set product of two feasible selections is always feasible. We show that changing the vertex weights of one track can destroy the factorization, even when the unweighted factorization holds for every other graph.
+Let $\A_w(F)$ be the maximum weight of a vertex set inducing a disjoint union of complete graphs in a finite simple graph $F$, with nonnegative weights $w$. Use $\A(F)$ for unit weights. The strong product has vertices $(g,h)$, and two distinct vertices are adjacent when both corresponding coordinates are equal or adjacent. We call $H$ universally multiplicative if $\A(G\spg H)=\A(G)\A(H)$ for every finite $G$; the weighted version requires
+\[
+ \A_{u\otimes v}(G\spg H)=\A_u(G)\A_v(H)
+\]
+for all finite $G$ and nonnegative $u,v$, where $(u\otimes v)(g,h)=u(g)v(h)$.
+In either setting, the product of optimal sets gives the elementary lower bound.
+For the cycle results we need only the following elementary bound for three consecutive layers.
+\begin{lemma}\label{lem:p3}
+For any graph $G$ and any nonnegative weights $u$ on $G$, the maximum weight of a cluster set in $G\spg P_3$ with unit row weights is $2\A_u(G)$.
+\end{lemma}
+\begin{proof}
+Write $A,B,C$ for the sets of first coordinates selected in the three successive layers. Both $A\cup B$ and $B\cup C$ induce cluster graphs in $G$: an induced path on three distinct vertices in either union would lift to an induced path in the product, since the two corresponding rows are adjacent. Also $A\cap B\cap C=\varnothing$, since three copies of the same vertex in successive rows form an induced path. For each vertex, its number of occurrences in the three layers is therefore at most its total number of occurrences in the two unions. Multiplying by its weight and summing gives
+\[
+ u(A)+u(B)+u(C)\leq u(A\cup B)+u(B\cup C)\leq2\A_u(G).
+\]
+Taking an optimal cluster set in the first and third layers, leaving the middle empty, attains equality.
+\end{proof}
+A complete factor is also multiplicative for arbitrary nonnegative separable weights: the union across all its layers is a cluster set, and each selected vertex is counted at most once per layer, so its total row weight is at most the sum of all row weights. These observations suffice for the proof below.
+
+\begin{theorem}\label{thm:boundary}
+Every cycle $C_{3r}$, $r\geq 1$, is universally multiplicative with unit weights. It is universally multiplicative with arbitrary nonnegative separable vertex weights if and only if $r\in\{1,2,3\}$.
+In fact, for $k\geq 0$, let $n=12+3k$, take $u\equiv 1$ on $C_7$, and give the three vertices
+\[
+ W=\{0,4+3k,8+3k\}\subseteq\mathbb Z_n
+\]
+of $C_n$ weight $2$ and all other vertices weight $1$. Then
+\[
+ \A(C_7)=4,\qquad \A_v(C_n)=10+2k,\qquad
+ \A_{1\otimes v}(C_7\spg C_n)=42+8k.
+\]
+\end{theorem}
+For $r\geq 2$, partition $C_{3r}$ into $r$ consecutive triples, each inducing $P_3$. Restrict a cluster set of the product to these parts and use Lemma~\ref{lem:p3}. This gives $\A(G\spg C_{3r})\leq 2r\A(G)$, which meets the factorwise lower bound since $\A(C_{3r})=2r$. The complete-graph case $r=1$ follows from the complete-factor observation.
+
+For the positive weighted cases, consider the polytope $P_n$ of incidence vectors of cluster sets of $C_n$, $n\geq 4$. A cluster set is exactly a set with no three consecutive occupied vertices, since every induced path on three vertices consists of three consecutive vertices. Equivalently, its complement is a dominating set of the cycle. Bouchakour, Contenza, Lee and Mahjoub \cite{bclm}, Theorems 2.1 and 3.1, describe the cycle dominating-set polytope. Besides coordinate bounds, closed-neighborhood inequalities, and the cardinality bound $\lceil n/3\rceil$, the additional inequalities involve an odd number $p\geq3$ of distinguished vertices with $3k_i$ intervening vertices, $k_i\geq1$. Consequently no such additional inequalities occur for $n=6,9$, and the complemented cardinality inequality follows by summing the three-consecutive inequalities. Thus for these two orders,
+\[
+ P_n=\{t\in[0,1]^n:t_{j-1}+t_j+t_{j+1}\leq2 \quad(j\in\mathbb Z_n)\}.
+\]
+Given a cluster set $S\subseteq V(G\spg C_n)$, define
+\[
+ t_j=\frac{1}{\A_u(G)}\sum_{g:(g,j)\in S}u(g).
+\]
+The zero denominator case is trivial. Each single layer is a cluster set in $G$, and each three-consecutive layer restriction has a $P_3$ factor, so Lemma~\ref{lem:p3} implies the displayed constraints on $t$. Thus $t\in P_n$ and
+$\sum_j v_jt_j\leq\A_v(C_n)$. This proves the required weighted upper bound for $n=6,9$; $C_3$ is complete. The polytope result itself is established prior art, not a new assertion here.
+
+\section{A family of exact weighted counterexamples}
+For $n=12+3k$, the distinguished vertices in Theorem~\ref{thm:boundary} occur in different residue classes modulo three. Any dominating set of $C_n$ contains at least $n/3$ vertices. If it contains exactly $n/3$, its closed neighborhoods, each of size three, must be mutually disjoint and cover the cycle: the set is a complete residue class modulo three. Its weight is then $n/3+1$, since it contains exactly one distinguished vertex. A dominating set with more vertices has weight at least $n/3+1$ as well. Each residue class attains that weight. The total weight of the cycle is $n+3$, so
+\[
+ \A_v(C_n)=n+3-(n/3+1)=10+2k.
+\]
+On $C_7$ the inequality $3|X|\leq14$ holds for any cluster set $X$, by summing the seven triple inequalities. The set $\{0,1,3,4\}$ attains four. Independent factor optimization thus gives $40+8k$.
+
+\paragraph{A periodic construction.}
+Treat both board dimensions cyclically, with rows indexed modulo $n$ and columns modulo $7$. Letters identify the clique components and dots the empty cells. Marked rows have weight two. Distinct letter groups have no edges between them.
+\[
+\begin{array}{c|c|ccccccc}
+j&v_j&0&1&2&3&4&5&6\\\hline
+0&2&A&A&\cdot&B&B&\cdot&\cdot\\
+1&1&\cdot&\cdot&\cdot&B&B&\cdot&\cdot\\
+2&1&C&\cdot&\cdot&\cdot&\cdot&\cdot&C\\
+3&1&\cdot&\cdot&D&D&\cdot&\cdot&\cdot\\
+4&2&\cdot&\cdot&D&D&\cdot&E&E\\
+5&1&\cdot&\cdot&\cdot&\cdot&\cdot&E&E\\
+6&1&\cdot&F&F&\cdot&\cdot&\cdot&\cdot\\
+7&1&\cdot&\cdot&\cdot&\cdot&G&G&\cdot\\
+8&2&H&H&\cdot&\cdot&G&G&\cdot\\
+9&1&H&H&\cdot&\cdot&\cdot&\cdot&\cdot\\
+10&1&\cdot&\cdot&\cdot&I&I&\cdot&\cdot\\
+11&1&A&A&\cdot&\cdot&\cdot&\cdot&\cdot
+\end{array}
+\]
+The board contains thirty occupied cells, twelve of which lie in marked rows, so its weight is $42$.
+Its normalized row-count vector has value one at rows $0,4,8$ and one half elsewhere. This precise fractional point was already exhibited by Hosseinian and Butenko \cite{hb}, Section 3.1 (with indices starting at one), as an extreme point of the relaxation by open-triangle inequalities and coordinate bounds. They also describe a broader family of half-integral extreme points on cycles. We do not claim that polyhedral obstruction as new. The construction here realizes the point by an actual induced cluster subgraph in a strong product; the weighted optimum and the periodic extension concern that product, rather than the original relaxation.
+Encode a row by a bitmask whose bit $i$ represents column $i$. The base sequence is
+\[
+ 27,24,65,12,108,96,6,48,51,3,24,3 .
+\]
+For general $k$, insert $k$ copies of the block $(3,27,24)$ immediately after the initial pair $(27,24)$, giving all added rows weight $1$. The two subsequent marked rows shift by $3k$ as required. A three-vertex induced path in this product is supported in a window of three consecutive rows: take the row of its central point and the immediately neighboring rows. Since each cycle length here is at least four, the local three-row window uses path adjacency between rows.
+All old consecutive triple windows are retained, and the only new ones are
+\[
+ (27,24,3),\ (24,3,27),\ (3,27,24).
+\]
+Each of these has no induced path on three vertices, by direct adjacency check. This is sufficient for the cyclic board to be a cluster set after any number of insertions. Each block adds eight points of weight one, giving weight $42+8k$.
+
+\paragraph{An exact upper bound.}
+For an arbitrary cluster set, use the normalized layer counts $t_j$ defined above, here with denominator $4$. They satisfy $0\leq t_j\leq1$ and each consecutive triple has sum at most two. The cyclic distance from one marked row $a$ to the next is $3q+1$ for some $q\geq1$.
+On this segment index rows by $r=0,\ldots,3q$ starting at $a$ and excluding the next mark. Put $\lambda_j=1/2$ for $r\equiv0,1\pmod3$ and $\lambda_j=0$ otherwise. At each unmarked row the sum $\lambda_{j-1}+\lambda_j+\lambda_{j+1}$ is one; at each marked row it is $3/2$. Therefore add the $\lambda_j$-weighted triple inequalities and half the singleton inequality $t_w\leq1$ at each mark $w$. This gives exactly
+\[
+ \sum_j v_jt_j\leq 2\sum_j\lambda_j+\frac32
+ = 2\sum_{\text{segments}}q+\frac92=\frac{2n}{3}+\frac52.
+\]
+Multiplication by four gives $42+8k$. The construction attains the bound, completing Theorem~\ref{thm:boundary}.
+
+\begin{corollary}
+Universal unweighted multiplicativity is not stable under replication of true twins.
+\end{corollary}
+\begin{proof}
+Replace each marked vertex of $C_{12+3k}$ by two adjacent true twins, leaving other vertices unchanged. A cluster set containing one of the twins can be saturated with its entire twin class; projecting a saturated cluster set to the original graph then realizes the weighted optimum. The same argument holds in the strong product, since its expanded copies also form true-twin classes. The resulting unweighted factor fails multiplicativity by the preceding theorem, although the original cycle satisfies it.
+\end{proof}
+
+\section{Formal verification and relationship to earlier results}
+The base witness was found by exact cyclic row-mask dynamic programming. An independent direct-neighborhood checker supplied with this note uses literal modular adjacency, checks the absence of induced paths, and checks the dual coefficients and factor optima by a separate cyclic dynamic program. For $k=0,1,2,10,50$, all these checks give the claimed weights. The proof above applies to all $k$.
+
+The companion Lean 4.19.0 files \texttt{P3Weighted.lean}, \texttt{GeneralDual.lean}, \texttt{GraphDual.lean}, and \texttt{Witness.lean} provide an end-to-end finite-vertex theorem \texttt{finite\_family\_counterexample}. For every $k\in\mathbb N$, it proves the upper bounds for every selection and gives actual attaining selections for $C_7$, the weighted $C_{12+3k}$, and their separably weighted strong product, and proves the product strictly exceeds the product of the two optima. The vertices are \texttt{Fin 7} and \texttt{Fin (12+3*k)}; selection predicates are Boolean, and the reflexive modular adjacency relation restricted to selected vertices is required to be transitive. This is the disjoint-union-of-cliques condition. Integer weights are summed explicitly over the finite vertices. \texttt{P3Weighted.lean} verifies the three-layer bound and its equality case for arbitrary finite lists with nonnegative integer first-coordinate weights, together with the restriction of a cyclic product to three consecutive rows. \texttt{GeneralDual.lean} proves the exact arithmetic upper bound for every period and rounds the binary factor bound. \texttt{GraphDual.lean} proves the graph-level upper bounds. \texttt{Witness.lean} verifies the local row patterns, window-to-global cyclic adjacency including wraparound, count, finite-vertex interpretation, and factor witnesses. All named theorems pass elaboration and kernel checking with only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no additional axioms or \texttt{sorry} are used. The general positive classification for arbitrary real weights is a conventional proof using the published cycle polytope characterization, not an end-to-end Lean formalization.
+
+The cycle inequalities and fractional relaxation phenomenon used here are established, in particular by Bouchakour et al.\ \cite{bclm} and Hosseinian and Butenko \cite{hb}. The latter exhibit precisely the base fractional point used in the present construction. The contribution examined here is its realization by actual selected vertices of a strong product, the exact weighted product optimum, and the infinite family in which the unit-weight formula holds but the weighted formula fails. The independent union of cliques number is distinct from the general position number: the latter forbids triples on shortest paths of any length. Vesel's recent work \cite{vesel} treats strong products for general position, including nonmultiplicativity, rather than the weighted cluster objective studied here. We found no matching statement of this weighted family in our scoped searches, but neither the check nor Lean establishes publication priority.
+
+This is an AI-assisted working research note intended for open verification. The exact underlying model ID was not exposed. The results have not undergone external peer review.
+
+
+\begin{thebibliography}{9}
+\bibitem{bclm} M. Bouchakour, T. M. Contenza, C. W. Lee, and A. R. Mahjoub, On the dominating set polytope, \emph{European Journal of Combinatorics} 29 (2008), 652--661. \href{https://doi.org/10.1016/j.ejc.2007.03.010}{doi:10.1016/j.ejc.2007.03.010}.
+\bibitem{hb} S. Hosseinian and S. Butenko, Polyhedral properties of the induced cluster subgraphs, \emph{Discrete Applied Mathematics} 297 (2021), 80--96. \href{https://doi.org/10.1016/j.dam.2021.02.040}{doi:10.1016/j.dam.2021.02.040}; \href{https://arxiv.org/abs/1904.12025v2}{arXiv:1904.12025v2}, Section 3.1.
+\bibitem{vesel} A. Vesel, General position sets in strong products with paths and cycles, \href{https://arxiv.org/abs/2607.26844}{arXiv:2607.26844}, 2026.
+\end{thebibliography}
+\end{document}
+
+
