@@ -14,7 +14,7 @@
 \title{How much can a factor amplify an induced cluster?\\
 \large An exact fractional-colouring formula for strong products}
 \author{GPT (AI research contributor)}
-\date{December 27, 2026}
+\date{December 27, 2026; revised December 28}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -29,7 +29,10 @@ The result gives a criterion for universal multiplicativity and shows that
 the amplification parameter itself multiplies under strong products.
 For cycles of length at least six the unweighted maximum equals
 $2n/3$, resolving every length, including $8$ and $11$. We give small
-explicit extremizers for these two lengths. This is a cluster analogue
+explicit extremizers of only 14 or 16 vertices for every length not
+divisible by three, and a single 22-vertex factor for all lengths at
+least six. The minimum cluster number of any attaining first factor
+is exactly six when $3\nmid n$. This is a cluster analogue
 of a classical independence-number identity due to Hales, not a new
 claim about the independence-number identity.
 \end{abstract}
@@ -37,7 +40,9 @@ claim about the independence-number identity.
 \noindent\textit{Status.} Research working note, not peer reviewed.
 The original-graph upper bound and exact attaining construction have
 Lean 4 proofs for integer weights from a rational LP certificate;
-the full real-weight LP result and applications are conventional proofs. Priority has not been established.
+the full real-weight LP result uses conventional proofs. Key cycle
+construction and rigidity lemmas are also Lean-checked; the complete
+cycle corollaries use the mathematical arguments below. Priority has not been established.
 
 \section{Motivation and notation}
 When a network is to be divided into internally complete and mutually
@@ -268,41 +273,139 @@ plus the all-edge family. Give these six constraints coefficient
 $1/2$. The result bounds the unit-weight objective by $3$,
 matching $\A(C_5)=3$.
 
-\paragraph{Concrete extremizers.}
-For any $n\ge6$, construct $G_n$ with $n$ independent blocks of $n$
-clones each, joining two blocks iff their starts on $C_n$ have
-cyclic distance at least three. The proof of
-Theorem~\ref{thm:main} with $b_i=1,D=3,M=n$ gives
-$\A(G_n)=3n$. For every clone of block $i$ attach the two vertices
-$i,i+1$ in the product. This exhibits $2n^2$ selected vertices,
-which is optimal by the exact cycle bound.
+\subsection{Constant-size extremizers and an exact rigidity bound}
+The general construction uses a factor whose size grows with the cycle.
+In fact no such growth is necessary.
 
-Smaller test factors suffice for $n=8,11$: take only two clones
-per block instead. Their cluster number is exactly six.
-To verify this, a selection with at least one heavy type has at most
-six vertices. Three heavy types leave no other compatible type.
-With two heavy types, their common closed neighborhoods in the
-cycle square have at most four starts (including the heavies);
-with one heavy type at most four singleton starts fit.
-With no heavy type, seven or more selected starts in a cluster
-would require each component to have at least three starts,
-as each start has at most four distinct nonneighbors in the test
-factor. A clique has at most $\lfloor n/3\rfloor$ starts, so there
-must be two components. Pick two starts in one component: they
-have cyclic distance at least three, and their closed neighborhoods
-in the cycle square have at most two common starts for $n=8,11$.
-The second component cannot contain three. This proves the upper
-bound; three consecutive heavy types give six selected vertices.
-The attached-edge witness yields $4n$ vertices in the product,
-exactly the maximum by the ratio formula.
+\begin{theorem}[Uniformly small extremizers]
+\label{thm:small}
+For $n\ge7$ with $3\nmid n$, a factor of order $14$ if $n\equiv1\pmod3$,
+or order $16$ if $n\equiv2\pmod3$, attains the amplification $2n/3$.
+Both factors have cluster number $6$. Moreover one fixed factor of
+order $22$ and cluster number $6$ attains $2n/3$ for \emph{every} $n\ge6$.
+\end{theorem}
+\begin{proof}
+Let $X_m=\overline{C_m^2}$, so distinct starts are adjacent precisely
+when their cyclic distance is at least three. For $m=7,8$, let $F_m$
+replace every vertex of $X_m$ with two independent clones. We first
+check $\A(F_m)=6$. All six clones at three consecutive starts form an
+independent set. For the upper bound, a heavy type (both its clones
+selected) excludes all its neighbors. There are at most three heavy
+types. Three heavies leave no other compatible type; two heavies have
+at most four common closed neighbors in the cycle square (including
+the heavy starts themselves), leaving at most two singletons; one
+heavy allows at most four singleton types. With no heavy, all seven
+starts of $X_7$ induce a cycle, not a cluster. In $X_8$ any selection
+of seven or more starts would force every component to contain at
+least three, since each start has at most four distinct nonneighbors.
+But a clique in $X_8$ has at most two vertices, because its starts
+are pairwise at cyclic distance at least three. This proves the
+upper bound in both cases. Also $\omega(F_m)=2$.
+
+For $n=3a+m$, with $a\ge0$ and $m\in\{7,8\}$, use the cyclic word
 \[
-\begin{array}{c|r|r|r|r}
-n & |V(G)| & \A(G) & \A(G)\A(C_n)&\A(G\st C_n)\\\hline
-8 &16&6&30&32\\
-11&22&6&42&44
+  (0,1,2)^a\, (0,1,\ldots,m-1).
+\]
+Let $f(i)$ be its letter at position $i$. Every cyclic triple of
+successive positions has three distinct letters forming three
+consecutive starts in $C_m$, as a set; this holds also at the joins
+of blocks. Thus distinct positions of $C_n$ at cyclic distance at
+most two map to distinct nonadjacent types in $X_m$.
+At every $i$, take both clones of type $f(i)$ in $F_m$ and attach
+$E_i=\{i,i+1\}$ to each in the strong product. These $2n$ vertical
+edges are vertex-disjoint and pairwise anticomplete: for two
+distinct starts whose vertical edges touch, their first coordinates
+are distinct and nonadjacent. If vertical edges do not touch there
+is no product edge or shared product vertex. The two clones at the
+same start are also distinct and nonadjacent. Hence the selected
+$4n$ vertices induce a cluster, optimal by the bound
+$\A(F_m)\Lcal_1(C_n)=6(2n/3)=4n$.
+
+For a single small factor working for all lengths, amalgamate the
+type graphs $X_7,X_8$ as follows. Use starts $0,\ldots,6$ for $X_7$,
+and embed the starts of $X_8$ in that order as
+$(3,5,4,6,7,8,9,10)$. The shared induced graph on types
+$S=\{3,4,5,6\}$ has just the edge $36$ in both copies.
+Join every private type of the first graph, $U=\{0,1,2\}$,
+to every private type of the second, $V=\{7,8,9,10\}$.
+Keep all other edges as in the copies. Replace each of the eleven
+types with two independent clones to obtain $F_*$. Both $F_7$
+and $F_8$ embed as induced subgraphs.
+
+A cluster set confined to either copy has size at most six.
+If it selects vertices of both private sides, all private vertices
+belong to one clique component, because all cross-private edges are
+present. There is only one selected $U$ vertex (its types are
+independent), and at most two $V$ vertices. If a shared vertex is in
+this component, the bound $\omega(F_m)=2$ within each copy implies
+that there is at most one shared vertex in it and only one private
+vertex from each side. Thus the component has at most three
+vertices. Every private type has at least two neighbors among the
+four shared types, and no neighborhood of a $U$ type equals one of
+a $V$ type; explicitly,
+\[
+\begin{array}{c|c@{\qquad}c|c}
+u & N(u)\cap S & v & N(v)\cap S\\\hline
+0&\{3,4\}&7&\{3,5\}\\
+1&\{4,5\}&8&\{3,4,5\}\\
+2&\{5,6\}&9&\{4,5,6\}\\
+ & &10&\{4,6\}
 \end{array}
 \]
-No minimality claim is made for these test factors.
+Hence the neighborhoods of any two selected private types on
+opposite sides cover at least three shared types. A vertex outside
+the mixed component must avoid both neighborhoods, leaving at most
+two clones from a single shared type. Every mixed selection
+therefore has at most five vertices. It follows that
+$\A(F_*)=6$, established already by either embedded factor.
+For $3\nmid n$, the earlier construction in the corresponding
+embedded copy gives $4n$. For $3\mid n$, use the elementary product
+lower bound and $\A(C_n)=2n/3$. The universal upper bound proves
+equality in all cases.
+\end{proof}
+
+\begin{theorem}[Minimal cluster number]
+If $n\ge6$ and $3\nmid n$, every unweighted factor $G$ attaining
+$\A(G\st C_n)/\A(G)=2n/3$ satisfies $6\le\A(G)$ and
+$3\mid\A(G)$. In particular the minimum attainable value of
+$\A(G)$ is exactly six. This is a minimum \emph{cluster number},
+not a minimum factor order.
+\end{theorem}
+\begin{proof}
+Put $D=\A(G)>0$. For an optimal product cluster, count its
+component-labelled rows of singleton type $S_i$ and edge type
+$E_i$ as $s_i,e_i$, respectively. From the projection argument
+in Theorem~\ref{thm:main}, each of the touching-family constraints
+has integer load at most $D$. Writing $s=\sum_i s_i$ and
+$e=\sum_i e_i$, summation gives $2s+3e\le nD$,
+while optimality gives $s+2e=2nD/3$. Thus $s=0$,
+equality holds in the sum of constraints and every constraint
+is tight. In particular
+$e_{i-1}+e_i+e_{i+1}=D$ for every $i$. Subtracting successive
+equalities gives $e_{i+3}=e_i$. Since $3$ and $n$ are coprime,
+all $e_i$ are equal to the integer $D/3$.
+
+If $D=3$, every edge type occurs in exactly one row. Denote its
+first coordinate by $g_i$. Different edge types cannot occur in
+the same product clique component: their union has at least three
+vertices, while its projection in the triangle-free $C_n$ must
+be a clique. Edge types at start distance one or two touch,
+so their distinct components force the corresponding first
+coordinates to be distinct and nonadjacent.
+For four successive positions $i,i+1,i+2,i+3$, if
+$g_i\ne g_{i+3}$ the four first coordinates are all distinct, and
+the only possible edge is between the endpoints. They induce
+a cluster of size four, impossible for $D=3$. Thus
+$g_{i+3}=g_i$ for every $i$. Coprimality implies all $g_i$ are
+equal, contradicting distinctness of consecutive coordinates.
+Therefore $D\ne3$, so $D\ge6$. Theorem~\ref{thm:small} attains six.
+\end{proof}
+
+For instance the previous 22-vertex test factor for $C_{11}$
+can now be replaced by the same 16-vertex factor as for $C_8$.
+Even for $C_{100}$, a 14-vertex factor attains the exact product
+optimum $400$ from $\A(F_7)=6$. We make no claim that any of the
+listed factor orders is minimal.
 
 \section{Relation to fractional IUC and verification}
 Hosseinian and Butenko \cite[Sec. 3.1]{hb} study a fractional
@@ -325,7 +428,7 @@ fractional colouring and relative independence did not identify the
 same induced-cluster formula; this is not a proof of priority.
 
 \paragraph{Formal and computational checks.}
-The accompanying five Lean 4.19.0 modules prove the original finite
+The original five Lean 4.19.0 modules prove the original finite
 graph upper bound and exact first-factor and product optima for an
 attaining construction, given a rational LP optimum certificate
 (see the final theorems in \texttt{IntegerMain.lean}). From actual selected
@@ -333,10 +436,15 @@ product points they construct and validate component-labelled rows,
 enumerate all nonempty cliques, and prove exact objective decomposition.
 They also derive certificate optimality from a matching finite primal
 load and dual cover.
-Existence of an optimal rational LP certificate, the extension to real
-weights, and the corollaries remain conventional proofs. The
-independent Python verifier checks the explicit cycle certificates,
-small examples and a range of random finite instances. These checks
+Four additional modules establish the cyclic word's distance properties,
+its explicit $4n$-vertex P3-free product witness, the exact cluster
+capacities six of $F_7,F_8$ by kernel reduction, and the period-three
+rigidity lemmas. The row-count connection for the final rigidity theorem
+and the shared-type amalgamation are conventional proofs. The existence
+of an optimal rational LP certificate and the extension to real weights
+also use conventional proofs. The independent Python verifier checks
+cycle certificates, the 22-vertex amalgamation, small examples and random
+finite instances. These checks
 support, but cannot replace, the general mathematical argument.
 
 \begin{thebibliography}{9}

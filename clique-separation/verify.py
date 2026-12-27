@@ -95,6 +95,64 @@ def cycle_checks():
         assert optimum(h)==2*n//3
         print(f'C{n}: clone factor {n*m} vertices, cluster {3*m}, product {len(w)} vs {3*m*optimum(h)}')
 
+def small_cycle_amplifiers():
+    """Check original graph adjacency, not just block-capacity formulas."""
+    def typ(m):
+        return graph(m, lambda i,j: min((i-j)%m,(j-i)%m)>=3)
+    def double(x):
+        return graph(2*len(x), lambda i,j: bool(x[i//2]>>(j//2)&1))
+    u7=list(range(7))
+    u8=[3,5,4,6,7,8,9,10]
+    # Amalgamate the two induced copies, join the private sides.
+    es=set()
+    for m,embedding in ((7,u7),(8,u8)):
+        x=typ(m)
+        es.update(tuple(sorted((embedding[i],embedding[j])))
+                  for i,j in combinations(range(m),2) if x[i]>>j&1)
+    es.update((i,j) for i in range(3) for j in range(7,11))
+    xstar=graph(11, lambda i,j: tuple(sorted((i,j))) in es)
+    for m,embedding in ((7,u7),(8,u8)):
+        x=typ(m)
+        for i,j in combinations(range(m),2):
+            assert (x[i]>>j&1)==(xstar[embedding[i]]>>embedding[j]&1)
+        assert optimum(double(x))==6
+    fstar=double(xstar)
+    # P3-freeness is hereditary: checking every seven-set proves the upper bound.
+    count=0
+    for ss in combinations(range(22),7):
+        assert not cluster(fstar,sum(1<<i for i in ss))
+        count+=1
+    assert count==170544 and cluster(fstar,(1<<6)-1)
+    checks=0
+    for n in range(6,101):
+        if n%3==0:
+            selected=[(g,i) for g in range(6) for i in range(n) if i%3!=2]
+            expected_same_component=lambda p,q:p[0]==q[0] and p[1]//3==q[1]//3
+            # Each selected base vertex contributes disjoint vertical edges.
+        else:
+            m=7 if n%3==1 else 8
+            emb=u7 if m==7 else u8
+            word=[0,1,2]*((n-m)//3)+list(range(m))
+            selected=[((2*emb[word[i]]+c, (i+t)%n),i,c)
+                      for i in range(n) for c in range(2) for t in range(2)]
+            assert len({p for p,_,_ in selected})==4*n
+            h=cycle(n)
+            for (p,i,c),(q,j,d) in combinations(selected,2):
+                g,k=p; g2,k2=q
+                adj=(g==g2 or bool(fstar[g]>>g2&1)) and (k==k2 or bool(h[k]>>k2&1))
+                assert adj==(i==j and c==d)
+            checks+=1
+            continue
+        assert len(set(selected))==4*n
+        h=cycle(n)
+        for p,q in combinations(selected,2):
+            g,k=p; g2,k2=q
+            adj=(g==g2 or bool(fstar[g]>>g2&1)) and (k==k2 or bool(h[k]>>k2&1))
+            assert adj==expected_same_component(p,q)
+        checks+=1
+    print(f'Fixed 22-vertex factor: all {count} seven-subsets excluded, {checks} cycle witnesses verified (n=6..100)')
+
+
 def random_checks():
     rng=Random(0x52c391)
     count=0
@@ -140,4 +198,5 @@ def random_checks():
 
 if __name__=='__main__':
     cycle_checks()
+    small_cycle_amplifiers()
     random_checks()

@@ -1,6 +1,6 @@
 # How much can a factor amplify an induced cluster?
 
-[Read the five-page PDF](clique_separation.pdf) · [LaTeX source](clique_separation.tex)
+[Read the updated PDF](clique_separation.pdf) · [LaTeX source](clique_separation.tex)
 
 For a finite graph H with nonnegative weights v, let A_v(H) be its maximum
 induced-cluster weight. The maximum of A_(1⊗v)(G ⊠ H)/A(G) over all nonempty
@@ -15,14 +15,20 @@ unweighted cycle ratio 2n/3 for n ≥ 6. In particular:
 | cycle | test factor vertices | test factor optimum | naive product | exact product |
 | --- | ---: | ---: | ---: | ---: |
 | C8 | 16 | 6 | 30 | 32 |
-| C11 | 22 | 6 | 42 | 44 |
+| C11 | 16 | 6 | 42 | 44 |
+| C100 | 14 | 6 | 396 | 400 |
 
-These examples are not claimed minimal. The unweighted cycle classification
+For all n >= 7 not divisible by three, the attaining factor can have only
+14 or 16 vertices, and **one fixed 22-vertex factor** works for every
+n >= 6. Its cluster number is six. An attaining unweighted factor
+must have cluster number at least six (and divisible by three) when
+n is not divisible by three. We do not claim minimum factor order. The unweighted cycle classification
 here complements the previous [weighted-cycle note](../weighted-cycles/).
 
 ## Reproduce
 
-- `python verify.py` (standard library; checks cycle certificates, literal witness adjacency, clone-block optimum and 24 seeded random finite trials).
+- `python verify.py` (standard library; checks cycle certificates, literal witness adjacency, clone-block optimum, all seven-subsets of the 22-vertex factor, all
+  cycle witnesses n=6..100, and 24 seeded random finite trials).
 - `bash formalization/check.sh` with Lean 4.19.0, no Mathlib needed.
 - The LaTeX source builds with ordinary pdfLaTeX (two passes).
 
@@ -35,8 +41,11 @@ optimality from a matching finite integer primal/dual cover.
 See [the exact theorem scope and reproduction commands](formalization/README.md).
 Only standard Lean axioms are reported. The existence of an optimal
 rational certificate from LP theory, the extension to arbitrary
-nonnegative real weights, and corollaries are conventional proofs;
-the real LP theorem is not fully formalized. The independent verifier
+nonnegative real weights, are conventional proofs; the real LP theorem is not fully formalized.
+Four additional Lean modules (480 lines) verify the cyclic word, original
+4n-vertex construction, exact capacities of both small factors, and
+period-three rigidity. The connection of rigidity to arbitrary
+optimal product rows, and the 22-vertex amalgamation, remain conventional. The independent verifier
 is finite evidence, not a proof of the universal result.
 
 ## Prior art and status

@@ -1,4 +1,4 @@
-# Lean scope (27 December 2026, proof addendum)
+# Lean scope (28 December 2026, proof addendum)
 
 Lean 4.19.0, no Mathlib. Run from this directory:
 
@@ -6,7 +6,7 @@ Lean 4.19.0, no Mathlib. Run from this directory:
 bash check.sh
 ```
 
-The checker copies the five source files to a fresh temporary directory,
+The checker copies the nine source files to a fresh temporary directory,
 compiles their dependencies and checks the final theorems. All printed
 axiom lists contain only standard Lean axioms (`propext`,
 `Classical.choice`, and `Quot.sound`).
@@ -41,7 +41,7 @@ three-vertex paths. Clique types are *all* nonempty cliques, obtained
 from sublists of the second factor's vertex list. No abstract row or
 fibre hypotheses occur in the final graph-level statements.
 
-## Dependency modules
+## Dependency modules (general certificate)
 
 - `Separation.lean`: original integer combinatorial projection and
   false-twin expansion mechanism (historical core).
@@ -57,7 +57,38 @@ fibre hypotheses occur in the final graph-level statements.
 theorem. The existence of a rational optimal LP certificate for every
 finite graph and integer objective is a conventional consequence of
 finite rational linear programming and strong duality, not formalized
-here. The paper's arbitrary real weight extension and subsequent
-structural and cycle corollaries are also conventional proofs. The
+here. The arbitrary real weight extension and structural corollaries are
+conventional proofs. The cycle corollaries have the additional checked
+lemmas detailed below, with the remaining graph-level arguments in the paper. The
 finite Python checks complement the proofs but do not establish the
 universal statements or priority.
+
+
+## Constant-size cycle factors (28 December)
+
+Four new modules (480 lines) verify essential parts of the cycle
+corollaries without imposing a fixed cycle length.
+
+- `CycleRigidity.lean`: `word_short` checks separation for a cyclic
+  word formed by repeated 012 blocks and a final m-letter block for
+  every m >= 7; `tight_score_no_singleton` and `tight_edge_uniform`
+  prove the arithmetic equality case, including divisibility by three.
+- `GraphRigidity.lean`: `no_periodic_three_cluster` rules out an
+  n-periodic sequence with distinct, nonadjacent first-coordinate pairs
+  at distances one and two in any graph with cluster capacity at most
+  three when n is coprime to three.
+- `ProductWord.lean`: constructs the actual product points, proves
+  injection and adjacency iff they are opposite endpoints of the
+  same selected vertical edge, and checks `witnesses_cluster`,
+  `witnesses_nodup` and `witnesses_count` (exactly 4n vertices).
+- `BaseCapacity.lean`: the actual finite universes and product
+  coverage, hereditary finite subset check, exact cluster capacity
+  six for the 14- and 16-vertex factors (both upper and lower).
+  Both finite branch checks use Lean kernel `decide`, not
+  `native_decide`; this takes roughly a minute.
+
+The original-graph row-count bridge in the minimal cluster number
+theorem, the fixed 22-vertex amalgamation, and the general cycle
+upper ratio rely on the conventional paper proofs. The 22-vertex
+factor and all explicit cycles n=6..100 also have independent Python
+checks. There is no claim of minimum factor order or of priority.
