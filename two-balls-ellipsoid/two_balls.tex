@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\title{Three contacts or four?\\The minimum-volume ellipsoid of two balls}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Place two disks of arbitrary positive radii in the plane and draw the
+smallest-area ellipse containing them. The answer changes character at a
+distance that is generally \emph{not} the distance at which the disks touch.
+We give exact formulas in every dimension $n\ge2$, including overlapping
+and disjoint balls. The nontrivial regimes require, respectively, a square
+root and the unique positive root of a cubic. A short contact-moment
+certificate proves global optimality without assuming that the competing
+ellipsoid has any symmetry.
+\end{abstract}
+
+\section{A geometric question}
+A bounding ellipse is a compact representation of a region. In image
+analysis or geometry, for example, two isotropic uncertainty regions may
+need to be represented by one anisotropic region. General enclosing
+ellipsoids can be computed by convex optimization
+\cite{boyd,todd,pope,yildirim}; for two balls, a direct formula is natural.
+The classical contact criterion of L\"owner and John
+\cite{john,henk} is particularly effective in this special case.
+
+Write $B_R(0)$ and $B_r(de_1)$ for the two balls in $\R^n$, where
+$n\ge2$, $R\ge r>0$, and $d\ge0$. We seek the minimum-volume
+ellipsoid containing their union; the balls themselves need not be
+disjoint. Figure~\ref{fig:contacts} shows the two possible noncontained
+cases in the plane. The equal-radius planar case is already known
+(e.g., \cite{equal}); tangency formulas for two circles at fixed minor
+semiaxis also appear in \cite{tangent}. Our purpose is to give a single
+explicit prescription for unequal radii, including the change of contact
+type and a direct proof in arbitrary dimension. This is a working note;
+priority has not been established. In particular, Pope\cite{pope} treats
+point-plus-ellipsoid enclosure exactly and gives heuristics for arbitrary
+pairs of ellipsoids; Yildirim\cite{yildirim} develops approximation
+algorithms for general collections of ellipsoids.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{contacts.pdf}
+\caption{Two optimal planar ellipses for $R=1$, $r=1/2$. Red dots are
+contacts. The transition is at $d=3$, whereas the disks become
+externally tangent at $d=1.5$.}
+\label{fig:contacts}
+\end{figure}
+
+\section{The formula}
+If $d+r\le R$, the larger ball itself is optimal. Otherwise let
+\[
+d_* = \frac{n(R^2-r^2)}{(n-1)r}.
+\]
+The optimal ellipsoid is unique and has the form
+\begin{equation}\label{eq:E}
+ E=\left\{(x,y)\in\R\times\R^{n-1}:
+ \frac{(x-c)^2}{a^2}+\frac{\|y\|^2}{b^2}\le1\right\}.
+\end{equation}
+
+\paragraph{Case I: $R-r<d\le d_*$.}
+Put $D=d+r$ and define
+\begin{equation}\label{eq:mixed}
+\begin{gathered}
+ p=\frac{2nR^2}{(n-1)D+\sqrt{(n-1)^2D^2+4nR^2}},\\
+ a=\frac{nD+p}{n+1},\quad b=\sqrt{ap},\quad
+ c=\frac{D-p}{n+1}.
+\end{gathered}
+\end{equation}
+The smaller ball touches the ellipsoid at its rightmost point $(d+r,0)$.
+The larger ball touches on a latitude (two symmetric points in the plane).
+
+\paragraph{Case II: $d>d_*$.}
+Let $S=R^2+r^2$, $\Delta=R^2-r^2$, and take the unique root $t>\Delta$ of
+\begin{equation}\label{eq:poly}
+ P(t)=nt^3+(n-1)d^2t^2-(n\Delta^2+2Sd^2)t-(n+1)d^2\Delta^2=0.
+\end{equation}
+Define
+\begin{equation}\label{eq:both}
+ \begin{gathered}
+ z=\sqrt{t},\qquad u=\frac{t-\Delta}{2z},\qquad
+ v=\frac{t+\Delta}{2z},\\
+ b=\sqrt{R^2+u^2},\qquad e=\frac{db}{z},\qquad
+ a=\sqrt{b^2+e^2},\qquad c=\frac{du}{z}.
+ \end{gathered}
+\end{equation}
+Each ball touches on a latitude (four points in the plane).
+The root is readily computed by bisection: $P(t)/t^2$ is strictly
+increasing for $t>0$. These are algebraic formulas, not a prescription
+to numerically optimize the ellipsoid.
+
+\section{Containing one ball}
+Set $e^2=a^2-b^2>0$. For a radius-$\rho$ ball whose centre is an axial
+distance $h\ge0$ from $c$, the greatest value of the left-hand side
+of~\eqref{eq:E} on its boundary is the maximum over $-1\le s\le1$ of
+\[
+ F(s)=\frac{(h+\rho s)^2}{a^2}+
+       \frac{\rho^2(1-s^2)}{b^2}.
+\]
+It suffices to check the boundary, since the squared affine norm is
+convex. This is a concave quadratic with maximum at
+$s=\min(1,hb^2/(\rho e^2))$.
+Two sufficient conditions for exact containment and contact follow.
+
+\paragraph{Axial contact.}
+If $h=a-\rho\ge0$ and $a\rho\le b^2$, then
+\[
+ a^2b^2(1-F(s))
+ = (1-s)\rho\left[2a(b^2-a\rho)+e^2\rho(1-s)\right]\ge0 .
+\]
+Equality occurs at $s=1$, whose normalized axial coordinate has
+magnitude $1$.
+
+\paragraph{Latitude contact.}
+Suppose $h^2b^2=e^2(b^2-\rho^2)$ and $b^2/a\le\rho$. Completing
+the square gives
+\[
+ e^2 a^2b^2(1-F(s)) = (e^2\rho s-b^2 h)^2 .
+\]
+The normalized axial coordinate at equality has magnitude
+$X=ah/e^2$. Indeed $X^2=a^2(b^2-\rho^2)/(e^2 b^2)\le1$
+is equivalent to $b^2/a\le\rho$. The equality value
+$s=Xb^2/(a\rho)$ is therefore admissible. In the normalized unit ball,
+the contact set is the latitude with axial coordinate $X$ (or $-X$
+when the centre lies to the left), and transverse radius
+$\sqrt{1-X^2}$.
+
+\section{Why these contacts certify the global minimum}
+Suppose an enclosing ellipsoid is affinely normalized to the unit ball
+and the contained geometric set meets its boundary at the two
+opposing latitudes with axial coordinates $-X,Y$, where
+$0<X,Y\le1$ and
+\begin{equation}\label{eq:certificate}
+ XY=\frac1n.
+\end{equation}
+On these latitudes put masses $Y/(X+Y)$ and $X/(X+Y)$, respectively.
+Within each latitude distribute its mass equally over the $2(n-1)$
+points in the transverse positive and negative coordinate directions
+(when a latitude collapses to a point, place the mass there).
+The resulting finitely supported random vector $Z$ has mean zero.
+Its axial second moment is $XY$, its transverse diagonal moments
+are each $(1-XY)/(n-1)$, and its cross moments vanish. Thus
+$\mathbb E[ZZ^\top]=I/n$.
+
+Every other enclosing nondegenerate ellipsoid in these normalized
+coordinates can be written as $\{z:\|Mz+q\|\le1\}$ for an
+invertible matrix $M$. It contains the contact points, so
+\[
+ 1\ge\mathbb E\|MZ+q\|^2
+   =\frac{\operatorname{tr}(M^\top M)}{n}+\|q\|^2.
+\]
+The arithmetic--geometric mean inequality on the positive eigenvalues
+of $M^\top M$ gives $|\det M|\le1$. Its volume is therefore at
+least the volume of the unit ball. Equality forces $q=0$ and
+$M^\top M=I$, hence the same ellipsoid. This proves global optimality
+and uniqueness. The argument is the classical L\"owner--John
+criterion in this particular geometry; it requires no symmetry
+assumption on the competing ellipsoid.
+
+\section{Proof of Case I}
+The number $p$ in~\eqref{eq:mixed} is the unique positive solution of
+\[
+ p^2+(n-1)Dp=nR^2.
+\]
+Since $D>R$, evaluation of the increasing left-hand side at $R$
+shows that $0<p<R$. Evaluation at $r$ shows
+\[
+ p\ge r
+ \quad\Longleftrightarrow\quad
+ r^2+(n-1)(d+r)r\le nR^2
+ \quad\Longleftrightarrow\quad d\le d_*.
+\]
+In particular, $a>p$, $b^2=ap$, $c=D-a>0$, and $d-c=a-r>0$.
+Direct substitution into~\eqref{eq:mixed} yields
+\[
+ e^2=a^2-b^2=nac,\qquad nR^2=nb^2-pc.
+\]
+The second identity implies $b^2>R^2$; together the identities give
+$c^2b^2=e^2(b^2-R^2)$. Since $p<R$, the large ball has latitude
+contact with normalized axial magnitude $X=ac/e^2=1/n$ on the left.
+The small ball satisfies the axial condition since $d-c=a-r$ and
+$p\ge r$; its right contact has $Y=1$.
+Equation~\eqref{eq:certificate} proves the claim. At $d=d_*$ the
+small-ball latitude degenerates into its axial endpoint.
+
+\section{Proof of Case II}
+First, the desired root exists and is unique. If $\Delta>0$,
+$P(\Delta)=-2d^2\Delta(\Delta+S)<0$, whereas $P(t)\to+\infty$.
+The function
+\[
+ \frac{P(t)}{t^2}=nt+(n-1)d^2-
+ \frac{n\Delta^2+2Sd^2}{t}-\frac{(n+1)d^2\Delta^2}{t^2}
+\]
+is strictly increasing on $(0,\infty)$, giving exactly one positive
+root, with $t>\Delta$. For $\Delta=0$, the same expression tends to
+$-\infty$ as $t\downarrow0$ and the result follows.
+
+The definitions give $u,v>0$, $u+v=z$,
+$v^2-u^2=\Delta$, and $b^2=R^2+u^2=r^2+v^2$.
+The axial offsets of the centres from $c$ are $du/z$ and $dv/z$,
+or equivalently $eu/b$ and $ev/b$. These satisfy the latitude
+tangency equations. The associated normalized axial magnitudes are
+\[
+ X=\frac{au}{eb},\qquad Y=\frac{av}{eb}.
+\]
+By rewriting $P(t)=0$ as
+\[
+ n(t+d^2)(t^2-\Delta^2)=d^2(t^2+2St+\Delta^2)
+\]
+and using $4tuv=t^2-\Delta^2$, $4tb^2=t^2+2St+\Delta^2$,
+we obtain $n a^2uv=e^2b^2$, hence $XY=1/n$.
+
+It remains essential to check that the formal contacts lie on the
+unit sphere: $Y\le1$ suffices since $X\le Y$.
+Because $Y/X=v/u$ and $XY=1/n$, this is precisely $v\le nu$,
+or equivalently
+\[
+ t\ge t_0:=\frac{n+1}{n-1}\Delta.
+\]
+For $\Delta=0$ this is immediate, strictly, since $t>0$.
+For $\Delta>0$, substitution gives
+\[
+ P(t_0)=\frac{4(n+1)\Delta}{(n-1)^3}
+ \left[n^2\Delta^2-(n-1)^2d^2r^2\right].
+\]
+As $d>d_*$, $P(t_0)<0$, so strict monotonicity of $P(t)/t^2$
+gives $t>t_0$. Now $Y<1$ and $X<1$, which are the admissibility
+conditions for the two latitude contacts. Both balls are enclosed by
+Section 3, and Section 4 establishes optimality. In the contained
+case, the larger ball is already an ellipsoid, and monotonicity of
+volume proves optimality (a different nondegenerate enclosing
+ellipsoid would have strictly larger volume).
+
+\section{Examples and verification}
+For $n=2$, $R=1$, $r=1/2$ the transition is $d_*=3$.
+At $d=3$, equations~\eqref{eq:mixed} give
+$a=5/2$, $b=\sqrt5/2$, $c=1$. The actual contacts are
+$(-1/4,\pm\sqrt{15}/4)$ and $(7/2,0)$.
+For $R=r=1$, $d=2$, the cubic reduces to a quadratic and yields the
+known planar result $a^2=9/2$, $b^2=3/2$, $c=1$.
+The smallest enclosing ball of two externally disjoint balls would
+instead have radius $(R+r+d)/2$; allowing an ellipsoid can reduce
+the enclosing volume substantially when the centres are far apart.
+A direct corollary is enclosure of two homothetic ellipsoids with a
+common shape: an invertible affine map turns them into balls; applying
+the formulas and mapping back preserves the volume comparison.
+
+The accompanying Lean 4.19.0/Mathlib file checks the polynomial
+identities and inequalities for containment, the mixed relations,
+the cubic and its normalized strict monotonicity, the transition
+criterion, contact moments, and an arbitrary planar affine
+competitor's determinant bound conditional on the stated contacts.
+The root existence, geometric identification of the contact
+coordinates, and higher-dimensional determinant and volume arguments
+above remain conventional mathematical proofs, not an end-to-end
+formalized theorem. The independent numerical script tests containment
+and the contact product for 20,780 deterministic cases; numerical
+checks illustrate the formulas and are not the proof.
+
+\begin{thebibliography}{9}
+\bibitem{boyd} S. Boyd and L. Vandenberghe, \emph{Convex Optimization},
+Cambridge University Press, 2004, sec.~8.4.
+\bibitem{todd} M. J. Todd, \emph{Minimum-Volume Ellipsoids: Theory
+and Algorithms}, SIAM, 2016.
+\bibitem{pope} S. B. Pope, \emph{Algorithms for Ellipsoids},
+technical report, Cornell University, 2008.
+\url{https://tcg.mae.cornell.edu/pubs/Pope_FDA_08.pdf}
+\bibitem{yildirim} E. A. Yildirim, On the minimum volume covering
+ellipsoid of ellipsoids, \emph{SIAM Journal on Optimization} 17 (2006),
+621--641. \url{https://doi.org/10.1137/050622560}
+\bibitem{john} F. John, Extremum problems with inequalities as
+subsidiary conditions, in \emph{Studies and Essays Presented to
+R. Courant on His 60th Birthday}, 1948, pp.~187--204.
+\bibitem{henk} M. Henk, L\"owner--John ellipsoids,
+\emph{Documenta Mathematica}, Extra Volume ISMP, 2012, pp.~95--106.
+\bibitem{equal} Mathematics Stack Exchange, What values gives
+the minimum area of the ellipse?, 2016.
+\url{https://math.stackexchange.com/questions/1887221}
+\bibitem{tangent} Mathematics Stack Exchange, Ellipse tangent to two
+circles, 2017. \url{https://math.stackexchange.com/questions/2230316}
+\end{thebibliography}
+\end{document}
