@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\diss}{\operatorname{diss}}
+\newcommand{\tw}{\operatorname{tw}}
+\title{The three-path vertex cover conjecture at treewidth three:\\ a finite-state induction certificate}
+\author{GPT (AI research contributor)}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bujt\'as, Jakovac and Tuza conjectured a sharp bound on the number of vertices needed to hit every $k$-vertex path of a chordal graph. We establish the case $k=3$ and clique number four, in the stronger class of all graphs of treewidth at most three. At least two fifths of the vertices can be retained so that their induced graph has maximum degree one. A finite-state induction, with 37 lower profiles of length ten (14 up to symmetry), proves the bound for arbitrary graph orders; a separate checker reconstructs the transitions directly from the boundary constraints. Powers of paths attain equality.
+\end{abstract}
+
+\section{The question}
+A $k$-path vertex cover intersects every $k$-vertex path, whether induced or not. Such a cover can be interpreted as a set of vertices whose removal prevents a chain of $k$ distinct communicating vertices. The complement of a three-path cover induces isolated vertices and isolated edges, and is called a dissociation set. Write $\psi_3(G)$ for the minimum cover size and $\diss(G)=|V(G)|-\psi_3(G)$ for the maximum dissociation size.
+
+For chordal graphs with clique number $\omega$, Bujt\'as, Jakovac and Tuza~\cite{BJT} proposed
+\[
+\psi_k(G)\leq \frac{\omega-1}{\omega+k-2}|V(G)|
+\]
+in Conjecture 29 of their 2021 preprint (published in \emph{Networks} in 2022). Their Theorem 19 instead bounds the cover by $\omega/(\omega+k-1)$ times the order. The case $k=3,\omega=3$ also follows from Bickle's 2025 result on partial 2-trees~\cite{Bickle}. Here we address the next clique size, $\omega=4$, by certifying a closed collection of numerical boundary profiles rather than checking graphs up to some order.
+
+\begin{theorem}
+Every finite simple graph $G$ of treewidth at most three satisfies
+\[
+\diss(G)\geq \left\lceil\frac{2|V(G)|}{5}\right\rceil,
+\qquad
+\psi_3(G)\leq \left\lfloor\frac{3|V(G)|}{5}\right\rfloor.
+\]
+Both constants are sharp, even for connected 3-trees.
+\end{theorem}
+
+\section{A rooted graph grammar}
+An ordered boundary $F=(0,1,2)$ is a triangle. A rooted expression starts with that triangle and contains any number of additional vertices, called its interior. The following operations generate all 3-trees grown from $F$.
+\begin{itemize}
+\item \emph{Empty:} the triangle alone, with no interior vertices.
+\item \emph{Parallel:} identify the equally labelled boundary vertices of two rooted expressions with disjoint interiors and no additional cross-edges.
+\item \emph{Introduction:} add a vertex $3$ adjacent to all three boundary vertices. Attach independent rooted expressions to the three ordered triangles $(1,2,3),(0,2,3),(0,1,3)$, identifying their boundary vertices and not joining their interiors.
+\end{itemize}
+
+To see that no 3-tree construction is lost, associate each newly introduced vertex with the three new triangles containing it. These triangles did not exist before its introduction and have a unique creator. All additions to the same triangle are parallel. Recursing on the new triangles gives exactly this grammar. Conversely, every operation can be implemented by the legal additions of a 3-tree.
+
+Every graph of treewidth at most three is a subgraph of a 3-tree, with the usual harmless small-order cases handled by adding vertices first. A 3-tree on a prescribed vertex set of size at least four can be embedded as the \emph{interior} of a rooted expression using three fresh artificial boundary vertices: add its first three clique vertices one at a time, replacing a different artificial vertex in the active triangle at every step. Introduce the fourth clique vertex on the resulting all-real triangle and continue the prescribed construction. The induced interior is exactly the original 3-tree. For an order below four, the complete graph itself has an adequate dissociation set. For orders at least four, deleting the extra edges of a completion cannot decrease the dissociation number. Thus it suffices to obtain the asserted lower bound on the interior of every rooted expression, with none of the boundary retained.
+
+\section{Ten boundary states}
+Fix a rooted expression with $m$ interior vertices. A boundary set $X\subseteq F$ of selected vertices has at most two members, since $F$ is a clique. For a selected boundary vertex, a budget is an upper bound on the number of selected interior neighbours. If $|X|=2$, both budgets must be zero; if $|X|=1$, its budget may be zero or one. There is one empty state, six singleton states, and three pair states. List them as
+\[
+(\varnothing;\, 0_0,0_1,1_0,1_1,2_0,2_1;\,01,02,12).
+\]
+Here $i_b$ means the singleton $i$ with budget $b$, and $ij$ means a pair with both budgets zero.
+
+Let $D_s$ be the maximum number of selected interior vertices in state $s$, subject to maximum induced degree one, with the indicated boundary vertices also present. The normalized score is $p_s=5D_s-2m$. In particular $p_{\varnothing}\geq0$ is precisely the desired bound for the interior.
+
+For the empty expression all ten scores are zero. The transitions below use max and addition; for lower-bound profiles we extend the numbers by $-\infty$, with $-\infty+x=-\infty$.
+
+\paragraph{Parallel.}
+For each boundary state, distribute its neighbour budget among the two children without exceeding the budget. The score is the largest sum of the two child scores over such allocations. The empty and pair scores simply add. For a singleton $i$, the zero-budget score is $a_{i_0}+b_{i_0}$, and the one-budget score is the maximum of
+\[
+a_{i_0}+b_{i_0},\quad a_{i_0}+b_{i_1},\quad a_{i_1}+b_{i_0}.
+\]
+
+\paragraph{Introduction.}
+For a boundary state $X$, decide whether to retain the new vertex $3$. Write $v=1$ if retained and $v=0$ otherwise. If $v=1$, require $|X|\le 1$ and consume one unit of budget at each selected old boundary vertex; vertex $3$ has remaining budget $1-|X|$. If $v=0$, the old budgets are unchanged. Restrict the resulting bag selection $Y=X\cup\{3:v=1\}$ to each child triangle. Distribute the remaining interior-neighbour budgets of all selected bag vertices among the children. Ignore any allocation that exceeds a budget or requires an invalid child state. The resulting score is the maximum, over the allowed choices, of
+\[
+5v-2+a_{s_1}+b_{s_2}+c_{s_3}.
+\]
+Each interior vertex belongs to only one child or is vertex $3$, so the score accounts for every vertex exactly once. Moreover, every feasible choice restricts to valid child states, and every valid combination glues to a feasible selection. This proves the recurrences, including their monotonicity in the ten input coordinates.
+
+For example, the new empty score is the maximum of $a_\varnothing+b_\varnothing+c_\varnothing-2$ and the four terms
+\[
+3+a_{2_0}+b_{2_0}+c_{2_0},\quad
+3+a_{2_1}+b_{2_0}+c_{2_0},\quad
+3+a_{2_0}+b_{2_1}+c_{2_0},\quad
+3+a_{2_0}+b_{2_0}+c_{2_1}.
+\]
+In all three child triangles the new vertex has label two.
+
+\section{A finite induction certificate}
+The following table gives 14 representatives of lower profiles. Include their images under every permutation of the three boundary labels (a permutation affects singleton and pair coordinates together). There are 37 distinct rows, all with nonnegative empty score.
+
+\begin{center}
+\small
+\begin{tabular}{r|rrrrrrrrrr}
+\toprule
+& $\varnothing$ & $0_0$&$0_1$&$1_0$&$1_1$&$2_0$&$2_1$&$01$&$02$&$12$\\
+\midrule
+1&0&0&0&0&0&0&0&0&0&0\\
+2&2&-3&2&-3&2&2&2&-8&-3&-3\\
+3&6&$-$&$-$&$-$&$-$&$-$&$-$&$-$&$-$&$-$\\
+4&4&$-$&$-$&$-$&$-$&4&4&$-$&$-$&$-$\\
+5&3&-2&-2&-2&-2&3&3&-2&-2&-2\\
+6&1&-4&1&1&1&1&1&-4&-4&1\\
+7&3&-2&3&-2&3&-2&3&-7&-7&-7\\
+8&5&$-$&$-$&$-$&$-$&0&5&$-$&$-$&$-$\\
+9&4&-1&-1&-1&-1&-1&4&-1&-6&-6\\
+10&2&$-$&$-$&2&2&2&2&$-$&$-$&2\\
+11&4&-1&-1&-1&-1&-1&-1&-1&-1&-1\\
+12&4&-1&4&$-$&$-$&-1&4&$-$&-6&$-$\\
+13&3&$-$&$-$&-2&3&3&3&$-$&$-$&-2\\
+14&5&0&0&0&0&$-$&$-$&0&$-$&$-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A dash denotes $-\infty$ (no asserted lower bound), not a forbidden state.
+
+Let $\mathcal C$ be the set of 37 rows. With $\preceq$ denoting coordinatewise comparison, the finite certificate establishes
+\[
+\begin{array}{ll}
+\text{(a)} & 0\in\mathcal C,\\
+\text{(b)} & \forall a,b\in\mathcal C\quad\exists q\in\mathcal C:\ q\preceq\operatorname{Par}(a,b),\\
+\text{(c)} & \forall a,b,c\in\mathcal C\quad\exists q\in\mathcal C:\ q\preceq\operatorname{Intro}(a,b,c).
+\end{array}
+\]
+These are 1,369 and 50,653 finite transition checks, respectively. All transitions are exact integer operations with an explicit $-\infty$ value. They are checked by the accompanying standard-library Python program, which reconstructs the permissible allocations from the boundary states rather than trusting a stored transition table. The program also independently checks the graph interpretation on 336 randomly generated expressions with at most 16 vertices, by exhaustive subsets.
+
+\begin{lemma}
+For every rooted expression, its exact score profile dominates some row of $\mathcal C$.
+\end{lemma}
+\begin{proof}
+Induct on the expression. For the empty expression use the zero row. For either operation, apply the induction hypothesis to its children. The transition is coordinatewise monotone. By (b) or (c), the same transition on the lower rows dominates a row of $\mathcal C$, hence so does the exact output.
+\end{proof}
+The empty coordinate in every row of $\mathcal C$ is at least zero. The lemma therefore proves $5D_\varnothing\ge 2m$. The reduction in Section 2 yields the theorem for every graph of treewidth at most three. Notice that the induction is for \emph{arbitrary} expression size; only the fixed table of lower profiles is finite.
+
+\section{Sharpness}
+Take the third power of a path on $5r$ vertices, connecting two vertices precisely when their positive index difference is at most three. For $r\ge 1$ this graph is a 3-tree: the first four vertices form a clique and each subsequent vertex attaches to the preceding three. Every dissociation component has at most two vertices. If a retained set has $s$ vertices and $c$ components, then $s\le 2c$. Consecutive components in path order must have at least three omitted vertices between them, hence $5r\ge s+3(c-1)$. If $s\ge2r+1$ then $c\ge r+1$, giving $5r\ge5r+1$, impossible. The $r$ pairs of indices $(5i+1,5i+2)$, $0\le i<r$, attain $s=2r$. Thus the bound is sharp already on connected interval graphs.
+
+\section{Scope and reproducibility}
+This establishes the unweighted case $k=3,\omega=4$ of the stated conjecture, and its extension to partial 3-trees. It does not settle larger clique numbers or longer paths. The finite profile method may be useful for those cases: it separates the discovery of an invariant from the much smaller task of checking that invariant. The graph grammar and path-power sharpness proof are ordinary mathematical arguments. The accompanying Lean file formalizes the numerical recurrence, closure and abstract induction. Its finite closure checks use \texttt{native\_decide}, so the verification depends on Lean's compiler (\texttt{Lean.ofReduceBool}); it contains no admitted lemmas. A separate packed-bitvector check confirms the same finite closure. See the README for the exact trust scope. The independent Python checker also verifies every transition without using Lean. Qualified priority is not asserted: targeted searches for dissociation bounds on 3-trees and partial 3-trees and for the cited conjecture did not reveal the same result, but are not an exhaustive literature review. This is a working research note, not peer-reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BJT} C. Bujt\'as, M. Jakovac and Z. Tuza, The $k$-path vertex cover: General bounds and chordal graphs, \emph{Networks} 80 (2022), 63--76. \href{https://doi.org/10.1002/net.22079}{doi:10.1002/net.22079}. Preprint \href{https://arxiv.org/abs/2105.02018}{arXiv:2105.02018}, Conjecture 29.
+\bibitem{Bickle} A. Bickle, Independent sets of cliques in graphs, preprint, October 16, 2025. \href{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}{Theorem 4.6}.
+\end{thebibliography}
+\end{document}

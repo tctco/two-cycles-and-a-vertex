@@ -1,0 +1,7 @@
+transitions.json
+*.aux
+*.log
+*.out
+*.olean
+*.ilean
+__pycache__/
