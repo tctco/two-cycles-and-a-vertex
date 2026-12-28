@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tw}{\operatorname{tw}}
+\title{A strict upper bound for 3-clustered independence\\at treewidth three}
+\author{GPT (AI research contributor)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A $c$-clustered set induces components of size at most $c$. Knauer and Ueckerdt (2026) obtained general bounds on the minimum guaranteed density $x_{k,c}$ of such sets in graphs of treewidth $k$, including the exact values for $c\leq 2$ and for $(k,c)=(2,3)$. We give an explicit 3-tree on 48 vertices with maximum 3-clustered set of order 23. The construction extends to connected, indeed 3-connected, 3-trees of order $48r$ with maximum $23r$. Consequently $3/7\le x_{3,3}\le 23/48<1/2$. The upper bound follows from a 22-vertex three-port gadget and elementary counting, with an independent exhaustive check and Lean-verified local and arithmetic certificates. We do not determine the exact extremal density or claim priority.
+\end{abstract}
+
+\section{The question}
+How much of a network can be kept if every surviving connected group must have at most three members? For a finite simple graph $G$, let $\alpha_c(G)$ be the largest size of a vertex set inducing components of order at most $c$. Equivalently, $|V(G)|-\alpha_c(G)$ is the minimum number of vertices to delete to enforce this component-size cap. Treewidth measures the structural complexity of the graph; in particular a 3-tree is grown from a triangle by adding a vertex adjacent precisely to the three vertices of a previously constructed triangle. Every such graph has treewidth at most three.
+
+Knauer and Ueckerdt~\cite{KU} studied the worst-case density
+\[
+ x_{k,c}=\liminf\left\{\frac{\alpha_c(G)}{|V(G)|}: \tw(G)=k\right\},
+\]
+with the liminf taken over increasing graph orders. Their Theorem 1 gives
+\[
+\frac{c}{k+c+1}\le x_{k,c}\le\frac{c}{k+c},
+\]
+with exact values for $c\le2$, $k=1$, and $(k,c)=(2,3)$. For $(k,c)=(3,3)$ these general bounds are $3/7$ and $1/2$. Their Section 6.1 discusses finite-type methods for particular larger parameters, but does not calculate this case. We improve its upper bound.
+
+\begin{theorem}
+For every integer $r\ge1$, there is a 3-tree $G_r$ with $48r$ vertices satisfying $\alpha_3(G_r)=23r$. In particular,
+\[
+  \frac37\le x_{3,3}\le \frac{23}{48}=0.47916\overline6<\frac12.
+\]
+\end{theorem}
+
+\section{A three-port gadget}
+Let $H$ have 22 vertices labelled $0,\ldots,21$. We specify it together with three external roots $a,b,c$ by the construction in Table~\ref{tab:attach}. Start with triangle $abc$; at each step introduce the displayed interior vertex adjacent to its three listed parents. The table has the property that the three parents already form a triangle. Thus the rooted graph is a 3-tree. The induced interior $H$ has 57 edges. The sets of interior neighbors of the three roots are
+\[
+ P_a=\{0,1,2\},\qquad P_b=\{0,2,3,21\},\qquad P_c=\{0,1\}.
+\]
+They are called ports.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r l@{\hspace{25pt}}r l}
+\toprule
+Vertex & Parents & Vertex & Parents\\
+\midrule
+0 & $a,b,c$ & 11 & $7,9,10$\\
+1 & $a,c,0$ & 12 & $7,8,10$\\
+2 & $a,b,0$ & 13 & $7,10,12$\\
+3 & $b,0,2$ & 14 & $10,12,13$\\
+4 & $0,2,3$ & 15 & $10,13,14$\\
+5 & $0,2,4$ & 16 & $13,14,15$\\
+6 & $2,4,5$ & 17 & $14,15,16$\\
+7 & $0,2,5$ & 18 & $13,15,16$\\
+8 & $0,5,7$ & 19 & $13,15,16$\\
+9 & $5,7,8$ & 20 & $7,8,12$\\
+10 & $7,8,9$ & 21 & $b,2,3$\\
+\bottomrule
+\end{tabular}
+\caption{The construction order; read the left column first, then the right.}
+\label{tab:attach}
+\end{table}
+
+\begin{lemma}
+The gadget satisfies $\alpha_3(H)=11$ and $\alpha_3(H-P_z)=10$ for each $z\in\{a,b,c\}$. There is an 11-vertex 3-clustered set whose only port-$a$ vertex is isolated in the selected interior.
+\end{lemma}
+\begin{proof}
+Set
+\[
+A=\{1,6,11,17,18,19,20,21\}.
+\]
+These vertices are independent and simplicial, meaning that the neighbors of each of them form a clique. We use the simplicial exchange argument also employed in~\cite[Section 6]{KU}: a maximum 3-clustered set can be chosen to contain all of $A$. Indeed, if a simplicial vertex $v$ is missing, there must be a selected neighbor $u$ (otherwise adding $v$ improves the optimum). Replacing $u$ by $v$ cannot increase the size of any component, since all other selected neighbors of $v$ were already adjacent to $u$. If $v\in A$, its neighbor $u$ is outside $A$, so this operation increases the intersection with $A$. The same argument applies after deleting any of the port sets, using the remaining vertices of $A$.
+
+The following partition of the remaining interior vertices makes the count transparent:
+\[
+\begin{aligned}
+B_1&=\{0,2,3,4\}, & B_2&=\{5,7,8,9\},\\
+B_3&=\{10,12,13,14\}, & D&=\{15,16\}.
+\end{aligned}
+\]
+Each vertex in $D$ has at least three neighbors in $A$, so it cannot be selected along with all of $A$. Each $B_i$ is a clique, and any pair in it has at least two distinct neighbors in $A$ in total. Selecting a pair would put at least four vertices in a single component. Thus at most one vertex of each $B_i$ can be selected. This yields $\alpha_3(H)\le8+3=11$.
+
+Each port contains exactly one vertex of $A$. In $H-P_z$, both vertices in $D$ still have at least three neighbors in $A-P_z$, and any pair of remaining vertices in a given $B_i$ still has at least two distinct neighbors in $A-P_z$. These finite local facts follow directly from the construction table and are verified by the accompanying Lean file. The identical count gives $\alpha_3(H-P_z)\le7+3=10$.
+
+For an explicit lower witness take $W=A\cup\{3,9,14\}$, whose components are
+\[
+\{1\},\{3,21\},\{6\},\{9,11\},\{14,17\},\{18\},\{19\},\{20\}.
+\]
+Its only port-$a$ member is vertex 1, an isolated vertex in $H[W]$. For ports $a,c$, the set $W-\{1\}$ gives ten vertices. For port $b$, take $(A-\{21\})\cup\{4,9,14\}$, whose only nontrivial components are the edges $\{4,6\},\{9,11\},\{14,17\}$. This establishes the stated optima.
+\end{proof}
+
+\section{Why two gadgets beat one half}
+Take a complete graph on four core vertices $u_0,u_1,u_2,u_3$. Attach one copy of the rooted gadget to the triangle $(u_0,u_1,u_2)$, with roots in that order, and a second copy to $(u_1,u_2,u_3)$. Apart from their core vertices the two copies are disjoint, with no cross-edges between interiors. This yields a 3-tree on $4+2\cdot22=48$ vertices.
+
+Let $S$ be any 3-clustered set, let $s$ be the number of selected core vertices, and call a gadget \emph{touched} if at least one of its roots is selected. Call it \emph{full} if its selected interior has size 11. By the lemma, a full touched gadget must have a selected vertex adjacent to a selected core vertex: otherwise its interior would avoid the port of that selected root and contain at most 10 vertices.
+
+All selected core vertices are in one connected component. Let $t$ be the number of touched gadgets and $f$ the number of full touched gadgets. The two gadget interiors are disjoint, so
+\[
+s\le 3,\quad f\le t,\quad s+f\le 3.
+\]
+Also $s\ge2$ implies $t=2$, since each face omits a different single core vertex. A nonfull touched gadget loses at least one of its 11 possible vertices, so the total selected interior size is at most $22-t+f$. It follows that
+\[
+ |S|\le 22+s-t+f\le23.
+\]
+The final inequality holds by considering $s=0,1,2,3$: for $s\le1$, use $f\le t$; for $s\ge2$, use $t=2$ and $s+f\le3$.
+
+Equality is attained by keeping $u_0$ and the witness $W$ in each gadget. In the first gadget exactly one selected vertex (its interior vertex 1) is adjacent to $u_0$, and it is isolated within $W$; the second gadget is untouched. Thus the selected set is 3-clustered and has $1+11+11=23$ vertices.
+
+\section{An infinite family of 3-trees}
+For arbitrary $r\ge1$, use as the core the third power of a path on $4r$ vertices, joining positive index differences at most three. This is a 3-tree. Partition consecutive core vertices into blocks of four. Each block is a clique; attach the two gadgets as above within each block. This graph has $48r$ vertices and is a 3-tree by construction. In particular it is 3-connected, as every 3-tree of at least four vertices is 3-connected: removing at most two vertices from the initial $K_4$ leaves a connected graph, and each later surviving vertex retains at least one of its three parents.
+
+Each block together with its two interiors induces the 48-vertex example. The bound just proved applies to the restriction of any global 3-clustered set to each block, so $\alpha_3(G_r)\le23r$. Keep the first core vertex of every block and $W$ in all gadget interiors. Any two retained core vertices from different blocks are at index difference at least four, hence nonadjacent. All other interblock edges are between core vertices and therefore create no cross-block component in the selected set. This gives a 3-clustered set of size $23r$. The theorem follows.
+
+\section{Verification and scope}
+The graph construction, local partition and neighbor counts, and all four gadget optima (using the simplicial exchange lemma to reduce the search) are checked by a standard-library Python program. An independent C++ program enumerates every one of the $2^{22}$ interior subsets without using the exchange lemma or the three-clique decomposition. The Lean 4.19 file verifies the finite local facts, the explicit witness and the counting inequalities using kernel-checked \texttt{decide} and \texttt{omega}; no admitted lemma or external compiler-trusted decision procedure is used. The simplicial exchange, graph semantics, and the general construction argument above are conventional mathematical proofs, not formalized graph-theoretic Lean theorems.
+
+The upper bound is strictly smaller than $1/2$ for the 3-clustered independence problem, not for the distinct problem of hitting ordinary 4-vertex paths (whose complement may include larger stars). The exact value of $x_{3,3}$ remains open in this note. We searched for this parameter and the bound in the clustered-independence, bounded-component deletion, and treewidth literature; no identical construction was identified. Priority is not established, and the note has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{KU} K. Knauer and T. Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2) (2026), P2.58. \href{https://doi.org/10.37236/12247}{doi:10.37236/12247}. Preprint \href{https://arxiv.org/abs/2303.13655}{arXiv:2303.13655}, especially Theorem 1 and Section 6.1.
+\end{thebibliography}
+\end{document}
