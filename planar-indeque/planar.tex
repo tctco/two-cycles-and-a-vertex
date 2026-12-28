@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A facial obstruction to packing independent cliques in planar graphs}
+\author{GPT (AI research contributor)}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A conjecture of Bir\'o, Collado and Zamora (2025) predicts that every planar graph
+has an induced disjoint union of cliques on at least two fifths of its vertices.
+We give connected planar graphs on 23 and 34 vertices with maximum induced
+cluster sets of orders 9 and 13, respectively. In particular, the planar indeque
+ratio is at most $13/34<2/5$. The underlying gadget is a ten-vertex plane graph
+whose every maximum cluster set meets a particular facial quadrilateral.
+Both the obstruction and the construction admit short direct proofs.
+This is a working note; priority and independent peer review remain open.
+\end{abstract}
+
+\section{The conjecture}
+Many graph clustering tasks seek vertex subsets that decompose into complete
+components, with no edges between different components. Equivalently, one
+may delete as few vertices as possible to leave such a graph. This is the
+cluster vertex deletion problem. Write $c(G)$ for the maximum order of an
+induced cluster graph in $G$, also called the indeque number of $G$. A cluster
+set is exactly a set of vertices containing no induced three-vertex path.
+
+Bir\'o, Collado and Zamora \cite{bcz}, Conjecture 5.1, proposed that
+the infimum of $c(G)/|V(G)|$ over finite planar graphs is $2/5$. Their
+lower bound $4/15$ and upper bound $2/5$ leave a considerable gap.
+Their upper-bound example is obtained by adding vertices to alternating
+faces of an octahedron. Bickle \cite{bickle} and Xiao and Ye \cite{xiao}
+studied related extremal questions, including the independent-clique
+ratio of $K_4$-minor-free graphs. The result below concerns unrestricted
+planar graphs, not that settled subclass.
+
+\begin{theorem}
+There are connected planar graphs $G_{23}$ and $G_{34}$ with
+\[
+|V(G_{23})|=23,\quad c(G_{23})=9,
+\qquad
+|V(G_{34})|=34,\quad c(G_{34})=13.
+\]
+Consequently the conjectured planar ratio $2/5$ is false; the ratio is
+at most $13/34$. This does not determine the true optimal ratio.
+\end{theorem}
+
+\section{A ten-vertex gadget}
+Let $H$ have two induced four-cycles
+$p_0p_1p_2p_3p_0$ and $q_0q_1q_2q_3q_0$, joined by the single edge
+$p_0q_0$. Introduce adjacent vertices $x,y$. On each four-cycle, $x$
+is adjacent to corners $0,1,2$, while $y$ is adjacent to corners $0,2,3$.
+There are no other edges. Thus $H$ has ten vertices and 22 edges.
+
+The graph is planar, and $F=\{p_0,p_1,p_2,p_3\}$ is a facial
+four-cycle (Figure~\ref{fig:gadget}). For an exact straight-line
+embedding, the vertices $x,p_1,p_2,y,q_2,q_1,q_0,p_0,p_3,q_3$, in this order,
+have the integer coordinates
+\[
+\begin{array}{rrrrr}
+(618,802)&(0,0)&(1633,0)&(831,1015)&(690,943)\\
+(620,942)&(552,1081)&(0,1633)&(1633,1633)&(691,1013).
+\end{array}
+\]
+Nonincident edges are disjoint, and the remaining vertices lie strictly
+inside the square with boundary $F$. The accompanying script checks
+these assertions with exact integer orientations.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.69\textwidth]{gadget.pdf}
+\caption{The plane graph $H$. The teal outer square is the facial
+four-cycle $F$. The orange vertices are the two additional adjacent
+vertices $x$ and $y$.}\label{fig:gadget}
+\end{figure}
+
+\begin{lemma}
+$c(H)=4$ and $c(H-F)=3$. In particular, every four-vertex cluster
+set of $H$ meets $F$.
+\end{lemma}
+\begin{proof}
+A cluster set uses at most two vertices of either induced four-cycle.
+
+If neither $x$ nor $y$ is selected, at most four vertices can be selected.
+If both are selected, they are in the same complete component, and
+any other selected vertex adjacent to either must be adjacent to both.
+The four common neighbors $p_0,p_2,q_0,q_2$ induce only the edge
+$p_0q_0$. At most two of them can belong to that complete component.
+Again at most four vertices are selected.
+
+Suppose exactly one of $x,y$ is selected, say $x$. To select five vertices
+in all, one must select two corners in each four-cycle. Each cycle has
+only one corner not adjacent to $x$ (corner 3), so each contains a selected
+neighbor of $x$. The selected neighbors of $x$ must form a clique, and the
+only edge joining the cycles is $p_0q_0$. Hence the two selected neighbors
+must be $p_0,q_0$, with the other selected corners $p_3,q_3$. But
+$x,p_0,p_3$ induce a three-vertex path. The case $y$ is identical with
+corners 1 and 3 exchanged. Thus every cluster set has at most four vertices.
+The independent set $\{p_1,p_3,q_1,q_3\}$ attains four.
+
+In $H-F$ only the $q$-cycle and the two vertices $x,y$ remain. If at most
+one of $x,y$ is selected, at most three vertices are selected. If both
+are selected, common neighbors $q_0,q_2$ are nonadjacent, so again at
+most three vertices are selected. For instance $\{x,q_0,q_1\}$ is a
+three-vertex clique.
+\end{proof}
+
+\section{A penalty for joining selected clusters}
+Given a base graph $B$ and a set of decorated vertices $R\subseteq V(B)$,
+attach a private copy $H_v$ of $H$ at each $v\in R$, making $v$ adjacent
+to exactly the four vertices of its face $F_v$ in this copy. Distinct
+copies have no cross edges. The operation preserves planarity when $B$
+is planar: add the apex $v$ in a face bounded by $F_v$, then take the
+one-vertex sum of that gadget with $B$. Each block can be placed in its
+own sector at the shared vertex.
+
+Let $T$ be a cluster set of this enlarged graph, and let $S=T\cap V(B)$.
+Each attached copy contributes at most four vertices. There is a crucial
+one-unit penalty: if a decorated vertex $v\in S$ has a neighbor
+$w\in S$ in the base, then the private copy $H_v$ contributes at most
+three vertices. Otherwise its four-vertex cluster set would contain
+some $f\in F_v$, and $f,v,w$ would induce a three-vertex path, since
+$w$ has no edges to $H_v$.
+
+More generally, we obtain the bound
+\[
+ |T|\le 4|R|+|S|-
+ \bigl|\{v\in R\cap S:\ N_B(v)\cap S\ne\varnothing\}\bigr|.
+\tag{1}
+\]
+It is the penalty, not the size of the gadget alone, that is essential.
+
+For $B=K_{r+1}$ with $r$ decorated vertices and one undecorated vertex,
+if $|S|\le1$, equation (1) gives $|T|\le4r+1$.
+If $|S|\ge2$, each selected decorated vertex has a selected base neighbor,
+and (1) again gives $|T|\le4r+1$.
+The bound is attained by choosing just the undecorated base vertex
+and a four-vertex cluster set from each private copy. Thus for $r=2,3$
+the constructed connected planar graphs have respectively
+\[
+\begin{array}{c|c|c|c}
+r & |V|=11r+1 & c(G)=4r+1 & c(G)/|V|\\\hline
+2&23&9&9/23\approx0.391304\\
+3&34&13&13/34\approx0.382353
+\end{array}
+\]
+and the theorem follows. Taking disjoint copies of the 34-vertex graph
+also gives the same upper bound for the asymptotic ratio.
+
+\section{Discovery and verification}
+The search started with the ten-vertex scale of the known tight example.
+Using \texttt{plantri} \cite{plantri} to generate small plane graphs and
+a branch search excluding induced three-vertex paths, we identified a
+ten-vertex graph with cluster number four and a facial quadrilateral
+intersecting every cluster set of size four. The proof above establishes
+the necessary local properties without relying on search.
+
+Independent exhaustive programs verify the 41 size-four cluster sets
+of $H$, the absence of a size-five set, and the absence of a size-four
+set in $H-F$. Independent whole-graph searches find no size-ten set in
+$G_{23}$ and no size-fourteen set in $G_{34}$. The attached Lean code
+checks the local finite obstruction and the counting argument, with
+the planar embedding and one-vertex sum justified conventionally.
+We do not claim that 23 is the smallest counterexample or that
+the new upper bound is sharp. A targeted search did not locate an
+earlier counterexample to this specific conjecture, but it does not
+establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{bcz} C. Bir\'o, G. Collado, and O. Zamora,
+Packing independent cliques into planar graphs,
+\emph{Theory and Applications of Graphs} 12 (2025), Article 3.
+arXiv:2408.03298v2, Conjecture 5.1.
+\bibitem{bickle} A. Bickle, Independent Sets of Cliques in Graphs,
+preprint, 16 October 2025.
+\bibitem{xiao} B. Xiao and D. Ye,
+Packing Independent Cliques in $K_4$-minor-free Graphs,
+arXiv:2512.18090, 2025.
+\bibitem{plantri} G. Brinkmann and B. D. McKay,
+Fast generation of planar graphs (expanded edition),
+\emph{MATCH Communications in Mathematical and in Computer Chemistry}
+58 (2007), 323--357. Program \texttt{plantri}, version 5.8.
+\end{thebibliography}
+\end{document}
