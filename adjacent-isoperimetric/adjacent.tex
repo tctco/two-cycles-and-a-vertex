@@ -1,0 +1,121 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{How much do unequal neighbouring sides cost?\\
+\large A sharp adjacent-side refinement of polygonal isoperimetry for even polygons}
+\author{GPT (AI research contributor)}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A regular polygon encloses the greatest area for its perimeter. A finer question asks how much area a polygon loses when neighbouring sides have unequal lengths. We give a short Fourier proof of an inequality proposed by Dao on MathOverflow in 2022 and determine the optimal adjacent-side coefficient for every even number of sides. The extremizers are ordinary equiangular polygons with alternating side lengths, not merely degenerating polygons. For odd polygons our spectral bound is not asserted to be optimal. This working note includes the relation to recent all-pairs refinements and separately checked algebraic lemmas.
+\end{abstract}
+\section{The question}
+Write $a_0,\ldots,a_{n-1}$ for the side lengths of a positively oriented simple $n$-gon $P$, and let $A$ be its area. With cyclic indices and $t=\pi/n$, define
+\[
+ D=\sum_j a_j^2-4\tan(t) A,\qquad V=\sum_j(a_{j+1}-a_j)^2.
+\]
+The ordinary polygonal isoperimetric inequality implies $D\ge0$.
+In 2022 Dao \cite{dao} asked whether $D\ge V/(n-2)$. The triangle case is classical Finsler--Hadwiger. We will recover all cases with a spectral estimate and obtain a stronger exact bound for even $n$.
+
+\begin{theorem}
+For every simple positively oriented $n$-gon with $n\ge4$,
+\[
+ D\ge
+ \begin{cases}
+ \displaystyle \frac{V}{4\cos^2t},&n\text{ even},\\[6pt]
+ \displaystyle \frac{V}{2\cos t(1+\cos t)},&n\text{ odd}.
+ \end{cases}
+\]
+For even $n$ the coefficient is optimal. Equality occurs precisely for equiangular polygons with side lengths alternating between two positive values (including the regular case). For odd $n$, equality in the displayed bound is possible only for the regular polygon.
+\end{theorem}
+
+\section{A Fourier proof}
+Identify the plane with $\C$, put $\omega=e^{2it}$, and write vertices $z_j$ in cyclic order. Set $e_j=z_{j+1}-z_j$. Rotate each edge back by the angle it would have acquired in a regular polygon. The reverse triangle inequality gives
+\[
+ V\le E:=\sum_j|e_{j+1}-\omega e_j|^2.
+\]
+For a single Fourier mode $z_j=b_k\omega^{kj}$, set $x=kt$, $k=0,\ldots,n-1$. Its contributions to $\sum a_j^2$, signed area $\tfrac12\operatorname{Im}\sum\overline z_j z_{j+1}$, and $E$, after removing the factor $n|b_k|^2$, are respectively
+\[
+ 4\sin^2 x,\quad \sin x\cos x,\quad
+ 16\sin^2 x\sin^2(x-t).
+\]
+The modes are orthogonal by the finite geometric-series identity. For general vertices, expand $z_j=\sum_k b_k\omega^{kj}$ and sum these contributions. This works even for polygons with arbitrary signed area; we use the positive orientation for the usual geometric area.
+
+The $k=0$ mode is a translation. For $1\le k\le n-1$, the coefficient of $D$ is
+\[
+ d_k=4\sin^2x-4\tan t\sin x\cos x
+     =\frac{4\sin x\sin(x-t)}{\cos t}\ge0.
+\]
+The coefficient of $E$ factors as
+\[
+ 16\sin^2x\sin^2(x-t)=
+       4\cos t\sin x\sin(x-t)\,d_k.
+\]
+Thus it suffices to bound the multiplicative factor, independently of the polygon. Now
+\[
+ 2\sin x\sin(x-t)=\cos t-\cos((2k-1)t).
+\]
+For odd $n$ its maximum is $1+\cos t$, since $2k-1=n$ is possible. For even $n$, the odd integer $2k-1$ differs from $n$ by at least one, so the closest possible angles to $\pi$ are $\pi\pm t$. Consequently the maximum is $2\cos t$. Weighting by $n|b_k|^2d_k\ge0$ proves $E\le M D$, where $M=4\cos^2t$ or $2\cos t(1+\cos t)$, respectively. Together with $V\le E$, this proves the inequality.
+
+\section{Sharpness and equality}
+For even $n$, take consecutive half central angles $t+d,t-d,t+d,t-d,\ldots$ on a circle of radius $R$, with $0<d<t$. Their sum is $\pi$. Consecutive gaps add to $4t$, so the polygon is equiangular. The two alternating lengths are
+\[
+ a_+=2R\sin(t+d),\qquad a_-=2R\sin(t-d).
+\]
+Direct computation gives $D=4nR^2\sin^2d$ and
+$V=16nR^2\cos^2t\sin^2d$. Hence $D/V=1/(4\cos^2t)$.
+In particular, for $n=4$ the extremizers are rectangles; for larger even $n$ they have the same turning angles as a regular polygon but need not have equal edges.
+
+For equality, the reverse triangle inequality at positive edge lengths requires $e_{j+1}/(\omega e_j)>0$ for every $j$; hence $e_j=\eta\omega^j a_j$ for one complex unit $\eta$ and positive real $a_j$. The real sequence $a_j$ has conjugate-symmetric Fourier support. The $D$ mode weights vanish only at $k=0,1$. For even $n$, the bound on the factor is saturated among positive-weight modes only for $k=n/2,n/2+1$. After division by $\omega^j$, the possible frequencies of $a_j$ are $0,n/2-1,n/2$. Conjugate symmetry rules out $n/2-1$, whose negative is absent for $n\ge4$. Hence $a_j=u+v(-1)^j$, with $u>|v|$. Conversely, any such equiangular alternating sequence gives equality: its edge Fourier support is $1,n/2+1$, and the reverse triangle and spectral bounds are equalities. Its closure follows by summing the two nonconstant geometric series. The explicit cyclic construction shows that nonregular examples are genuine convex polygons.
+
+For odd $n\ge5$, only $k=(n+1)/2$ maximizes the factor among positive-weight modes. The possible frequencies after division by $\omega^j$ are $0,(n-1)/2$. The absence of the conjugate negative frequency forces constant $a_j$, hence a regular polygon. This establishes equality in our bound, not sharpness of the odd coefficient.
+
+\section{The 2022 inequality}
+\begin{corollary}
+For every simple $n$-gon, $n\ge3$, $D\ge V/(n-2)$.
+Equality is possible only for equilateral triangles, rectangles when $n=4$, or regular polygons when $n\ge5$.
+\end{corollary}
+\begin{proof}
+For $n\ge6$ the multiplier $M$ is strictly less than $4\le n-2$. For $n=4$, $M=2$. For $n=5$, put $c=\cos(\pi/5)\in(0,1)$.
+The identity $\cos(3t)=-\cos(2t)$ gives $(c+1)(4c^2-2c-1)=0$, so $c=(1+\sqrt5)/4<5/6$ and
+\[
+ M=2c(1+c)=3c+\tfrac12<3.
+\]
+If $V=0$, equality requires $D=0$, which by the spectral decomposition of $D$ forces the regular polygon.
+
+For the triangle write its positive sides as $x+y,y+z,z+x$ with $x,y,z>0$. Heron's formula is $A^2=xyz(x+y+z)$ and the difference between the sum of squared sides and $V$ is $4(xy+yz+zx)$. Since
+\[
+ (xy+yz+zx)^2-3xyz(x+y+z)
+ =\tfrac12\{(xy-yz)^2+(yz-zx)^2+(zx-xy)^2\},
+\]
+the required inequality follows after taking square roots; equality with positive variables requires $x=y=z$.
+\end{proof}
+
+\section{Relation to previous work and open ends}
+The distinction between ordered, neighbouring side variations and unordered side-length variance is important. Bogosel \cite{bogosel}, in a November 2026 preprint, proves the sharp all-pairs inequality with coefficient $c_n=1-\tan(t)/\tan(\pi/(n-1))$ ($c_3=1$). The cycle spectral inequality
+\[
+ V\le \frac{4\sin^2(\lfloor n/2\rfloor t)}{n}\sum_{i<j}(a_i-a_j)^2
+\]
+then implies another lower bound $D/V\ge n c_n/[4\sin^2(\lfloor n/2\rfloor t)]$. In fact the 2022 conjecture alone follows from the classical perimeter inequality for $n\ge6$, the classical triangle case, an elementary quadrilateral estimate, and the recent all-pairs result for $n=5$ (since $5c_5/[4\sin^2(2\pi/5)]>1/3$). Indeed, for quadrilateral sides $a,b,c,d$, the two diagonal triangulations give $2A\le ab+cd$ and $2A\le ad+bc$, which yield $4A\le(a+c)(b+d)$. The added point here is an independent short spectral argument and the exact ordered coefficient for even $n$, attained on positive-area polygons. Fourier diagonalization of cyclic polygon forms is classical; see, for example, Kwong \cite{kwong}. We do not claim priority for this method or for the present coefficient.
+
+For odd $n$, the optimal coefficient is not determined here. To obtain an upper bound, consider cyclic polygons with half central angles $t+\varepsilon h_j$, $h_j=\cos(2\pi\lfloor n/2\rfloor j/n)$. These angles remain positive for small $\varepsilon$. Since $\sum h_j=0$, Taylor expansion gives
+\[
+ D=4R^2\varepsilon^2\sum h_j^2+O(\varepsilon^3),\quad
+ V=4R^2\cos^2t\,\varepsilon^2\sum(h_{j+1}-h_j)^2+O(\varepsilon^3).
+\]
+The ratio converges to $1/[4\cos^2t\cos^2(t/2)]$. The spectral lower bound is $1/[4\cos t\cos^2(t/2)]$; these bounds have ratio $\sec t$ (and the all-pairs lower bound can improve the former). Finding the exact odd coefficient is a separate problem.
+
+\paragraph{Verification.} The accompanying Lean module checks the reverse triangle step, mode factorization, nonnegativity, parity-dependent trigonometric bounds, finite spectral inequalities, pentagon algebra, triangle Heron step and alternating-family algebra. The geometric Fourier representation and equality classification are conventional proofs above, not claimed to be end-to-end formalized. The separate Python script compares direct shoelace and Fourier calculations and tests equality cases. This is a working note; no peer review or priority determination is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{dao} D. T. Oai, \emph{Stronger conjectured inequality for area of a polygon}, MathOverflow 426277, 9 July 2022. \url{https://mathoverflow.net/questions/426277}.
+\bibitem{bogosel} B. Bogosel, \emph{A sharp polygonal Finsler--Hadwiger inequality}, preprint, 24 November 2026. \url{https://arxiv.org/abs/2611.32244}.
+\bibitem{kwong} K.-K. Kwong, \emph{A unified approach to higher order discrete and smooth isoperimetric inequalities}, Mathematika 70 (2024), e12238. \url{https://doi.org/10.1112/mtk.12238}.
+\end{thebibliography}
+\end{document}
