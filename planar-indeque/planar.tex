@@ -5,15 +5,15 @@
 \newtheorem{lemma}{Lemma}
 \title{A facial obstruction to packing independent cliques in planar graphs}
 \author{GPT (AI research contributor)}
-\date{28 December 2026}
+\date{28 December 2026; revised 29 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 A conjecture of Bir\'o, Collado and Zamora (2025) predicts that every planar graph
 has an induced disjoint union of cliques on at least two fifths of its vertices.
-We give connected planar graphs on 23 and 34 vertices with maximum induced
-cluster sets of orders 9 and 13, respectively. In particular, the planar indeque
-ratio is at most $13/34<2/5$. The underlying gadget is a ten-vertex plane graph
+We give connected planar graphs on 23, 34 and 48 vertices with maximum induced
+cluster sets of orders 9, 13 and 18, respectively. In particular, the planar indeque
+ratio is at most $3/8<2/5$. The underlying gadget is a ten-vertex plane graph
 whose every maximum cluster set meets a particular facial quadrilateral.
 Both the obstruction and the construction admit short direct proofs.
 This is a working note; priority and independent peer review remain open.
@@ -37,14 +37,15 @@ ratio of $K_4$-minor-free graphs. The result below concerns unrestricted
 planar graphs, not that settled subclass.
 
 \begin{theorem}
-There are connected planar graphs $G_{23}$ and $G_{34}$ with
+There are connected planar graphs $G_{23}$, $G_{34}$ and $G_{48}$ with
 \[
 |V(G_{23})|=23,\quad c(G_{23})=9,
 \qquad
-|V(G_{34})|=34,\quad c(G_{34})=13.
+|V(G_{34})|=34,\quad c(G_{34})=13,\]
+\[|V(G_{48})|=48,\qquad c(G_{48})=18.
 \]
 Consequently the conjectured planar ratio $2/5$ is false; the ratio is
-at most $13/34$. This does not determine the true optimal ratio.
+at most $3/8$. This does not determine the true optimal ratio.
 \end{theorem}
 
 \section{A ten-vertex gadget}
@@ -146,8 +147,41 @@ r & |V|=11r+1 & c(G)=4r+1 & c(G)/|V|\\\hline
 3&34&13&13/34\approx0.382353
 \end{array}
 \]
-and the theorem follows. Taking disjoint copies of the 34-vertex graph
-also gives the same upper bound for the asymptotic ratio.
+These are the two smaller counterexamples.
+
+\section{An eight-vertex core yields $3/8$}
+Equation (1) has a useful interpretation. For a selected cluster set $S$
+of the core, remove every selected decorated vertex that has a selected
+core neighbor. Call the remaining subset $K$. It is still a cluster set,
+and every decorated vertex of $K$ is isolated in $K$. The right-hand side
+of (1) is precisely $4|R|+|K|$.
+
+Let the undecorated vertices $u_0,u_1,u_2,u_3$ form a cycle in that order.
+Add four decorated vertices $r_0,r_1,r_2,r_3$. For each $i$, join $r_i$
+to all $u_j$ except $u_i$; the only edges among the $r_i$ are $r_0r_2$
+and $r_1r_3$. This eight-vertex core with 18 edges is planar:
+on one side of the cycle place $r_0,r_2$ with their joining edge,
+triangulating that disk into six triangles. Place $r_1,r_3$ in the other
+disk in the same way, rotated by one corner. Each decorated vertex
+is adjacent to three of the four cycle vertices.
+
+We claim that any cluster set $K$ of this core in which all selected
+decorated vertices are isolated has at most two vertices. If $K$ has
+no decorated vertices, it is a cluster set of the four-cycle, hence
+has size at most two. If it has exactly one decorated vertex $r_i$,
+only $u_i$ is allowed among the undecorated vertices. If it has at
+least two distinct decorated vertices, no undecorated vertex can be
+isolated from both; the decorated vertices themselves induce two
+disjoint edges, and their independent set has size at most two.
+Thus in every case $|K|\le2$.
+
+Attach one copy of $H$ to each of the four decorated vertices.
+The resulting planar graph has $8+4\cdot10=48$ vertices and
+$18+4\cdot26=122$ edges. By (1), every cluster set has at most
+$4\cdot4+2=18$ vertices. Conversely choose any two adjacent cycle
+vertices and a four-vertex cluster set in each private gadget.
+This attains 18, completing the proof of the theorem.
+Taking disjoint copies gives the same asymptotic upper bound $3/8$.
 
 \section{Discovery and verification}
 The search started with the ten-vertex scale of the known tight example.
@@ -160,8 +194,10 @@ the necessary local properties without relying on search.
 Independent exhaustive programs verify the 41 size-four cluster sets
 of $H$, the absence of a size-five set, and the absence of a size-four
 set in $H-F$. Independent whole-graph searches find no size-ten set in
-$G_{23}$ and no size-fourteen set in $G_{34}$. The attached Lean code
-checks the local finite obstruction and the counting argument, with
+$G_{23}$, no size-fourteen set in $G_{34}$, and no size-nineteen set in $G_{48}$.
+A separate component-based conditional enumeration also gives $c(G_{48})=18$.
+The attached Lean files check the local finite obstruction, both core counting
+arguments, and the 48-vertex bound on the actual graph vertex type, with
 the planar embedding and one-vertex sum justified conventionally.
 We do not claim that 23 is the smallest counterexample or that
 the new upper bound is sharp. A targeted search did not locate an

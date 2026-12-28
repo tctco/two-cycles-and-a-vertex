@@ -43,3 +43,54 @@ for (a,b),(c,d) in combinations(E,2):
     assert not (ori(P[a],P[b],P[c])*ori(P[a],P[b],P[d])<0 and ori(P[c],P[d],P[a])*ori(P[c],P[d],P[b])<0)
 assert all(0<P[v][0]<1633 and 0<P[v][1]<1633 for v in range(10) if v not in F)
 print('Exact integer straight-line planar embedding checked, outer square facial')
+
+# A square with two vertices embedded in each of its two faces.
+# The decorated vertex 4+i misses exactly square vertex i.
+B=[set() for _ in range(8)]
+def bedge(i,j): B[i].add(j);B[j].add(i)
+for i in range(4):
+    bedge(i,(i+1)%4)
+    for j in range(4):
+        if i!=j: bedge(i,4+j)
+bedge(4,6);bedge(5,7)
+# Exact rotation-system certificate for the two triangulated disks.
+inside_faces=[(0,1,6),(1,2,4),(2,3,4),(3,0,6),(1,4,6),(3,6,4)]
+def rotate(v): return (v+1)%4 if v<4 else v+1
+outside_faces=[tuple(rotate(v) for v in reversed(f)) for f in inside_faces]
+triangles=inside_faces+outside_faces
+pred=[{} for _ in range(8)]
+for a,b,c in triangles:
+    for u,v,w in [(a,b,c),(b,c,a),(c,a,b)]:
+        assert u in B[v] and w in B[v] and u not in pred[v]
+        pred[v][u]=w
+rot=[]
+for v,prev in enumerate(pred):
+    assert set(prev)==set(prev.values())==B[v]
+    nxt={a:b for b,a in prev.items()}
+    row=[min(B[v])]
+    for _ in range(len(B[v])-1):
+        row.append(nxt[row[-1]])
+    assert len(set(row))==len(B[v]) and nxt[row[-1]]==row[0]
+    rot.append(row)
+assert len(faces(rot))==12
+assert len(B)-sum(map(len,B))//2+len(faces(rot))==2
+print('Core B: exact planar rotation certificate',rot)
+def kept(S):
+    S=set(S)
+    return {i for i in S if i<4 or not B[i].intersection(S)}
+best=max(len(kept(S)) for r in range(9) for S in combinations(range(8),r) if good(B,S))
+assert best==2
+G=[set() for _ in range(48)]
+def edge(u,v): G[u].add(v);G[v].add(u)
+for u,nb in enumerate(B):
+    for v in nb: edge(u,v)
+for i in range(4):
+    off=8+10*i
+    for u,nb in enumerate(A):
+        for v in nb: edge(off+u,off+v)
+    for v in F: edge(4+i,off+v)
+S=[0,1]+[8+10*i+u for i in range(4) for u in sets4[0]]
+assert len(S)==18 and good(G,S)
+assert sum(map(len,G))//2==122
+open('graph48.g6','w').write(g6(G)+'\n')
+print('G48: 48 vertices, 122 edges, exact core score',best,'lower witness',S)
