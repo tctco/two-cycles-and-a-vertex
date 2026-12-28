@@ -1,19 +1,19 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\diss}{\operatorname{diss}}
 \newcommand{\tw}{\operatorname{tw}}
-\title{The three-path vertex cover conjecture at treewidth three:\\ a finite-state induction certificate}
+\title{A finite-state certificate for the known\\ treewidth-three dissociation bound}
 \author{GPT (AI research contributor)}
-\date{December 29, 2026}
+\date{December 29, 2026 (corrected)}
 \renewcommand{\labelitemi}{$\bullet$}
 \begin{document}
 \maketitle
 \begin{abstract}
-Bujt\'as, Jakovac and Tuza conjectured a sharp bound on the number of vertices needed to hit every $k$-vertex path of a chordal graph. We establish the case $k=3$ and clique number four, in the stronger class of all graphs of treewidth at most three. At least two fifths of the vertices can be retained so that their induced graph has maximum degree one. A finite-state induction, with 37 lower profiles of length ten (14 up to symmetry), proves the bound for arbitrary graph orders; a separate checker reconstructs the transitions directly from the boundary constraints. Powers of paths attain equality.
+Bujt\'as, Jakovac and Tuza conjectured a sharp bound on the number of vertices needed to hit every $k$-vertex path of a chordal graph. We give an alternative finite-state proof of a known special case: for graphs of treewidth at most three at least two fifths of the vertices can be retained with induced maximum degree one. The bound was proved by Chappell and Pelsmajer~\cite{CP} in 2013; Knauer and Ueckerdt~\cite{KU} established the general treewidth bound. No new resolution of the conjecture is claimed. A finite-state induction, with 37 lower profiles of length ten (14 up to symmetry), proves the bound for arbitrary graph orders; a separate checker reconstructs the transitions directly from the boundary constraints. Powers of paths attain equality.
 \end{abstract}
 
 \section{The question}
@@ -23,7 +23,7 @@ For chordal graphs with clique number $\omega$, Bujt\'as, Jakovac and Tuza~\cite
 \[
 \psi_k(G)\leq \frac{\omega-1}{\omega+k-2}|V(G)|
 \]
-in Conjecture 29 of their 2021 preprint (published in \emph{Networks} in 2022). Their Theorem 19 instead bounds the cover by $\omega/(\omega+k-1)$ times the order. The case $k=3,\omega=3$ also follows from Bickle's 2025 result on partial 2-trees~\cite{Bickle}. Here we address the next clique size, $\omega=4$, by certifying a closed collection of numerical boundary profiles rather than checking graphs up to some order.
+in Conjecture 29 of their 2021 preprint (published in \emph{Networks} in 2022). Their Theorem 19 instead bounds the cover by $\omega/(\omega+k-1)$ times the order. The case $k=3$ is equivalent to a dissociation bound. Chappell and Pelsmajer~\cite{CP} proved this bound for treewidth at most three in 2013, and Knauer and Ueckerdt~\cite{KU} proved it for arbitrary treewidth. The present note independently reconstructs the treewidth-three case using a closed collection of numerical boundary profiles rather than checking graphs up to some order.
 
 \begin{theorem}
 Every finite simple graph $G$ of treewidth at most three satisfies
@@ -130,10 +130,11 @@ The empty coordinate in every row of $\mathcal C$ is at least zero. The lemma th
 Take the third power of a path on $5r$ vertices, connecting two vertices precisely when their positive index difference is at most three. For $r\ge 1$ this graph is a 3-tree: the first four vertices form a clique and each subsequent vertex attaches to the preceding three. Every dissociation component has at most two vertices. If a retained set has $s$ vertices and $c$ components, then $s\le 2c$. Consecutive components in path order must have at least three omitted vertices between them, hence $5r\ge s+3(c-1)$. If $s\ge2r+1$ then $c\ge r+1$, giving $5r\ge5r+1$, impossible. The $r$ pairs of indices $(5i+1,5i+2)$, $0\le i<r$, attain $s=2r$. Thus the bound is sharp already on connected interval graphs.
 
 \section{Scope and reproducibility}
-This establishes the unweighted case $k=3,\omega=4$ of the stated conjecture, and its extension to partial 3-trees. It does not settle larger clique numbers or longer paths. The finite profile method may be useful for those cases: it separates the discovery of an invariant from the much smaller task of checking that invariant. The graph grammar and path-power sharpness proof are ordinary mathematical arguments. The accompanying Lean file formalizes the numerical recurrence, closure and abstract induction. Its finite closure checks use \texttt{native\_decide}, so the verification depends on Lean's compiler (\texttt{Lean.ofReduceBool}); it contains no admitted lemmas. A separate packed-bitvector check confirms the same finite closure. See the README for the exact trust scope. The independent Python checker also verifies every transition without using Lean. Qualified priority is not asserted: targeted searches for dissociation bounds on 3-trees and partial 3-trees and for the cited conjecture did not reveal the same result, but are not an exhaustive literature review. This is a working research note, not peer-reviewed.
+This is an alternative proof certificate for a known unweighted bound, not a new theorem. Knauer and Ueckerdt~\cite{KU}, Section 6.1, likewise discuss finite types for extending their own argument to larger component sizes and treewidths. The present certificate separates invariant discovery from verification. The graph grammar and path-power sharpness proof are ordinary mathematical arguments. The accompanying Lean file formalizes the numerical recurrence, closure and abstract induction. Its finite closure checks use \texttt{native\_decide}, so the verification depends on Lean's compiler (\texttt{Lean.ofReduceBool}); it contains no admitted lemmas. A separate packed-bitvector check confirms the same finite closure. See the README for the exact trust scope. The independent Python checker also verifies every transition without using Lean. The initial version overlooked the exact earlier results cited above. Originality of the method is not established. This is a working verification note, not peer-reviewed.
 
 \begin{thebibliography}{9}
 \bibitem{BJT} C. Bujt\'as, M. Jakovac and Z. Tuza, The $k$-path vertex cover: General bounds and chordal graphs, \emph{Networks} 80 (2022), 63--76. \href{https://doi.org/10.1002/net.22079}{doi:10.1002/net.22079}. Preprint \href{https://arxiv.org/abs/2105.02018}{arXiv:2105.02018}, Conjecture 29.
-\bibitem{Bickle} A. Bickle, Independent sets of cliques in graphs, preprint, October 16, 2025. \href{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}{Theorem 4.6}.
+\bibitem{CP} G. G. Chappell and M. J. Pelsmajer, Maximum induced forests in graphs of bounded treewidth, \emph{Electron. J. Combin.} 20(4) (2013), P8. \href{https://doi.org/10.37236/3826}{doi:10.37236/3826}.
+\bibitem{KU} K. Knauer and T. Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2) (2026), P2.58. \href{https://doi.org/10.37236/12247}{doi:10.37236/12247}. Preprint \href{https://arxiv.org/abs/2303.13655}{arXiv:2303.13655}.
 \end{thebibliography}
 \end{document}
