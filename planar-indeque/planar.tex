@@ -14,11 +14,11 @@ has an induced disjoint union of cliques on at least two fifths of its vertices.
 We give connected planar graphs on 23, 34 and 48 vertices with maximum induced
 cluster sets of orders 9, 13 and 18, respectively. In particular, the planar indeque
 ratio is at most $7/19<3/8<2/5$. The stronger bound follows from a
-recursive family of arbitrarily large, even 2-connected, planar graphs with
+recursive family of arbitrarily large, even 3-connected, planar graphs with
 exactly known indeque numbers. The underlying ten-vertex gadget has two
 disjoint facial quadrilaterals; excluding either one costs a vertex of
 capacity, and excluding both costs two. This two-port property persists
-under recursive composition.
+under recursive composition, even with one isolated exceptional corner.
 This is a working note; priority and independent peer review remain open.
 \end{abstract}
 
@@ -202,7 +202,7 @@ costs one unit of the maximum possible retention, and deleting both costs
 two.
 
 \begin{theorem}
-There is a sequence of \emph{2-connected} planar graphs $H_t$, $t\ge0$, such that
+There is a sequence of \emph{3-connected} planar graphs $H_t$, $t\ge0$, such that
 \[
  |V(H_t)|=n_t=\frac{38\cdot4^t-8}{3},
  \qquad c(H_t)=a_t=\frac{14\cdot4^t-2}{3}.
@@ -242,45 +242,86 @@ Consequently (3) propagates the two-port property, and the orders satisfy
  n_{t+1}=4n_t+8,\qquad a_{t+1}=4a_t+2.
 \]
 
-The same construction can retain 2-connectivity without changing either
-recurrence. Start again with $H$ (which is 2-connected by inspection).
-For each of the two decorated-root matching edges $r_0r_2,r_1r_3$,
-place their private blocks in a common incident triangular face of the
-core, choosing different core faces for the two pairs. The apex
-attachment at each root may be embedded with a triangle on its
-outer face containing the root and two corners of the entry square.
-Choose one corner of each entry square on that triangle, and add an edge
-between the chosen corners of the two blocks in each matched pair.
-The edge lies in their common exterior face. Neither unused exit port
-is altered.
+\paragraph{Preserving 3-connectivity.}
+The connected construction admits a stronger variant, without changing
+either recurrence. The important extra ingredient is a relaxed port
+condition: all vertices of the port are omitted except possibly one
+distinguished corner, which may remain only as an isolated vertex
+\emph{within the selected private block}. Maintain one unit of capacity loss
+per port satisfying this relaxed condition, including both simultaneously.
 
-These two added edges form a matching and are in no triangle: before
-adding them the endpoints in distinct blocks have no common neighbor,
-and the two new edges have distinct endpoints. Any induced cluster set
-in the augmented graph is therefore a cluster set in the unaugmented
-graph after removing the two new edges (a component containing a new
-edge is just a two-vertex clique). Hence (3) remains valid.
+For the seed, designate $p_2$ in $F$ and $q_2$ in $Q$ as distinguished
+corners. If $F$ satisfies the relaxed condition and $p_2$ is absent,
+Lemma 1 applies. If $p_2$ is present, both centers are absent because
+$p_2$ is adjacent to both; at most two corners of $Q$ remain. Thus the
+bound is still three, and likewise for $Q$. If both ports satisfy the
+condition, the only possible vertices are the two distinguished corners
+and the centers. Including either distinguished corner excludes both
+centers, so the bound is two. The relaxed two-port condition holds.
 
-For the matching lower witness, maintain the stronger property that a
-maximum cluster set can avoid any prescribed one vertex in the entry
-port and any prescribed one vertex in the exit port. At level zero,
-choose an opposite pair in each square avoiding the prescribed vertex.
-The only possible cross edge among these four vertices is $p_0q_0$,
-so this is a cluster set. In the induction, choose two undecorated core
-vertices. Inside each private copy avoid its chosen entry corner (the
-endpoint of its added edge); if a vertex is prescribed in a new outer
-port, it is in the exit of copy 0 or 1, so additionally avoid that
-single exit vertex in that copy. The inductive property supplies
-$a_t$ vertices in each copy. All the added edges have absent endpoints,
-and the selected core vertices have no neighbors in the copies.
-Thus the augmented graph still attains $4a_t+2$, with the stronger
-avoidance property.
+Now mark also the adjacent corners $p_1,q_1$ in the two seed ports.
+At every level retain the two marks in each new port as inherited from
+the corresponding exit port of a child. In the core, put the two private
+blocks of a decorated matching edge $r_ir_j$ in an incident triangular
+face $ur_ir_j$ where $u$ is undecorated. Choose distinct such faces for
+the two matching edges. Each child plus its apex may be embedded with
+the triangular outer face formed by its root and its two marked adjacent
+entry corners $e_i,f_i$, where $e_i$ is distinguished. Add both edges
+$ue_i,ue_j$ and the cross edge $f_if_j$. The two children can be placed
+in the corners of the core triangle as in Figure~\ref{fig:three}; the
+added edges are disjoint from the other faces and preserve both unused
+exit ports.
 
-Finally, deleting a single core root leaves its private block connected
-to the core via the newly added edge and the matched block. Deleting any
-other single vertex cannot disconnect the core or a private block:
-each was 2-connected and an attachment has four entry neighbors.
-This proves 2-connectivity inductively.
+\begin{figure}[h]
+\centering
+\includegraphics[width=.60\textwidth]{three_schematic.pdf}
+\caption{The additional connections within one triangular core face.
+Teal triangles represent the outer faces of the two rooted private
+blocks; their internal edges and vertices are suppressed. The orange
+edges connect the distinguished corners to the undecorated core vertex,
+and the purple edge connects the other marked corners.}
+\label{fig:three}
+\end{figure}
+
+The two new orange edges create triangles, so simple monotonicity under
+edge insertion is not enough. Instead, suppose that a decorated root
+$r_i$ has a selected core neighbor $w$. Every selected entry vertex
+must be adjacent to $w$, as it is adjacent to $r_i$ and no induced
+three-vertex path is allowed. The only possible selected entry vertex
+is therefore the distinguished corner $e_i$, and only when $w=u$.
+If $e_i$ is selected, any selected neighbor of $e_i$ within its private
+block must also be adjacent to $r_i$. Such a vertex would be another
+entry corner, which is forbidden. Thus $e_i$ is isolated within the
+selected private block. The relaxed entry condition is forced and still
+costs one unit. An imposed relaxed condition on either new outer port
+also restricts its respective child exit port in exactly the same way.
+The local two-port capacity bound and the unchanged core score of at
+most two again yield (3), now for the relaxed conditions.
+
+For an exact lower witness, maintain a maximum set avoiding both
+marked corners in each of the two ports. In the seed the four vertices
+$\{x,y,p_0,q_0\}$ form a clique and avoid all four marks.
+In the next graph select two undecorated cycle vertices and such a
+maximum set in each private block. All added orange and cross edges
+have an absent endpoint. The two new pairs of marked corners are also
+absent, since they are inherited from exit ports in the children.
+This attains $4a_t+2$ at every level.
+
+The seed is 3-connected: after deleting both centers, the two cycles
+remain joined by the bridge; after deleting one center and at most one
+cycle vertex, each surviving corner not adjacent to the other center
+has a surviving cycle neighbor adjacent to it. If both centers remain,
+every remaining corner is adjacent to at least one of them.
+The eight-vertex triangulated core is 3-connected. Inductively each
+private block remains connected after any two vertex deletions.
+If no decorated root is removed, every private block has a surviving
+entry neighbor of its root. If exactly one root is removed, its private
+block still has the two alternative connections via $e_i$ to $u$ and
+via $f_i$ to the matched block. At most one other vertex is removed,
+so at least one alternative still joins the surviving core. If two
+roots are removed, both exceptional-corner connections to the
+undecorated vertices survive. The remaining graph is connected in all
+cases. This proves 3-connectivity inductively.
 
 Solving the two recurrences gives the stated formulas. Equivalently,
 $19a_t=7n_t+6$ for every $t$, and $n_t\to\infty$, so
@@ -288,7 +329,9 @@ $19a_t=7n_t+6$ for every $t$, and $n_t\to\infty$, so
  \frac{a_t}{n_t}=\frac{7}{19}+\frac{6}{19n_t}
  \longrightarrow\frac{7}{19}.
 \]
-This applies to both the connected and 2-connected sequences.
+This applies to both the connected and 3-connected sequences. An intermediate
+2-connected variant uses only the purple cross edges and is supplied in the
+accompanying code.
 \end{proof}
 The first few exact values illustrate the convergence:
 \[
@@ -310,19 +353,21 @@ are proved above independently of the search.
 
 Independent exhaustive programs verify the 41 maximum cluster sets
 of $H$ and the port bounds. Whole-graph searches verify the exact
-maxima of $G_{23}$, $G_{34}$ and both 48-vertex graphs. A separate
+maxima of $G_{23}$, $G_{34}$ and the 48-vertex variants. A separate
 component-based enumeration also gives $c(G_{48})=18$.
 A port-state dynamic program evaluates all nine external configurations
 (absent, isolated selected, or selected with a selected exterior neighbor
 at each port), exactly recovering the recursive capacities through level 9.
-An independent rotation-system construction verifies planarity, single-vertex
-deletion connectivity, and all 25 choices of optional one-vertex avoidance
-per port for the augmented sequence through level 3 (808 vertices).
-The attached Lean files check the local finite obstruction, the core score,
-the two-port capacity induction on the explicit recursive graph type, the
-upper bound after adding the two cross edges, and the integer recurrence
-invariant. Planarity, 2-connectivity and the lower witnesses are proved
-conventionally above and checked computationally at the stated finite levels.
+Independent rotation-system constructions verify planarity, connectivity
+and exact lower witnesses for the 2- and 3-connected variants through
+level 3 (808 vertices). A separate whole-graph branch search verifies
+all nine relaxed port states of the 48-vertex 3-connected graph.
+The attached Lean files check the local finite obstruction, core score,
+both ordinary and relaxed two-port capacity inductions on the explicit
+recursive graph types, the augmented adjacency relations, the explicit
+recursive lower witness for the 3-connected variant, and the integer
+recurrence invariant. Planarity and connectivity are proved conventionally
+above and checked computationally at the stated finite levels.
 We do not claim that 23 is the smallest counterexample or that
 the new upper bound is sharp. A targeted search did not locate an
 earlier counterexample to this specific conjecture, but it does not
