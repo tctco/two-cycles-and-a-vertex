@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\qs}{q_{\rm side}}
+\newcommand{\qc}{q_{\rm ch}}
+\newcommand{\detv}[2]{[#1,#2]}
+\title{Why the regular hexagon is a local maximum\\
+for enclosing quadrilaterals}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much extra area is needed to cover a hexagon with a quadrilateral?
+The regular hexagon requires a factor $4/3$. In October 2026,
+V\'igh's numerical experiments suggested that affine-regular
+hexagons are local maxima of the least chord-parallel enclosure
+ratio. We prove this local statement for arbitrary six-vertex
+perturbations, with a two-sided linear deficit for both the
+chord-parallel and unrestricted ratios. The proof uses six
+quadrilaterals obtained by retaining four side lines, whose first
+variations have a one-dimensional common kernel. Two additional chord
+directions control that remaining direction. A separate elementary
+identity gives the sharp $4/3$ bound for all threefold rotationally
+symmetric hexagons using only side lines.
+\end{abstract}
+
+\section{The geometric question}
+For a convex polygon $P$, let $q(P)$ denote the least area of a
+polygon with at most four sides containing $P$. Let $\qc(P)$
+restrict its sides to be parallel to chords (including sides) of $P$,
+and let $\qs(P)$ restrict them to actual side support lines.
+Then $q\le\qc\le\qs$. All three ratios obtained by dividing by
+$|P|$ are affine-invariant. Kuperberg's 1983 problem concerns their
+global maximum \cite{kuperberg}; V\'igh's chord variant and numerical
+experiments \cite[Sections 2, 5]{vigh} motivate a different, local
+question. Recent computer-assisted work reports proofs of the global
+$3/\sqrt5$ inequalities \cite{heddon,fukuoka,lyu}, which do not by
+themselves establish the smaller local maximum $4/3$ at the regular
+hexagon.
+
+Write $H$ for the affine-regular model with counterclockwise vertices
+\[
+ (0,0),\ (2/3,-1/3),\ (1,0),\ (2/3,2/3),\ (0,1),\ (-1/3,2/3).
+\]
+For a hexagon close to $H$, normalize its alternating vertices
+$V_0,V_2,V_4$ to $(0,0),(1,0),(0,1)$, respectively. Let
+$z=(a,b,c,d,e,f)\in\R^6$ be the additive perturbations of
+$V_1,V_3,V_5$ relative to $H$.
+
+\paragraph{Theorem.}
+There exist constants $c_0,C_0,\epsilon>0$ such that every convex
+hexagon in this normalization with $\|z\|<\epsilon$ satisfies
+\[
+ c_0\|z\|\ \le\ \frac43-\frac{\qc(P)}{|P|}
+ \ \le\ \frac43-\frac{q(P)}{|P|}
+ \ \le\ C_0\|z\|.
+ \tag{1}
+\]
+Here any fixed norm on the normalized coordinates can be used.
+In particular, $H$ is a strict local maximum modulo affine maps
+among hexagons, for both ratios. For every threefold rotationally
+symmetric convex hexagon (or its affine image), whether close to $H$
+or not, $\qs(P)\le4|P|/3$, with equality only at an affine-regular
+hexagon.
+
+\section{Removing side lines}
+For a strictly convex hexagon let $E_i=V_{i+1}-V_i$ and $S=2|P|$,
+with indices modulo 6. Write $[u,v]$ for the planar determinant.
+If the two-turn angular gap from $E_{i-1}$ to $E_{i+1}$ is less
+than $\pi$, deleting the side line of $E_i$ adds a triangle with
+area, normalized by $|P|$, equal to
+\[
+ w_i=\frac{[E_{i-1},E_i][E_i,E_{i+1}]}
+ {S[E_{i-1},E_{i+1}]}.
+ \tag{2}
+\]
+Indeed, the intersection of the preceding and following support lines
+is obtained by adding a scalar multiple of $E_{i-1}$ to $V_i$.
+Taking its determinant with $E_i$ gives (2). If two nonadjacent lines
+$i,j$ are deleted and both corresponding gaps are less than $\pi$,
+the four remaining lines bound an enclosing quadrilateral. Its boundary
+is that of the original hexagon with the two edges replaced by the two
+pairs of extended neighbor segments. The two added triangles have
+disjoint interiors. Thus its normalized area is $1+w_i+w_j$.
+Near $H$ all nine nonadjacent deletion pairs are admissible.
+
+\subsection{Threefold rotational symmetry}
+Such a hexagon consists of two interlaced equilateral triangles about
+the same center. In our affine coordinates its vertices take the form
+\[
+ (0,0),\ (p,-t),\ (1,0),\ (q,p),\ (0,1),\ (-t,q),
+ \qquad p+q=1+t.
+\]
+Strict convexity implies $t>0$ and $pq>t^2$, hence $p,q>0$.
+Here $S=1+3t$. Formula (2) gives the two alternating costs
+\[
+ \frac{t(pq-t^2)}{S(q^2-qt+t^2)},\qquad
+ \frac{t(pq-t^2)}{S(p^2-pt+t^2)}.
+\]
+The two-turn determinants in these formulas are positive, so
+the deletions are admissible. Suppose $q\ge p$: delete two even-index
+lines. Writing $s=(1+t)/2$, the needed inequality is exactly
+\begin{align*}
+ &(1+3t)(q^2-qt+t^2)-6t(pq-t^2)\\
+ &\qquad=\tfrac14(1+3t)(3t-1)^2
+ +(1+3t)(q-s)+(1+9t)(q-s)^2\ \ge 0.
+\end{align*}
+Equality forces $q=p=2/3$ and $t=1/3$. When $p\ge q$, delete
+two odd-index lines instead. This proves the global assertion
+for the symmetric family. On its one-parameter subfamily $p=q=s$,
+every deletion pair has the exact ratio
+\[
+ 1+\frac{2t(1-t)}{1+3t^2}
+ =\frac43-\frac{(3t-1)^2}{3(1+3t^2)}.
+ \tag{3}
+\]
+
+\section{First variations and the exceptional direction}
+At $H$, each $w_i=1/6$. The six rational functions (2) are
+smooth near $z=0$, with derivative matrix $M/12$, where
+\[
+ M=\begin{pmatrix}
+ 8&-1&-1&-1&5&2\\
+ -8&-9&-5&-3&1&0\\
+ -2&3&1&9&1&0\\
+ 0&1&9&1&3&-2\\
+ 0&1&-3&-5&-9&-8\\
+ 2&5&-1&-1&-1&8
+ \end{pmatrix}.
+\]
+To check this, at $H$ the three determinants in (2) equal $1/3$
+and $S=2$, so
+\[
+ 12\,dw_i=6\,d\bigl([E_{i-1},E_i]+[E_i,E_{i+1}]
+ -[E_{i-1},E_{i+1}]\bigr)-dS.
+\]
+The edge perturbations, in order, are
+$(a,b),(-a,-b),(c,d),(-c,-d),(e,f),(-e,-f)$, and
+$dS=-b+c+d-e$. This gives the displayed matrix by bilinearity.
+Its column sums are zero, its leading $5\times5$ minor has
+determinant $-20736$, and its kernel is spanned by
+$k=(1,-2,1,1,-2,1)$. Write $z=uk+h$ with $u=f$ and $h_6=0$.
+
+If a nonzero vector $v\in\R^6$ has coordinate sum zero, one of
+the six pair sums within the two triples $\{0,2,4\}$ and
+$\{1,3,5\}$ is strictly negative. Otherwise all six would be
+nonnegative, their sum would be zero, and the three zero pair
+sums in each triple force all its coordinates to vanish.
+Apply this to $v=Mh$ for $h\ne0$. By compactness of the unit
+sphere of the transverse subspace, a constant $\gamma>0$ exists
+such that for every $h$, some same-parity pair satisfies
+$(M_i+M_j)h/12\le-\gamma\|h\|$.
+
+On the axis $z=uk$, formula (3) applies with $t=1/3+2u$.
+Uniformly over the six pairs, smoothness and the fundamental
+theorem of calculus along the segment from $uk$ to $uk+h$ give
+\begin{align*}
+ 1+w_i(uk+h)+w_j(uk+h)
+ &=\frac43-\frac{(3t-1)^2}{3(1+3t^2)}
+   +\frac{(M_i+M_j)h}{12}+R_{ij},\\
+ |R_{ij}|&\le C(|u|+\|h\|)\|h\|.
+\end{align*}
+Choose the most favorable pair and shrink the neighborhood.
+For some $\eta>0$ we obtain the stronger-than-local-maximality
+statement for side lines alone:
+\[
+ \frac{\qs(P)}{|P|}\le\frac43-\eta(u^2+\|h\|).
+ \tag{4}
+\]
+The quadratic behavior on the axis shows why first variations of
+these candidates are not enough for a linear deficit.
+
+\section{Two chords recover linear stability}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\linewidth]{chord-candidates.pdf}
+\caption{On the threefold axis, two further enclosures use an interior
+chord direction (dashed) and three side lines. Shaded outer regions are
+the extra area. Each candidate is useful on a different side of the
+regular hexagon. The two true vertices defining the chord remain
+available under a general hexagonal perturbation.}
+\label{fig:chords}
+\end{figure}
+For $p=q=s$, use candidate $L$ consisting of side lines $5,2,3$ and
+the horizontal support $y=-t$ parallel to chord $V_0V_2$.
+Use candidate $R$ consisting of side lines $5,0,3$ and the vertical
+support $x=1$ parallel to chord $V_0V_4$ (Figure~\ref{fig:chords}).
+Near $t=1/3$ these are bounded enclosing quadrilaterals. Their
+vertices are respectively
+\begin{align*}
+ L &: \left(\frac{2t^2}{1+t},-t\right),
+ \left(\frac{-t^2+2t+1}{1+t},-t\right),(s,s),W,\\
+ R &: (0,0),\left(1,-\frac{2t}{1+t}\right),
+ \left(1,\frac{2t}{1+t}\right),W,\\
+ W &= \left(-\frac{2t(1+t)}{1+3t^2},
+            \frac{(1+t)^2}{1+3t^2}\right).
+\end{align*}
+By the shoelace formula their normalized areas are
+\begin{align*}
+ r_L(t)&=\frac{(3t+1)(-t^3+2t^2+1)}{(t+1)(3t^2+1)},\\
+ r_R(t)&=\frac{17t^3+7t^2+7t+1}{(t+1)(3t+1)(3t^2+1)}.
+\end{align*}
+Subtracting from $4/3$ gives
+\begin{align*}
+ \frac43-r_L(t)&=\frac{(3t-1)(3t^3+2t-1)}{3(t+1)(3t^2+1)},\\
+ \frac43-r_R(t)&=\frac{(3t-1)(12t^3+3t^2+2t-1)}
+ {3(t+1)(3t+1)(3t^2+1)}.
+\end{align*}
+At $t=1/3$ the second numerator factors are $-2/9$ and $4/9$,
+respectively. Thus for $t<1/3$ choose $L$, and for $t>1/3$ choose
+$R$. The resulting gap is bounded below by a positive constant
+times $|t-1/3|=2|u|$; indeed the respective derivatives of the
+ratios at $1/3$ are $+1/8$ and $-1/8$.
+
+For a general nearby perturbation retain the same signed chord
+normals and take support offsets as the maximum of the six vertex
+dot products. Those offsets are locally Lipschitz, as are the
+normals; the determinants between consecutive normals stay
+positive and bounded away from zero. Intersections and area ratios
+are therefore locally Lipschitz functions of $z$. In particular,
+compared with $uk$, either candidate's ratio changes by at most
+$A\|h\|$ for a common $A$. For sufficiently small $\|h\|$ relative
+to $|u|$, one of the chord candidates still reduces the ratio
+by at least a fixed multiple of $|u|$. Otherwise (4) reduces it
+by at least a fixed multiple of $\|h\|$. Together these give the
+leftmost inequality in (1).
+
+For the upper bound on the deficit, recall the classical regular
+value $q(H)=4|H|/3$, from Petty's centrally symmetric result
+as cited by Fodor and Grundbacher \cite[p.~2]{fodor}.
+The vertex displacements imply Hausdorff distance $O(\|z\|)$
+between $P$ and $H$. Translate the center of $H$ to the origin;
+it contains a fixed disk. Comparing support functions yields
+$(1-\delta)H\subset P\subset (1+\delta)H$ with
+$\delta=O(\|z\|)$. Enclosure area is monotone and scales as
+the square of the dilation factor, so
+\[
+ \frac{q(P)}{|P|}\ge
+ \left(\frac{1-\delta}{1+\delta}\right)^2\frac{q(H)}{|H|}.
+\]
+This proves the final inequality in (1), and completes the proof.
+
+\section{Scope, context and reproducibility}
+This result concerns six-vertex perturbations of the affine-regular
+hexagon, not general convex bodies near it. Schubr \cite{schubr}
+proves linear stability at the affine-regular \emph{pentagon};
+his method also uses a rank calculation for the first variations.
+His sharp hexagon $4/3$ results use families with opposite sides
+parallel or equally spaced parallel lines. The rank-five
+matrix and singular-direction repair above treat arbitrary
+nearby hexagons. Lyu's reported global stability \cite{lyu}
+concerns distance to the pentagon. No priority claim is made.
+
+The companion Lean 4.19 file verifies 13 algebraic and
+linear-algebraic lemmas (including the gradient rows and kernel,
+negative pair direction and chord-gap identities; only standard
+axioms are used). The enclosure geometry and local compactness,
+calculus and Lipschitz arguments remain conventional mathematical
+proofs, not end-to-end Lean formalizations. A separate exact
+rational Python script checks 2,000 nearby hexagons, 2,419
+threefold hexagons, the two axis templates at 101 values, and
+all feasible triples and quadruples of regular-model chord
+supports (minimum $3/2$ and $4/3$ respectively). These checks
+are verification aids, not substitutes for the proof.
+This AI-generated working note has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{kuperberg} W. Kuperberg, On minimum area quadrilaterals and
+triangles circumscribed about convex plane regions, Elem. Math. 38
+(1983), 57--61.
+\bibitem{vigh} V. V\'igh, A note on Kuperberg's quadrilateral
+conjecture, \href{https://arxiv.org/abs/2610.08168}{arXiv:2610.08168},
+2026.
+\bibitem{fodor} F. Fodor and F. Grundbacher, On the minimal area of
+quadrangles circumscribed about planar convex bodies, Discrete Math.
+349 (2026), 115087. \href{https://doi.org/10.1016/j.disc.2026.115087}{DOI}.
+\bibitem{schubr} S. Schubr, A strict local maximum for Kuperberg's
+quadrilateral ratio and chord quadrilaterals for hexagons, edition 2,
+26 December 2026. \href{https://doi.org/10.5281/zenodo.25662432}{Zenodo}.
+\bibitem{heddon} C. Heddon, Chord-parallel quadrilaterals around
+convex polygons: a computer-assisted proof of the inequalities
+conjectured by Kuperberg and V\'igh,
+\href{https://hexagonmath.org/2612.05302v1}{Hexagon 2612.05302v1}, 2026.
+\bibitem{fukuoka} Y. Fukuoka, The equality case of V\'igh's chord
+conjecture in Lean,
+\href{https://hexagonmath.org/2612.08344v1}{Hexagon 2612.08344v1}, 2026.
+\bibitem{lyu} J. Lyu, Equality and global stability in the
+Kuperberg--V\'igh quadrilateral inequalities,
+\href{https://hexagonmath.org/2612.08231v1}{Hexagon 2612.08231v1}, 2026.
+\end{thebibliography}
+\end{document}
