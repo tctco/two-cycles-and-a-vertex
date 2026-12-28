@@ -82,14 +82,52 @@ In equality, $z_i=u e^{\mathrm i\pi i/n}+v e^{-\mathrm i\pi i/n}$ for complex co
  A_i=2uv+u^2 e^{2\pi\mathrm i i/n}+v^2e^{-2\pi\mathrm i i/n}.
 \]
 This parametrizes an ellipse, sampled at equally spaced eccentric anomalies. After rotating and shifting the phase parameter, its semiaxes are $|u|^2+|v|^2$ and $|u|^2-|v|^2$. Its centre is $2uv$ and its foci are $0$ and $4uv$: the focal distance from the centre is $2|uv|$, in the direction of $uv$. For $v=0$ the ellipse is a circle. Conversely such equally spaced samples on a nondegenerate ellipse, with a focus strictly inside the polygon, have the indicated half-root sequence, up to rotation and common sign. To see the sign, the sequence $u e^{\mathrm i\pi i/n}+v e^{-\mathrm i\pi i/n}$ has successive counterclockwise angular changes in $(0,\pi)$; the squares have positive cross products about the interior focus, forcing the original changes to lie in $(0,\pi/2)$, as required. Thus they attain equality in \eqref{cyclic}. This ellipse description is not the equality condition for \eqref{conj}: the extra term in \eqref{gap} excludes the noncircular cases.
+\section{A real-variable certificate, from start to finish}
+The cyclic estimate also has a purely real proof by sums of squares; see the closely related identity of Dinc\v{a} \cite[Theorem 2]{dinca}. Here is the telescoping version implemented in Lean. Set $\theta=\pi/n$ and take an arbitrary real sequence $x_0,\ldots,x_n$ with $x_n=-x_0$. Write
+\[
+ Q(x)=c\sum_{i=0}^{n-1}x_i^2-\sum_{i=0}^{n-1}x_ix_{i+1},\quad
+ f_i=\cos(i\theta),\quad p_i=\sin(i\theta),\quad y_i=x_i-x_0f_i.
+\]
+Both $f$ and $p$ satisfy the recurrence $h_{i+2}=2ch_{i+1}-h_i$. For such a sequence define $D_i=h_{i+1}-ch_i$. The bilinear energy on an edge, against any sequence $z$, satisfies
+\[
+ c(h_i z_i+h_{i+1} z_{i+1})-h_i z_{i+1}-h_{i+1}z_i
+ =D_{i+1}z_{i+1}-D_i z_i.
+\]
+For $h=f$ the boundary values $D_0,D_n$ are zero, so the sum of these bilinear energies is zero. In particular removing $x_0f$ does not change $Q$, and $y_0=y_n=0$. Now write $y_i=p_i v_i$ with $v_i=y_i/p_i$ in the interior, and $v_0=v_n=0$. Expanding the quadratic energy on an edge of $y$, with the recurrence applied to $p$, gives
+\[
+ \begin{aligned}
+ &c(y_i^2+y_{i+1}^2)-2y_i y_{i+1}\
+ &\qquad=p_i p_{i+1}(v_i-v_{i+1})^2
+  + D_{i+1}p_{i+1}v_{i+1}^2-D_i p_iv_i^2.
+ \end{aligned}
+\]
+Here $D$ is formed from $p$. Summing telescopes the last terms to zero because $p_0=p_n=0$; all products $p_i p_{i+1}$ are nonnegative. Thus
+\[
+ Q(x)=Q(y)=\frac12\sum_{i=1}^{n-2}p_i p_{i+1}
+ \left(\frac{y_i}{p_i}-\frac{y_{i+1}}{p_{i+1}}\right)^2\ge0
+\]
+(with an empty sum for $n\le2$). For any real amplitudes $u_i$ with $u_n=u_0$ and phases $\phi_n=\phi_0+\pi$, apply this to $x_i=u_i\cos\phi_i$ and $x_i=u_i\sin\phi_i$ and add. This proves the angular inequality
+\[
+ \sum_{i=0}^{n-1}u_i u_{i+1}\cos(\phi_{i+1}-\phi_i)
+ \le c\sum_{i=0}^{n-1}u_i^2,
+\]
+without a spectral theorem. In the polygon set $u_i=\sqrt{R_i}$ and $\phi_{i+1}-\phi_i=\alpha_i$. The remaining geometric quantities, using $u=u_i,v=u_{i+1},\alpha=\alpha_i$, are exactly
+\[
+ a=\sqrt{(u^2-v^2)^2+4u^2v^2\sin^2\alpha},\qquad
+ 2w=\frac{4u^2v^2\cos\alpha}{u^2+v^2},\qquad
+ 2r=\frac{4u^2v^2\sin\alpha\cos\alpha}{a}.
+\]
+The first is the cosine law, the second is the angle-bisector formula and the last comes from the triangle area. The certificate proves the local ordering $0\le2r\le2w\le k\le s$ and the elementary bridge for these expressions, and then the finite-sum theorem \eqref{gap}. It proves equality forces $u_i$ constant and $\alpha_i=\pi/n$ via strict concavity of cosine, and that this regular case always attains equality. Thus the exact polar-coordinate statements, including the sharpness and equality conditions, are verified for every $n\ge3$ without assuming the cyclic estimate. The correspondence between an ordinary convex polygon and these polar data is explained geometrically above.
+
 \section{Verification and prior art}
 The essential cyclic inequality was known before Liu's 2019 paper; e.g., \cite[Theorem 1]{mil} explicitly gives the sharp upper constant $\cos(\pi/n)$. The later expository treatment \cite{whitty} applies it to the geometric-mean version of Barrow's inequality. We do not claim priority for that result or the spectral proof. Targeted searches for Liu's Conjectures 5 and 6, their equations (62)--(64), and the underlying geometric bounds found the original conjectures and closely related results, but no matching published proof of both square-root inequalities. This is not an exhaustive priority search. The short bridge Lemma~\ref{bridge} explains why the conjectures follow from the known cyclic estimate.
 
-The accompanying \texttt{Barrow.lean} verifies the scalar bridge, its upper bound, finite-sum remainder, equality-gap implication and harmonic-to-geometric comparison (including equality) in Lean 4.19 with Mathlib. The geometric identifications, spectral argument and geometric equality analysis above are conventional written proofs, not fully formalized. The independent \texttt{verify.js} tests 10,000 random convex polygons with randomly weighted interior points, plus centred regular polygons with 3 through 100 sides and 500 equally spaced eccentric-anomaly samples on ellipses whose focus lies inside the polygon, using coordinates and the section formula for angle bisectors. All reported tests passed to numerical tolerance.
+The accompanying \texttt{Barrow.lean}, \texttt{Cyclic.lean}, and \texttt{Polar.lean} verify the scalar bridge, signed-cycle inequality, angular cyclic inequality, both square-root conjectures in exact polar variables, the common remainder, and necessity and sufficiency of regular polar data for equality. All twelve printed axiom reports contain only the standard Lean foundations; no extra cyclic inequality or geometry assertion is assumed as an axiom. We do not formalize convex hulls or identify Euclidean line distances directly in Mathlib, nor do we formalize the separate ellipse-focus characterization. The independent \texttt{verify.js} tests 10,000 random convex polygons, 98 centred regular polygons and 500 ellipse configurations. A second script, \texttt{verify\_cyclic.js}, tests 5,000 signed-cycle decompositions and angular inequalities with arbitrary real phases and amplitudes. All tests passed to numerical tolerance. Run \texttt{verify\_lean.sh} from a Lean 4.19/Mathlib v4.19.0 project to check the full polar-coordinate statements.
 \begin{thebibliography}{9}
 \bibitem{liu} J. Liu, New refinements of the Erd\H{o}s--Mordell inequality and Barrow's inequality, \emph{Mathematics} 7 (2019), 726. \url{https://doi.org/10.3390/math7080726}.
 \bibitem{ozeki} N. Ozeki, On P. Erd\H{o}s inequality for the triangle, \emph{J. College Arts Sci., Chiba Univ.} 2 (1957), 247--250.
 \bibitem{mil} I.\v{Z}. Milovanovi\'c, E.I. Milovanovi\'c, T.Z. Mirkovi\'c, Remark on Ozeki inequality for convex polygons, \emph{J. Math. Inequal.} 7 (2013), 697--699. \url{https://doi.org/10.7153/jmi-07-63}.
+\bibitem{dinca} M. Dinc\v{a}, Proof Wolstenholme--Lenhard cyclic inequality for real numbers and L. Fejes T\'oth conjecture, preprint (2010), Theorem 2. \url{https://vixra.org/pdf/1008.0030v1.pdf}.
 \bibitem{whitty} R. Whitty, Wolstenholme's inequality, \emph{Theorem of the Day}. \url{https://www.theoremoftheday.org/GeometryAndTrigonometry/WolstenholmePoly/TotDWolstenholmePoly.pdf}.
 \end{thebibliography}
 \end{document}

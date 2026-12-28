@@ -1,14 +1,25 @@
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 'Barrow.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Barrow.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Barrow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Barrow.equality_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Barrow.harmonic_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Barrow.harmonic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowCyclic.antiperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowCyclic.wolstenholme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowPolar.polar_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowPolar.liu_conjectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowPolar.liu_equality_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrowPolar.liu_regular_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 {
   checks: 10098,
   minSlack: -2.267689582213086e-15,
   maxReg: 2.267689582213086e-15
 }
 { elliptic: 500, checksTotal: 10598 }
+{
+  cyclicChecks: 5000,
+  maxResidual: 4.973799150320701e-14,
+  minAngular: -2.7755575615628914e-17
+}
