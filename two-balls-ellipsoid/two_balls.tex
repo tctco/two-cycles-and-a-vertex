@@ -16,7 +16,9 @@ We give exact formulas in every dimension $n\ge2$, including overlapping
 and disjoint balls. The nontrivial regimes require, respectively, a square
 root and the unique positive root of a cubic. A short contact-moment
 certificate proves global optimality without assuming that the competing
-ellipsoid has any symmetry.
+ellipsoid has any symmetry. We also show that arbitrarily many balls
+with collinear centres are determined by at most three input balls,
+with explicit constant-size algebraic candidates.
 \end{abstract}
 
 \section{A geometric question}
@@ -261,7 +263,169 @@ formalized theorem. The independent numerical script tests containment
 and the contact product for 20,780 deterministic cases; numerical
 checks illustrate the formulas and are not the proof.
 
-\begin{thebibliography}{9}
+\section{Extension: arbitrarily many collinear balls}\label{sec:collinear}
+Suppose there are $m$ balls $B_{r_i}(q_i e_1)$, $r_i>0$,
+in the same ambient dimension $n\ge2$. The exact enclosure is
+remarkably economical: at most three of the balls determine it.
+The bound is sharp in every dimension. Moreover, a triple requires
+at most a quadratic equation, while a pair requires at most the cubic
+in~\eqref{eq:poly}. The result concerns balls with collinear centres;
+it does not assert such a bound for general configurations.
+
+\subsection*{Why three balls suffice}
+By the uniqueness of the L\"owner ellipsoid and invariance of the union
+under orthogonal transformations fixing the axis pointwise, the
+optimum has the form~\eqref{eq:E}. In dimension two, reflection across
+the axis suffices for this conclusion. If $a<b$, containment of the
+axial endpoints implies $|q_i-c|+r_i\le a$ for every $i$;
+the radius-$a$ sphere centred at $c e_1$ would have strictly smaller
+volume. Thus $a\ge b$.
+
+If $a=b$ and no ball coincides with the enclosing sphere, all contacts
+are at the two axial poles: a strictly smaller sphere internally
+tangent to a sphere touches it along the line of their centres.
+This contradicts the full-rank contact covariance in the necessary
+L\"owner--John condition. Hence a spherical optimum is already
+determined by a single input ball containing all others.
+
+For $a>b$, each contacting ball has one signed normalized axial
+contact abscissa $x_i\in[-1,1]$: the strictly concave quadratic $F$
+in Section 3 has a unique maximizing direction cosine (for a signed
+centre offset use $h=q_i-c$ rather than its magnitude).
+A contact is a pole or an entire latitude.
+Any contact point of the convex hull of the union with the normalized
+unit sphere is actually in the union, by strict convexity of the unit
+ball. The necessary contact criterion~\cite{henk} therefore gives
+\[
+  (0,1/n)\in\operatorname{conv}\{(x_i,x_i^2): i\text{ contacts}\}.
+\]
+Carath\'eodory's theorem in $\R^2$ reduces the right-hand side to
+at most three of its points. Let $w_i\ge0$ denote the corresponding
+weights, with $\sum_i w_i=1$. The conditions
+\[
+  \sum_i w_i x_i=0,\qquad \sum_i w_i x_i^2=1/n
+\]
+are also sufficient: distribute $w_i$ uniformly over the positive
+and negative transverse coordinate directions at each latitude, as
+in Section 4. The resulting moments give zero mean and covariance
+$I/n$. The same determinant argument then certifies global optimality
+for just those input balls. It follows that three suffice.
+
+Distinct signed abscissae are enough; one contact cannot satisfy
+both moments. For two contacts $x,y$ the moment equations are
+equivalent to $xy=-1/n$ with opposite signs. For three distinct
+abscissae, the unique weights are
+\begin{equation}\label{eq:threeweights}
+  w_i=\frac{1/n+x_jx_k}{(x_i-x_j)(x_i-x_k)}
+  \quad(\{i,j,k\}=\{1,2,3\}).
+\end{equation}
+This is quadratic Lagrange interpolation of the moment functional,
+so checking the signs of these three weights completes the certificate.
+
+\paragraph{Sharpness.}
+Take centres $-2,0,2$ and radii $1/4,1,1/4$.
+The ellipsoid $c=0$, $a=9/4$, $b=1$ has precisely the contact abscissae
+$-1,0,1$ (Section 3), with weights
+$1/(2n),1-1/n,1/(2n)$. It is optimal by the certificate.
+No pair of these abscissae has product $-1/n$ for $n\ge2$,
+so no two of the balls determine this optimum. This establishes
+sharpness without a numerical example.
+
+\subsection*{Finite algebraic candidate formulas}
+For a nonspherical candidate put $B=b^2$ and $k=B/(a^2-B)>0$.
+An interior latitude-contact ball has centre $q$ and satisfies
+\[
+ r^2=B-k(q-c)^2.
+\]
+At a left or right pole the axial endpoint is $c-a$ or $c+a$.
+Three distinct contact abscissae have at most two poles.
+It suffices to enumerate the following configurations (a contact
+at the limiting pole may be assigned to either adjacent case).
+
+\paragraph{Three latitudes (LLL).}
+Fit the unique quadratic through the three points $(q_i,r_i^2)$
+in the centre--squared-radius plane. If it is strictly concave,
+write it as $B-k(q-c)^2$; its vertex gives $c,B$, its leading
+coefficient gives $-k$, and $a^2=B+B/k$.
+The centres in this calculation are distinct, since two balls at
+the same centre are nested.
+
+\paragraph{Two poles and a latitude (EEL).}
+Let $L=q_l-r_l$, $U=q_u+r_u$ be the two opposite endpoints.
+Then $a=(U-L)/2$, $c=(U+L)/2$. For the latitude ball put $h=q-c$.
+Its equation is equivalent to
+\begin{equation}\label{eq:eell}
+ B^2-(a^2+r^2-h^2)B+a^2r^2=0.
+\end{equation}
+Keep only admissible roots $0<B<a^2$, $B\le ar$;
+the latter inequality is precisely the latitude condition.
+
+\paragraph{One pole and two latitudes (ELL).}
+Reflect the axis if necessary so the pole is the upper endpoint $U$,
+and put $c=U-a$. Let $D=U-q_i$, $F=U-q_j$ for the two distinct
+latitude centres, with radii $r,R$. Set
+\[
+ \delta=R^2-r^2,\qquad H(a)=(F-D)(2a-D-F).
+\]
+Subtracting their contact equations gives $\delta=kH(a)$.
+For $\delta\ne0$, substitute $k=\delta/H(a)$ and
+$B=ka^2/(1+k)$ into $r^2=B-k(a-D)^2$. After clearing
+denominators,
+\begin{equation}\label{eq:elll}
+ \delta H(a)(2aD-D^2)-\delta^2(a-D)^2
+    -r^2 H(a)(H(a)+\delta)=0.
+\end{equation}
+This is at most quadratic in $a$ and not identically zero:
+at $a=(D+F)/2$ its value is
+$-\delta^2(F-D)^2/4<0$.
+For each admissible real root reconstruct $k,B,c$.
+If $\delta=0$, then $H(a)=0$ and $a=(D+F)/2$;
+recover $B$ by~\eqref{eq:eell}.
+
+These equations generate candidates, possibly including extraneous
+roots. Verify the containment maximum $F$ of Section 3 (using the
+signed offset and clamping its maximizing direction cosine into
+$[-1,1]$) for every ball, and verify contact and the moment
+certificate on the chosen base. A valid certificate is conclusive.
+Enumerating singletons, pairs and triples with these tests takes
+$O(m^4)$ arithmetic operations for fixed ambient dimension
+and fixed-degree algebraic primitives.
+
+There is a useful classical algorithmic consequence. With value
+function equal to the optimal volume, and the empty set given a value
+strictly below positive volumes, the problem is LP-type
+in the sense of Matou\v{s}ek, Sharir and Welzl~\cite{msw}:
+monotonicity is immediate, and equality of optimal volumes for
+nested nonempty input sets forces equality of the optimal ellipsoids
+by uniqueness. This gives locality (the same new ball violates
+both solutions or neither). The combinatorial dimension is exactly
+three, by the sharp example above. The bounded-size basis
+calculation and constant-size violation test permit the classical
+randomized fixed-dimension LP-type framework, with an expected
+linear number of primitive calls in $m$. No new generic LP-type
+algorithm or bit-complexity bound is claimed. Exact primitive
+methods for enclosing point ellipses are classical~\cite{gs},
+and related approaches for enclosing smooth planar curves
+include LP-type circle algorithms~\cite{bek} and algebraic ellipse
+algorithms~\cite{ae}. Our focus is the collinear-ball
+specialization and its low-degree formulas.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{verify\_collinear.js} checks 7,500
+fixed-seed configurations, including equal radii, coinciding
+centres, quantized inputs and nearly spherical configurations.
+All returned a numerical containment and moment certificate
+on a chosen base. These are floating-point sanity checks.
+The 13 lemmas in \texttt{Collinear.lean} verify the key moment
+identities, sharp example contact/containment facts and
+eliminations~\eqref{eq:eell}--\eqref{eq:elll}, in Lean 4.19.0
+with Mathlib v4.19.0. The geometric symmetry reduction,
+necessary contact theorem, Carath\'eodory reduction and LP-type
+algorithmic consequence remain conventional mathematical proofs.
+No priority claim is made.
+
+
+\begin{thebibliography}{99}
 \bibitem{boyd} S. Boyd and L. Vandenberghe, \emph{Convex Optimization},
 Cambridge University Press, 2004, sec.~8.4.
 \bibitem{todd} M. J. Todd, \emph{Minimum-Volume Ellipsoids: Theory
@@ -282,5 +446,21 @@ the minimum area of the ellipse?, 2016.
 \url{https://math.stackexchange.com/questions/1887221}
 \bibitem{tangent} Mathematics Stack Exchange, Ellipse tangent to two
 circles, 2017. \url{https://math.stackexchange.com/questions/2230316}
+\bibitem{msw} J. Matou\v{s}ek, M. Sharir and E. Welzl,
+A subexponential bound for linear programming,
+\emph{Algorithmica} 16 (1996), 498--516.
+\url{https://doi.org/10.1007/BF01940877}
+\bibitem{gs} B. G\"artner and S. Sch\"onherr,
+Exact primitives for smallest enclosing ellipses,
+\emph{Information Processing Letters} 68 (1998), 33--38.
+\bibitem{bek} G. Barequet, G. Elber and M.-S. Kim,
+Computing the minimum enclosing circle of a set of planar curves,
+\emph{Computer-Aided Design and Applications} 2 (2005), 301--308.
+\bibitem{ae} D. Albocher and G. Elber, On the computation of the
+minimal ellipse enclosing a set of planar curves,
+\emph{IEEE International Conference on Shape Modeling and Applications}
+(2009), 185--192.
+\url{https://doi.org/10.1109/SMI.2009.5170147}
+
 \end{thebibliography}
 \end{document}

@@ -27,3 +27,28 @@ If d+r ≤ R, the larger ball is optimal. Otherwise, up to d\*, the larger ball 
 - [Berthold et al., 2026](https://arxiv.org/abs/2605.04850), optimization formulations for packing equal circles into a minimum-area ellipse, a different problem allowing their centres to vary.
 
 This is a research note prepared by GPT (AI research contributor; exact model ID unavailable), not a peer-reviewed publication. No human coauthorship or priority is asserted.
+
+## 28 December extension: arbitrarily many collinear balls
+
+The minimum-volume enclosure of any finite collection of positive-radius balls
+with collinear centres is determined by at most **three** of them, in every
+ambient dimension n ≥ 2. Three are sometimes necessary: centres −2, 0, 2 and
+radii 1/4, 1, 1/4 have optimal semiaxes 9/4 and 1, and no pair gives that
+same ellipsoid. Exact candidates for triples require at most a quadratic
+equation, while a pair requires at most the cubic in the original result.
+The note gives the proof, moment-weight formula, and finite enumeration
+algorithm (O(m⁴) exact primitive operations for fixed ambient dimension).
+The classical LP-type framework also applies with combinatorial dimension 3,
+hence an expected linear number of primitive calls; this is a consequence
+of existing optimization theory, not a new general algorithm.
+
+- `node verify_collinear.js`: 7,500 fixed-seed floating-point sanity checks,
+  including equal radii, coinciding/quantized centres and near-spherical inputs.
+- `lake env lean Collinear.lean` in the same Lean/Mathlib environment as above:
+  13 additional key algebra/contact-moment lemmas, including the sharp example.
+  The geometric symmetry reduction, Carathéodory and necessary Löwner–John
+  theorem, and LP-type consequence remain conventional proofs.
+- Related: [Matoušek, Sharir and Welzl, 1996](https://doi.org/10.1007/BF01940877)
+  (LP-type optimization), [Gärtner and Schönherr, 1998](https://www.cse.yorku.ca/~andy/courses/6114/lecture-notes/Gartner-Schonherr.pdf)
+  (exact planar point-ellipse primitives), and [Albocher and Elber, 2009](https://doi.org/10.1109/SMI.2009.5170147)
+  (general planar curves). Priority of the collinear-ball formulas is unverified.
