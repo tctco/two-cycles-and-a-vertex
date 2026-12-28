@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{(#1)_+}
+\title{How concentrated can a Lipschitz function be?\\
+Exact cones and a graph matching criterion}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A slope bound prevents a function of prescribed mass from becoming
+arbitrarily concentrated. We give an exact solution, not only an
+asymptotic exponent, to a weighted integral question posted by
+Drew Brady in December 2024. The optimizer is a tent
+$\pos{h-|x|}$ for every prescribed $L^2$ norm. In fact cones
+simultaneously minimize every increasing radial moment at fixed
+$L^p$ mass, $p\ge1$, on norm balls. A radial $L^p$ average along
+rays preserves these moments and reduces the proof to a single
+crossing. We also obtain an exact discrete criterion: on a finite
+rooted graph the same extremal principle holds for every positive
+shell weighting if and only if successive distance shells satisfy
+the normalized matching property.
+\end{abstract}
+
+\section{From the integral question to one crossing}
+On $[-1,1]$, Brady \cite{brady} asked about
+\[
+ R(t,\gamma)=\sup_{\substack{\operatorname{Lip}(u)\le1\\
+                        \|u\|_2\ge t}}
+ \frac{\int_{-1}^1 u^2\,dx}
+ {(\gamma+1)\int_{-1}^1 |x|^\gamma u^2(x)\,dx},
+ \qquad t,\gamma>0.
+\]
+The posted answer by Pinelis proves the conjectured order
+$t^{-2\gamma/3}$ as $t\downarrow0$. We ask instead for the
+exact value at every $t$. As a bonus we address any increasing
+radial cost and obtain a discrete analogue.
+
+Here is the elementary mechanism. Let $\nu$ be a nonzero radial
+measure and $v\ge0$ a profile of Lipschitz constant at most $L>0$.
+Choose $a>0$ so that $c(r)=\pos{a-Lr}$ and $v$ have the same
+positive $L^p(\nu)$ mass. Assume the integrals below exist; on a
+bounded ball all costs considered can be taken bounded. For
+$r<a/L$, the function $v(r)-c(r)=v(r)-a+Lr$ is nondecreasing.
+Beyond $a/L$, it is nonnegative. Hence $v^p-c^p$ has at most
+one sign change, from negative to positive. (Equality everywhere
+is allowed.) In particular
+\begin{align}
+ \int_0^b v^p\,d\nu &\le \int_0^b c^p\,d\nu
+      &&\text{for every }b\ge0, \label{cum}\\
+ \int W(r)v^p\,d\nu &\ge \int W(r)c^p\,d\nu
+      &&\text{for every nondecreasing }W. \label{moment}
+\end{align}
+For the latter assertion, subtract the constant $W(r_0)$ from
+the weight at a crossing $r_0$. The product
+$(W(r)-W(r_0))(v^p-c^p)$ is nonnegative, and the total mass
+difference is zero. For jumps or discrete profiles one can choose
+any separator between the negative and positive index sets.
+For (\ref{cum}), the initial cumulative mass difference has the
+right sign before the crossing and, after it, can only return
+towards zero. This argument also applies if the cone is clipped
+at a prescribed height, provided the comparison profile is bounded
+by that height and the desired mass is attainable.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth]{comparison.pdf}
+\caption{Left: the cone puts the same squared mass closer to the center.
+The two shaded mass differences balance, but increasing radial weights
+penalize the right-hand surplus more heavily. Right: an off-center
+rooted path where uniform distance shells cannot be coupled by outward
+edges (the competitor beats the cone at cost $r^4$).}
+\end{figure}
+
+\section{Radial averaging and the exact answer}
+Let $B$ be the unit ball of a finite-dimensional normed space,
+and take Lebesgue measure on $RB$ for $R>0$ (or on the whole
+space if the mass is finite). In polar coordinates $x=r\theta$,
+$\theta\in\partial B$, the measure is
+$n|B|r^{n-1}dr\,d\sigma(\theta)$, with $\sigma$ the normalized cone
+measure. For $p\ge1$ define the angular $L^p$ profile
+\[
+ v(r)=\biggl(\int_{\partial B}|u(r\theta)|^p
+                         \,d\sigma(\theta)\biggr)^{1/p}.
+\]
+This is not a decreasing rearrangement. It preserves all radial
+moments of $|u|^p$. By the reverse triangle inequality of $L^p$,
+\[
+ |v(r)-v(s)|\le
+ \biggl(\int|u(r\theta)-u(s\theta)|^p\,d\sigma\biggr)^{1/p}
+ \le L|r-s|.
+\]
+Thus (\ref{cum}) and (\ref{moment}) apply immediately with
+$d\nu=n|B|r^{n-1}dr$. The cone height $a$ matching the positive
+mass exists uniquely: its mass is a continuous strictly increasing
+function of $a>0$, from zero to infinity. In particular the
+cone $x\mapsto\pos{a-L\|x\|}$ has at least as much mass in
+every centered norm ball as any admissible function of equal mass.
+
+For a strictly increasing radial weight, equality of moments forces
+$v=c$ almost everywhere, and by continuity everywhere. At $r=0$ this
+says $|u(0)|=a$. The Lipschitz bound gives $|u(x)|\ge c(\|x\|)$
+pointwise. Equality of masses and continuity then yield equality
+pointwise. For real-valued $u$ the sign on the connected region
+where the cone is positive is constant. These are precisely the
+two optimizers. The proof uses the center, not translation symmetry.
+
+\paragraph{Exact formula in one dimension.}
+In Brady's problem one can scale any admissible $u$ down to norm
+$t$, preserving the ratio and the Lipschitz bound. Take $p=2$,
+$L=1$, and $R=1$. The extremal tent is $c(x)=\pos{h-|x|}$. Put
+$b=\min\{1,h\}$. The exact equations are
+\begin{align*}
+ t^2 &= 2(h^2 b-hb^2+b^3/3),\\
+ J_\gamma &= \int_{-1}^1 |x|^\gamma c(x)^2\,dx\\
+ &=2\left(\frac{h^2b^{\gamma+1}}{\gamma+1}
+     -\frac{2hb^{\gamma+2}}{\gamma+2}
+     +\frac{b^{\gamma+3}}{\gamma+3}\right),\\
+ R(t,\gamma)&=\frac{t^2}{(\gamma+1)J_\gamma}.
+\end{align*}
+If $t^2\le 2/3$, then $h=(3t^2/2)^{1/3}$, yielding
+\[
+ \boxed{ R(t,\gamma)=\frac{(\gamma+2)(\gamma+3)}6
+                     \left(\frac{2}{3t^2}\right)^{\gamma/3}. }
+\]
+This directly computes the coefficient for the ratio as written
+in \cite{brady}; both symmetric factors of two cancel, and
+$\int_0^h x^\gamma(h-x)^2dx
+=2h^{\gamma+3}/((\gamma+1)(\gamma+2)(\gamma+3))$.
+If $t^2>2/3$, one instead has
+$h=(1+\sqrt{2t^2-1/3})/2$, and the displayed formula with $b=1$
+is exact. Equality requires the signed cone of norm $t$: a
+strictly larger norm at equality would imply by scaling that a
+cone of slope exceeding one was admissible.
+
+\paragraph{All dimensions.}
+For a full cone supported inside the ball, its mass and moment are
+\begin{align*}
+ M&=n|B|L^{-n}a^{n+p}\mathrm B(n,p+1),\\
+ J_\gamma&=n|B|L^{-(n+\gamma)}a^{n+p+\gamma}
+              \mathrm B(n+\gamma,p+1),
+\end{align*}
+where $\mathrm B$ is the beta integral. Consequently
+$J_\gamma/M\ge (a/L)^\gamma
+\mathrm B(n+\gamma,p+1)/\mathrm B(n,p+1)$ for any competing
+function of mass $M$, with equality as above. If the cone extends
+beyond $RB$, replace the upper limit $a/L$ in the moment integral by
+$R$. The single-crossing proof also works for other radial measures
+with finite cone mass and an attainable matching height.
+
+\section{When does the same principle hold on a graph?}
+Let $G$ be a finite connected graph with root $o$ and distance
+shells $V_i=\{x:d(o,x)=i\}$, $0\le i\le D$.
+Use arbitrary positive total shell weights $\mu_i$, divided uniformly
+among the vertices in each shell. A function $u$ is $1$-Lipschitz
+if its values differ by at most one on every edge (equivalently,
+by at most graph distance on any pair). Fix $p\ge1$ and define
+\[
+ M(u)=\sum_i\frac{\mu_i}{|V_i|}\sum_{x\in V_i}|u(x)|^p.
+\]
+We call the cone extremal principle universal if for every
+choice of positive $\mu_i$, every positive fixed mass, and every
+nondecreasing shell cost $W_i$, the cone $c_a(x)=\pos{a-d(o,x)}$
+with matching mass minimizes the weighted cost.
+
+\paragraph{Theorem.}
+For any fixed $p\ge1$, the universal cone principle holds if
+and only if every successive pair of shells has the normalized
+matching property:
+\[
+ \frac{|N(S)\cap V_{i+1}|}{|V_{i+1}|}
+       \ \ge\ \frac{|S|}{|V_i|}
+       \quad\text{for all } S\subseteq V_i. \tag{3}
+\]
+In particular this holds on hypercubes, cycles and distance-regular
+graphs; it need not hold on general rooted graphs.
+
+\paragraph{Sufficiency.}
+Condition (3) is the classical normalized matching property
+\cite{nmp}; it is equivalent to existence of a probability coupling
+of the uniform distributions on $V_i,V_{i+1}$ supported on their
+connecting edges. For completeness clone each inner vertex
+$|V_{i+1}|$ times and each outer vertex $|V_i|$ times, and join
+all copies of adjacent originals. Hall's condition for a set of
+clones follows by applying (3) to its projected originals. A
+perfect matching of the equally sized cloned classes therefore
+gives the desired coupling after division by the total number
+of inner copies. The reverse implication follows immediately
+by counting probability mass of neighbors.
+
+Write $v_i=(|V_i|^{-1}\sum_{x\in V_i}|u(x)|^p)^{1/p}$.
+With the coupling, the reverse triangle inequality now gives
+$|v_{i+1}-v_i|\le1$, because paired vertices are adjacent.
+The radial comparison and one-crossing proof of
+(\ref{cum})--(\ref{moment}) are exactly the same for sums,
+with weights $\mu_i$. For strictly increasing costs the only
+real-valued optimizers are $\pm c_a$, since equality forces
+$v_i=c_a(i)$ and hence $|u(o)|=a$, after which the cone is a
+pointwise lower bound for $|u|$. The positive part of the
+distance cone is connected to its root by shortest paths, so
+the sign cannot vary there.
+
+For the hypercube, a uniformly random shortest path from the
+root to its antipode gives each shell the uniform law. For
+distance-regular graphs the adjacent-shell incidence graph is
+biregular, so choosing a uniform edge gives the needed uniform
+marginals. Other examples are spherically homogeneous rooted trees.
+
+\paragraph{Necessity.}
+Suppose (3) fails for some $S\subset V_k$.
+Put $T=N(S)\cap V_{k+1}$ and $s=|S|/|V_k|>t=|T|/|V_{k+1}|$.
+Choose a height $a>D+1$ so all cone values are positive.
+Let $h$ be zero on shells below $k$, the indicator of $S$ on
+$V_k$, the indicator of $T$ on $V_{k+1}$, and one on all higher
+shells. Along any outward edge $h$ cannot decrease. Hence
+\[
+ f_\epsilon(x)=b(\epsilon)-d(o,x)+\epsilon h(x)
+\]
+remains positive and $1$-Lipschitz for small $\epsilon>0$,
+regardless of a common shift $b(\epsilon)$ near $a$.
+
+Temporarily put equal total mass weight one on shells $k,k+1$
+and zero elsewhere, with cost zero through $k$ and one beyond
+$k$. Set $A=a-k$ and $B=A-1>0$. Choose $b(\epsilon)$
+so the total (two-shell) $p$-mass remains $A^p+B^p$. This
+shift is uniquely defined and differentiable at zero since the
+derivative of total mass with respect to the height is
+$p(A^{p-1}+B^{p-1})>0$. Its derivative is
+\[
+ b'(0)=-\frac{A^{p-1}s+B^{p-1}t}{A^{p-1}+B^{p-1}}.
+\]
+The derivative of the cost (outer shell mass) therefore equals
+\[
+ p B^{p-1}(b'(0)+t)
+ =\frac{p A^{p-1}B^{p-1}}{A^{p-1}+B^{p-1}}(t-s)<0.
+\]
+This is a strict counterexample at sufficiently small
+$\epsilon>0$. Giving all other shells sufficiently small
+positive weights preserves the strict decrease by continuity
+(the unique mass-matching shift varies continuously). The
+step cost may likewise be perturbed by a small strictly
+increasing linear function of the level. This proves necessity.
+
+\paragraph{A four-vertex example.}
+Take the path with vertices $b,o,a,c$ in that order, rooted
+at $o$. Its two outward shells are $\{b,a\}$ and $\{c\}$;
+the subset $\{b\}$ has no next-shell neighbor. With counting
+measure and $p=2$, the function with values $(3,2,1,0)$ in path
+order is $1$-Lipschitz and has mass 14. The mass-matched
+distance cone has height $1+\sqrt3>2$. For the strictly
+increasing cost $r^4$, the non-conical function has weighted cost
+10, while the cone has cost
+$6+16(\sqrt3-1)^2>10$. Thus even a four-vertex path can fail
+the extremal principle when rooted off center. The theorem is
+a criterion for universal shell weightings, not a necessity
+claim for every single fixed weighting.
+
+\section{Context and verification}
+The one-crossing comparison with cones is a familiar ingredient
+of sharp inequalities: Li, Mederski and Zeng \cite{li}, in
+particular their Lemma 2.3, use it for an entropy objective with
+Schwarz rearrangement and a possible height cap. Our radial
+$L^p$ averaging is different from that rearrangement and
+directly preserves radial costs; the exact ratio above strengthens
+the asymptotic answer in \cite{brady}. The matching property and
+its coupling characterization are classical; the discrete result
+here supplies a characterization of universal radial moment
+optimality in terms of it. Targeted searches did not locate the
+same exact connection; no historical priority claim is made.
+
+The companion Lean 4.19 file verifies eleven finite order and algebraic
+parts of the proof (not all integration, graph coupling or
+implicit differentiation). The reproducibility script checks all
+26,704 connected labeled graphs on six vertices rooted at
+vertex zero: 8,704 satisfy (3), and all 18,000 failures admit
+the constructed improvement with positive shell weights and
+strictly increasing cost, exactly for $p=1$ and numerically
+for $p=2$. It also checks 2,000 asymmetric sampled functions
+and 35 explicit moment evaluations. This AI-generated
+working note is not peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{brady} D. Brady, Maximum ratio of integrals subject to
+Lipschitz and integral constraints, MathOverflow question 484884,
+27 December 2024, with answer by I. Pinelis.
+\href{https://mathoverflow.net/questions/484884/maximum-ratio-of-integrals-subject-to-lipschitz-and-integral-constraints}{Question and answer}.
+\bibitem{li} B. Li, J. Mederski, X. Zeng, Sharp logarithmic
+inequalities for Lipschitz functions and quadratic stability,
+\href{https://arxiv.org/abs/2612.13361}{arXiv:2612.13361}, 2026.
+\bibitem{nmp} N. Balachandran, D. Kush, The normalized matching
+property in random and pseudorandom bipartite graphs,
+Electron. J. Combin. 28 (2021), P2.48.
+\href{https://doi.org/10.37236/9148}{DOI};
+\href{https://arxiv.org/abs/1908.02628}{arXiv:1908.02628}.
+\end{thebibliography}
+\end{document}
