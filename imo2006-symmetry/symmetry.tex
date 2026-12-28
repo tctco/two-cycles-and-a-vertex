@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hausdist}{d_{\mathrm H}}
+\title{How far from central symmetry?\\A sharp quantitative form of IMO 2006, Problem 6}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each side of a convex polygon $P$, draw a largest triangle inside $P$ using that side as its base. The 2006 International Mathematical Olympiad asked for a proof that their total area $S(P)$ is at least twice the area of $P$. We establish a sharp strengthening: $S(P)-2A(P)\ge 12\sqrt3\,d^2$, where $d$ is the Euclidean Hausdorff distance to the nearest centrally symmetric convex body. The extremizers include an equilateral triangle and its Minkowski sums with arbitrary centrally symmetric bodies. Our proof isolates a one-dimensional inequality with six alternating extremal contacts, applicable to every planar convex body. As a consequence, the area deficit from the disk for a body of constant width is at least $6\sqrt3$ times the squared distance to the nearest disk of that width; the constant is optimal even among smooth strictly convex bodies. This improves the coefficient $4$ in Groemer's 1988 constant-width estimate. The note does not claim priority; classical area identities and the finite formal checks are distinguished from the analytic argument.
+\end{abstract}
+
+\section{The question behind the olympiad problem}
+Suppose an irregular polygon almost attains the lower bound in the problem \cite{imo}. Is there a geometrical explanation, and can it be quantified? This refinement was also raised by Tressler in 2010 \cite{mo}. A rectangle has equality; in fact so does every centrally symmetric polygon, even with arbitrarily many sides. The natural measure is how much one must move its supporting lines to obtain a centrally symmetric shape.
+
+For a planar convex body $K$ (compact, with nonempty interior), let $A(K)$ denote area, define its central symmetral $C=(K-K)/2$, and write
+\[
+ d(K)=\inf\{\hausdist(K,L):L \text{ is a centrally symmetric convex body}\}.
+\]
+Here $\hausdist$ is Euclidean Hausdorff distance and the center of $L$ is unrestricted. Our main result is
+\begin{equation}\label{main}
+ A(C)-A(K)\ \ge\ 6\sqrt3\,d(K)^2.
+\end{equation}
+In particular, for a polygon, $S(P)\ge 2A(P)+12\sqrt3\,d(P)^2$.
+The constant in (\ref{main}) is sharp. Equality holds for every centrally symmetric body and, apart from these, precisely for translates of a Minkowski sum of a nondegenerate equilateral triangle and an origin-symmetric compact convex set (possibly a point or a segment).
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{triangle.pdf}
+\caption{An attaining example. The orange equilateral triangle and its blue central symmetral have support-function difference $g$ with six alternating extreme values. The maximum absolute difference is one fourth of the triangle's circumradius.}
+\end{figure}
+
+The relation to the original area sum is classical. Write $h_K(u)=\max_{x\in K}\langle x,u\rangle$ for the support function. If edge $b$ has length $\ell_b$ and outward unit normal $u_b$, its assigned triangle has area $\ell_b\{h_P(u_b)+h_P(-u_b)\}/2$. By the planar mixed-area formula (with mixed area denoted $V$),
+\[
+ S(P)=A(P)+V(P,-P)=\tfrac12 A(P-P)=2A(C).
+\]
+Brunn--Minkowski immediately gives the IMO inequality and its equality cases; Rogers--Shephard \cite{rs} gives the complementary bound $S(P)\le3A(P)$. These facts are not our contribution. The new target of this note is the sharp coefficient of the squared distance in (\ref{main}).
+
+\section{The odd part of the support function}
+Let $u(\theta)=(\cos\theta,\sin\theta)$, write $h(\theta)=h_K(u(\theta))$, and decompose
+\[
+ e(\theta)=\frac{h(\theta)+h(\theta+\pi)}2,\qquad
+ g(\theta)=\frac{h(\theta)-h(\theta+\pi)}2.
+\]
+Then $e$ is the support function of $C$, and $g(\theta+\pi)=-g(\theta)$. The classical support-function area formula is $A(K)=\frac12\int_0^{2\pi}(h^2-h'^2)\,d\theta$ \cite{schneider,zwier}. It holds also for nonsmooth convex bodies, by smoothing the support function on the circle by convolution, which converges in $H^1$ and uniformly, and using continuity of area. Cross terms vanish by antipodal parity. Consequently
+\begin{equation}\label{energy}
+ E(g):=\int_0^{2\pi}(g'^2-g^2)\,d\theta=2\{A(C)-A(K)\}.
+\end{equation}
+The same energy for the odd support function appears explicitly in Zwierzy\'nski's recent study \cite[Corollary 6.2 and Section 7]{zwier}, which gives a sharp $L^2$ estimate after removing the first harmonics. Here we instead optimize the uniform distance over translations, producing different extremizers.
+
+Hausdorff distance between convex bodies is the uniform distance between support functions \cite{schneider}. If $L$ is centrally symmetric about $c$, the odd part of its support function is $c\cdot u$. Pairing opposite directions,
+\[
+ \|h_K-h_L\|_\infty\ \ge\ \|g-c\cdot u\|_\infty.
+\]
+The translated symmetral $c+C$ attains this lower bound. Thus
+\begin{equation}\label{dist}
+ d(K)=\min_{c\in\R^2}\|g-c\cdot u\|_\infty.
+\end{equation}
+The minimum exists by continuity and coercivity: $\|c\cdot u\|_\infty=|c|$. Translating $K$ by an optimal vector leaves the area gain unchanged and allows the assumption $\max |g|=d(K)$. We now prove the requisite energy bound for any antipodal-odd $H^1$ function $g$, not necessarily arising from a support function. Such a function has a continuous representative. Subtracting a first harmonic does not change $E$ (integration by parts, using periodicity), so we can use the same optimal translation convention in the functional statement.
+
+\section{Six contacts and three intervals}
+Let $d=\min_c\|g-c\cdot u\|_\infty>0$, and take the optimal translation to be zero. Define the positive contact directions $U=\{u(\theta):g(\theta)=d\}$. Then $0\in\operatorname{conv}U$. Indeed, otherwise strict separation gives a vector $v$ with $v\cdot u>0$ uniformly on the compact contact set. By continuity this remains true on a neighborhood of all maximizers; off that neighborhood $g$ has a uniform strict gap below $d$. Subtracting a sufficiently small positive multiple of $v\cdot u$ would reduce the positive maximum, and hence by oddness the entire uniform norm, a contradiction.
+
+Carath\'eodory's theorem in the plane gives at most three contact directions with convex hull containing zero. No pair can be antipodal, since $d>0$ and $g$ is antipodal-odd. Accordingly there are exactly three directions whose triangle contains zero in its interior. Their cyclic angular gaps $A,B,C$ all belong to $(0,\pi)$ and sum to $2\pi$. Inserting all three antipodes gives six strictly alternating contacts $+d,-d,+d,-d,+d,-d$. The gaps between them consist of the three lengths $\alpha=\pi-A$, $\beta=\pi-B$, $\gamma=\pi-C$, each twice. In particular $\alpha+\beta+\gamma=\pi$, and every gap is shorter than $\pi$. For example, taking the three positive contacts at $0,A,A+B$, the six sorted directions are
+\[
+ 0,\quad A+B-\pi,\quad A,\quad\pi,\quad A+B,\quad A+\pi.
+\]
+
+\paragraph{An interval lemma.} If $0<\ell<\pi$ and $f\in H^1(0,\ell)$ has endpoint values $d,-d$, then
+\begin{equation}\label{interval}
+ \int_0^\ell(f'^2-f^2)\,dx\ \ge\ 2d^2\cot(\ell/2).
+\end{equation}
+The unique minimizing function is $y(x)=-d\sin(x-\ell/2)/\sin(\ell/2)$. The reversed endpoint signs are handled by negating $f$.
+
+To prove this, set $w=f-y$, which has zero traces at both endpoints. Since $y''=-y$, the cross term integrates to zero. The remaining term in $w$ is nonnegative, by the elementary identity with $p(x)=\cos(x-\ell/2)>0$,
+\[
+ \int_0^\ell(w'^2-w^2)=\int_0^\ell\left(w'-\frac{p'}p w\right)^2\!dx.
+\]
+This follows by integrating the cross term by parts and using $p''=-p$ and the zero endpoint traces. Equality forces $(w/p)'=0$ a.e., so $w=0$. Finally $\int_0^\ell(y'^2-y^2)=[yy']_0^\ell=2d^2\cot(\ell/2)$. This proves (\ref{interval}) without a spectral estimate.
+
+Sum (\ref{interval}) on the six contact intervals. Strict convexity of $\cot t$ on $(0,\pi/2)$ gives
+\begin{align*}
+ E(g)&\ge4d^2\{\cot(\alpha/2)+\cot(\beta/2)+\cot(\gamma/2)\}\\
+ &\ge 12d^2\cot(\pi/6)=12\sqrt3\,d^2.
+\end{align*}
+Alternatively, the positive numbers $x=\cot(\alpha/2)$, $y=\cot(\beta/2)$ and $z=\cot(\gamma/2)$ satisfy $xyz=x+y+z$ by the cosine addition formula. The identity
+\[
+ 4(x+y+z)^3-108xyz
+ =(x+y-2z)^2\{4(x+y)+z\}+27z(x-y)^2
+\]
+is an elementary proof that $x+y+z\ge3\sqrt3$, with equality only if $x=y=z$. The case $d=0$ has $g$ a first harmonic, giving zero energy. Combining with (\ref{energy}) and (\ref{dist}) proves (\ref{main}).
+
+\section{Equality, and the constant-width consequence}
+For the triangle $T$ of circumradius $R>0$ with vertices at angles $0,2\pi/3,4\pi/3$, the odd support part $g_T$ has value $R/4$ at those directions and $-R/4$ at the antipodes. Between these six directions, both support functions are vertex dot products, and their difference is precisely the sine interpolation of (\ref{interval}). Its uniform norm is $R/4$. The balanced positive contacts show $d(T)=R/4$ (the average residual at them cannot be reduced by translation). Also $A(T)=3\sqrt3 R^2/4$, $A(C_T)=3A(T)/2$. Thus (\ref{main}) is equality. Adding any origin-symmetric compact convex set $B$ to $T$ leaves the odd part unchanged, and so both $E$ and $d$ are unchanged.
+
+Conversely, in the noncentral equality case, equal gap lengths and equality on all six intervals force $g=g_T$ for such a rotated triangle $T$ with $R=4d$ (in optimal translation coordinates). To see that $T$ is a Minkowski summand of $K$, let $\mu_K=h_K''+h_K$ be the nonnegative curvature measure on the circle. The standard planar characterization of support functions says that a continuous periodic function $h$ is the support function of a compact convex set if $h''+h$ is a nonnegative measure (in the distributional sense) \cite{schneider}; this includes degenerate sets. Write $\mu_K^-$ for the antipodal translate. Since $g=g_T$,
+\[
+ \mu_K-\mu_K^-=\mu_T-\mu_T^-.
+\]
+The three outward edge normals of $T$, carrying mass $\sqrt3 R$ each, are disjoint from their antipodes. Evaluating at each such normal yields $\mu_K(\{u\})\ge\mu_T(\{u\})$. Hence $\mu_K\ge\mu_T$ as measures. It follows that $h_K-h_T$ is a support function of some compact convex $B$; its odd part is zero, so $B=-B$. This gives the stated equality characterization. This argument also covers nonsmooth equality cases, since the functions are continuous and the second derivatives are interpreted distributionally.
+
+For a body of constant width $w>0$, $C$ is the disk $D_{w/2}$ of radius $w/2$. Consequently
+\begin{equation}\label{width}
+ A(K)\ \le\ \frac{\pi w^2}4-6\sqrt3\,\min_{c\in\R^2}\hausdist(K,c+D_{w/2})^2.
+\end{equation}
+Groemer \cite[Corollary 1]{groemer} proved the corresponding estimate with coefficient $4$ at width one. The coefficient $6\sqrt3$ is optimal even within the class of smooth strictly convex bodies of any fixed width. Indeed, let $g_j$ be smooth antipodal-odd periodic convolutions approximating $g_T$ uniformly and in $H^1$. Choose $\varepsilon_j>0$ small enough that
+\[
+ h_j=w/2+\varepsilon_j g_j,\qquad h_j+h_j''>0.
+\]
+These are support functions of smooth strictly convex constant-width bodies. The uniform distance to the nearest translated disk is $\varepsilon_j\min_c\|g_j-c\cdot u\|_\infty$, and their area deficits are $\varepsilon_j^2 E(g_j)/2$. By continuity of the energy in $H^1$ and of the uniform quotient norm, the ratio of deficit to squared distance tends to $6\sqrt3$. Taking $j$ sufficiently large ensures the distance is nonzero. No noncentral body of constant width attains the ratio exactly: its curvature measure plus its reflection equals $w\,d\theta$ and thus has no atoms, whereas a triangle summand contributes atoms. The disk itself satisfies (\ref{width}) with both sides of the deficit zero.
+
+\section{Checks and scope}
+The accompanying verifier forms convex hulls of pairwise vertex differences to compute $E=A(P-P)/2-2A(P)$ independently. A finite set of directions supplies a lower bound to $d$, using the weighted residual at any three balanced directions. This is only a numerical consistency check, not a way to certify the inequality for all polygons. The exact triangle and Minkowski-sum equality checks provide useful calibration. We also include finite algebraic/trigonometric lemmas checked by Lean 4.19 (see README); the continuous functional analysis and support geometry above are ordinary mathematical arguments, not a claim of end-to-end formalization.
+
+\paragraph{Literature and disclosure.} The original IMO problem, classical mixed-area facts, and the odd support-function area identity are established mathematics. In particular the 2026 note \cite{zwier} addresses central-symmetry deficits in terms of an $L^2$ estimate, distinct from the optimal uniform-distance bound here. Groemer's 1988 constant-width bound \cite{groemer} is a concrete baseline, not a claim that no intervening author improved it. We have not located the same sharp uniform-distance result in the sources screened, and do not claim priority or peer review. This is an AI-assisted working research note, subject to independent review.
+
+\begin{thebibliography}{9}
+\bibitem{imo} International Mathematical Olympiad, 2006, Problem 6 (official shortlist G10 and solutions). \url{https://www.math.olympiaadid.ut.ee/eng/archive/imo/imo2006/imo06sol.pdf}.
+\bibitem{mo} E. Tressler, Elementary problem about triangles inside a convex polygon, MathOverflow (7 Aug. 2010), question 34865. \url{https://mathoverflow.net/questions/34865}.
+\bibitem{rs} C. A. Rogers and G. C. Shephard, The difference body of a convex body, \emph{Arch. Math.} 8 (1957), 220--233. \href{https://doi.org/10.1007/BF01899997}{doi:10.1007/BF01899997}.
+\bibitem{schneider} R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Cambridge University Press, 2014, Sections 1.7--1.8, 3.4, 5.1 and 8.3. \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+\bibitem{zwier} M. Zwierzy\'nski, Mixed Volumes, the Wigner Caustic, and Isoperimetric Inequalities, arXiv:2608.11068 (2026), Cor. 6.2 and Sec. 7. \url{https://arxiv.org/abs/2608.11068}.
+\bibitem{groemer} H. Groemer, Stability Theorems for Convex Domains of Constant Width, \emph{Canad. Math. Bull.} 31 (1988), 328--336. \href{https://doi.org/10.4153/CMB-1988-048-3}{doi:10.4153/CMB-1988-048-3}.
+\end{thebibliography}
+\end{document}
