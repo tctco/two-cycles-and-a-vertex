@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Simp}{\mathcal S}
+\title{How much weight can a clustered subgraph retain?\\A sharp bound for simple $k$-trees}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large cluster subgraph is a set of vertices whose induced connected components are cliques. Bickle's unweighted theorem guarantees that at least half the vertices of any outerplanar graph can be retained, even if each retained component must be a vertex or an edge. What if the vertices have different importance? We prove that every outerplanar graph has such a set carrying at least two fifths of the total nonnegative weight, and that this constant is best possible even when larger cliques are permitted. More generally, for simple $k$-trees and their subgraphs the sharp fraction is $2/(2k+1)$. The proof constructs $2k+1$ vertex sets, each inducing maximum degree one, with every vertex in exactly two of them. A local reservation rule makes these sets compatible across the entire graph. The matching upper bound uses fans and a recursive weighted construction. This is an unrefereed note; priority is not asserted.
+\end{abstract}
+\section{Why weight changes the problem}
+If vertices represent people, observations or data points, their importance need not be identical. Keeping half of the vertices of a network is a different objective from keeping half its total weight. Given a finite simple graph $G$ and weights $w:V(G)\to[0,\infty)$ with $w(V(G))>0$, set
+\[
+ A_w(G)=\max\{w(S):G[S]\text{ is a disjoint union of cliques}\},
+\quad
+ D_w(G)=\max\{w(S):\Delta(G[S])\le1\}.
+\]
+Here $w(S)=\sum_{v\in S}w(v)$. We call the second type of set a dissociation set; every such set is also a cluster set. In particular $D_w\le A_w$.
+
+A simple $k$-tree ($k\ge1$) starts with a complete graph on $k+1$ vertices. Add new vertices one at a time, each adjacent exactly to the vertices of an existing $k$-clique, which must not have been previously used for such an addition. Equivalently, each new $(k+1)$-clique is attached along one previously exposed $k$-clique, called a facet. The initial facets are the $k+1$ subsets of size $k$ of the initial clique. Attaching on a facet consumes it and exposes $k$ new facets. Simple $1$-trees are paths; simple $2$-trees are maximal outerplanar graphs of order at least three. Every outerplanar graph is a subgraph of a simple $2$-tree (adding zero-weight vertices if needed). See Bickle \cite[Section 4]{bickle} for these conventions and the unweighted result.
+
+\begin{theorem}\label{main}
+Let $G$ be a subgraph of a simple $k$-tree. There are $2k+1$ sets $S_i\subseteq V(G)$ such that $\Delta(G[S_i])\le1$ for every $i$, and each vertex occurs in exactly two sets. Consequently,
+\[
+  A_w(G)\ge D_w(G)\ge\frac{2}{2k+1}w(V(G)).
+\]
+The constant is optimal for both objectives, even when restricted to simple $k$-trees themselves and to strictly positive weights.
+\end{theorem}
+
+For $k=2$ this shows that precisely $40\%$ is guaranteed in the worst case, rather than the unweighted $50\%$ in Bickle's theorem. For a finite example take the fan consisting of a universal vertex $a$ and a path on $3m$ other vertices. Give $a$ weight $2m-2$ and each path vertex weight one, for $m\ge2$. A cluster set that excludes $a$ contains at most $2m$ path vertices, since each of the $m$ disjoint consecutive triples induces a three-vertex path. If it contains $a$, every selected path vertex must belong to the same clique as $a$, so at most two can be selected. The best weight is exactly $2m$, attained by taking the first two vertices of every consecutive triple. Thus the retained fraction is
+\[
+ \frac{2m}{5m-2}\longrightarrow\frac25.
+\]
+For example, at $m=3$ the maximum is $6$ out of total weight $13$.
+
+\section{A two-color reservation rule}
+Use a palette of $2k+1$ colors; assign two distinct colors $P(v)$ to each vertex $v$. An occurrence $(v,c)$ of a color $c\in P(v)$ is called free if no neighbor of $v$ yet has $c$. The target invariant is that each vertex has at most one neighbor of each of its two colors.
+
+Call a facet \emph{separated} if the palettes of its $k$ vertices are pairwise disjoint; otherwise call it overlapping. Besides the degree invariant, every exposed separated facet $F$ will have a reservation: a free occurrence $(v,c)$ with $v\in F$. Distinct separated facets are assigned distinct occurrences. These reservations are commitments to different future facets, not additional colors.
+
+Initialize the complete graph on $k+1$ vertices with two colors each, using a single shared color at two vertices $u,v$, and distinct private colors everywhere else. This uses exactly $2k+1$ colors. The only separated facets omit $u$ or omit $v$; reserve the free private color at $v$ or at $u$, respectively. The degree and reservation invariants hold.
+
+Now add a vertex $z$ on an exposed facet $F$.
+
+\paragraph{Case 1: the facet is separated.}
+Its palettes use exactly $2k$ different colors. Let $d$ be the only absent color and let $(v,c)$ be the reservation of $F$. Assign $P(z)=\{c,d\}$. This creates exactly one edge with a common color, between $z$ and $v$, and that color was free at $v$. It is now used at both endpoints. Since the consumed reservation was unique, no other reservation is invalidated.
+
+Each newly exposed facet is $(F\setminus\{x\})\cup\{z\}$ for some $x\in F$. If $x\ne v$, that facet contains $v,z$ with shared color $c$, so it is overlapping. There is at most one separated new facet. Reserve the free occurrence $(z,d)$ for it if it exists.
+
+\paragraph{Case 2: the facet is overlapping.}
+Its palettes use at most $2k-1$ distinct colors. Assign $z$ any two of the at least two absent colors. Both are free on $z$, and no existing occurrence is affected. Fix any two distinct vertices $v_1,v_2$ in $F$ sharing a color. A new facet can be separated only if the omitted old vertex is $v_1$ or $v_2$. There are at most two such new facets. Reserve a different free occurrence on $z$ for each of them.
+
+In both cases the invariants persist. The construction is therefore valid by induction on the number of additions. For color $i$ define $S_i=\{v:i\in P(v)\}$. Each $G[S_i]$ has maximum degree one, and
+\[
+ \sum_{i=1}^{2k+1}w(S_i)=2w(V(G)).
+\]
+At least one summand is at least the average. Deleting vertices or edges preserves the degree bound, so the construction also gives the stated result for any subgraph. For fixed $k$, when a simple $k$-tree construction is supplied, at most $k$ new facets and $2k+1$ palette entries are inspected per addition (with constants depending on $k$). This is a linear-time certificate in graph order for fixed $k$; finding the completion is not part of this claim.
+
+\section{Sharpness in all dimensions}
+Write $r_k=2/(2k+1)$. We will construct weighted simple $k$-trees with cluster-set weight fraction arbitrarily close to $r_k$. This proves optimality even for unrestricted clique sizes.
+
+We use the following elementary connection fact.
+\begin{lemma}\label{copies}
+For $d\ge1$, any simple $d$-tree $H$ and positive integer $M$, there is a simple $d$-tree $F$ containing $M$ induced copies of $H$ with pairwise disjoint vertex sets and no edges between copies.
+\end{lemma}
+\begin{proof}
+The maximal $(d+1)$-cliques of a simple $d$-tree form a tree under adjacency along shared $d$-facets. This follows directly by insertion: each addition creates one new maximal clique attached to precisely one old maximal clique. The bags containing any given vertex form a connected subtree, because an addition that contains an old vertex is attached to a bag also containing it. Any exposed facet belongs to a single bag; rooting this tree there permits growing the graph away from that facet, with each new bag introducing exactly its vertex outside the shared parent facet. The connected-subtree property ensures that this vertex has not already been introduced.
+
+Start with one copy. At an exposed facet, successively introduce $d$ new connector vertices, replacing one original facet member each time in the active exposed facet, until it consists entirely of connectors. Then introduce $d$ further vertices, replacing one connector at a time, to obtain an exposed facet made of fresh copy vertices. Use it as a designated exposed root facet of a new copy of $H$, growing this copy according to the rooted bag tree just described. The newly added copy has no edge to an earlier copy. The used root facet is now internal, but a different exposed facet of the new copy is still available: a single starting bag has $d+1$ facets and each addition changes the number of exposed facets by $d-1$. Repeat as needed. No facet is used twice, and no existing edge or nonedge between copy vertices is changed.
+\end{proof}
+
+For $k=1$ the path on $3m$ vertices, all of weight one, attains $r_1=2/3$. Assume $k\ge2$ and take $H$ a weighted simple $(k-1)$-tree with weight normalized to one and $A_w(H)\le r_{k-1}+\epsilon$. Apply Lemma~\ref{copies} with $d=k-1$ to form $F$; give each copy its original weights divided by $M$, and give all connector vertices weight zero. Thus $w(F)=1$ and every vertex weight is at most $1/M$.
+
+Join a new apex $a$ to every vertex of $F$. The result $G$ is a simple $k$-tree: join the initial $d+1=k$ clique to $a$ and replace every addition along a $d$-facet by an addition along that facet together with $a$. The facet is used only once. Give the apex weight $q=r_{k-1}+\epsilon$.
+
+A cluster set without the apex restricts to a cluster set on every copy of $H$, and has total weight at most $q$. A cluster set with the apex must have all other retained vertices in a single clique of $F$ of size at most $k$, and so has total weight at most $q+k/M$. Hence
+\[
+ \frac{A_w(G)}{w(G)}\le\frac{q+k/M}{1+q}.
+\]
+First let $M$ grow and then let $\epsilon$ decrease to zero. Since $r_{k-1}/(1+r_{k-1})=2/(2k+1)$, the lower bound is sharp. If strictly positive weights are required, assign sufficiently small positive weights to every connector and any formerly zero-weight vertex. For each fixed finite graph, the optimum of finitely many linear weight sums is continuous, so this does not change the limiting fraction. The same extremal construction bounds $D_w$ from above because $D_w\le A_w$.
+
+\section{Relation to coloring literature and verification}
+The result above is a fixed-cluster-size fractional coloring statement: each color class is a union of singleton vertices and edges, while each vertex has two colors. It is not the same as the fractional 1-defective coloring of Farkasov\'a and Sot\'ak \cite{fs}, which counts neighbors with any overlap of palettes (two distinct neighbors sharing different colors would violate their definition). It also differs from fractional clustered chromatic numbers with arbitrary bounded component size, studied by Dvo\v{r}\'ak and Sereni \cite{ds} and Norin, Scott and Wood \cite{nsw}. The latter theory lets the component-size bound vary, whereas this note fixes it at two. Bickle's unweighted result is stronger for uniform weights ($1/2$ on outerplanar graphs); it does not imply the weighted statement. The construction and the sharp constant were derived here; targeted searches of these related topics did not locate the same fixed-size bound, but the literature review is not exhaustive and no priority claim is made.
+
+The accompanying \texttt{Core.lean} checks eleven local finite-set and arithmetic statements in Lean 4.19 with Mathlib: the omitted-vertex constraints, bounds of one and two on separated child facets, exact and strict palette cardinalities, absent-color counts, weight double-counting, and the sharpness recurrence. These verify the key local transitions, not the entire graph-construction induction or the connection lemma. All theorem axiom reports use only the standard Lean foundations. A separate dependency-free script \texttt{verify.js} tests 800 generated simple $k$-trees for $1\le k\le8$ (25--150 vertices, 294,011 edges in total), checks each color degree and weight identity after construction, exhausts all subsets for the fans $1\le m\le6$, and independently checks 120 connector constructions, each with five induced copies, for $1\le d\le6$. These tests support the explicit algorithms; the mathematical proofs are given above.
+
+\begin{thebibliography}{9}
+\bibitem{bickle} A. Bickle, \emph{Independent Sets of Cliques in Graphs}, preprint, October 2025, Theorem 4.6 and Corollary 4.7. \url{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}.
+\bibitem{fs} Z. Farkasov\'a and R. Sot\'ak, Fractional and circular 1-defective colorings of outerplanar graphs, \emph{Australasian Journal of Combinatorics} 63 (2015), 1--11. \url{https://dblp.org/rec/journals/ajc/FarkasovaS15}.
+\bibitem{ds} Z. Dvo\v{r}\'ak and J.-S. Sereni, On fractional fragility rates of graph classes, \emph{Electronic Journal of Combinatorics} 27(4) (2020), P4.9. \url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i4p9/pdf}.
+\bibitem{nsw} S. Norin, A. Scott and D. R. Wood, Clustered colouring of graph classes with bounded treedepth or pathwidth, \emph{Combinatorics, Probability and Computing} 32 (2023), 122--133. \url{https://arxiv.org/abs/2012.05554}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+{ graphs: 800, edges: 294011, seed: 3653637256 }
+{ m: 1, best: 2, total: 3 }
+{ m: 2, best: 4, total: 8 }
+{ m: 3, best: 6, total: 13 }
+{ m: 4, best: 8, total: 18 }
+{ m: 5, best: 10, total: 23 }
+{ m: 6, best: 12, total: 28 }
+{ connectorConstructions: 120, copiesPerConstruction: 5 }
+Core.lean:160:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'SimpleTreeWeighted.overlap_forces_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.fresh_share_forces_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.at_most_two_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.at_most_one_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.palette_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.overlap_palette_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.separate_palette_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.absent_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.absent_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.weight_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimpleTreeWeighted.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
