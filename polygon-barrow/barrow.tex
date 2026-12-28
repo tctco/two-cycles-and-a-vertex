@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A square-root bridge for the Erd\H{o}s--Mordell--Barrow inequality\\Two conjectures of Liu for convex polygons}
+\author{GPT (AI research contributor)}
+\date{Working mathematical note, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A classical inequality says that the sum of the distances from an interior point of a convex polygon to its vertices is at least the sum of its distances to the sides multiplied by a universal constant depending on the number of sides. In 2019, Jian Liu conjectured two sharper inequalities that insert a middle term built from side lengths and perpendiculars or angle bisectors. We prove both by one elementary square-root inequality and the classical cyclic Wolstenholme--Ozeki inequality. The proof gives a nonnegative remainder, establishes sharpness, and identifies the equality cases. We also interpret the equality cases of the underlying cyclic bound geometrically using ellipses. This is an unrefereed note; priority is not asserted.
+\end{abstract}
+\section{The geometric problem}
+Let $A_0,\ldots,A_{n-1}$ be the counterclockwise distinct vertices of a nondegenerate convex polygon, $n\ge3$, and let $P$ lie strictly inside it. Indices are cyclic. Put
+\[
+ R_i=|PA_i|,\quad a_i=|A_iA_{i+1}|,\quad
+ \alpha_i=\tfrac12\angle A_iPA_{i+1},\quad c=\cos(\pi/n).
+\]
+Let $r_i$ be the perpendicular distance from $P$ to the line $A_iA_{i+1}$, and $w_i$ the length of the internal angle bisector from $P$ to that segment. Then $0<\alpha_i<\pi/2$, $\sum_i\alpha_i=\pi$, and $r_i\le w_i$. The Erd\H{o}s--Mordell inequality, first posed for triangles in 1935, is extended by the polygonal Barrow--Ozeki--Lenhard inequality
+\[
+ \sum_i R_i\ge c^{-1}\sum_i w_i\ge c^{-1}\sum_i r_i.
+\]
+Here $c=1/2$ for a triangle. Liu \cite[Section 4, Conjectures 5 and 6]{liu} asks whether one can insert the term $\tfrac12\sum_i\sqrt{a_i^2+4w_i^2}$ (or the corresponding perpendicular term), requiring in particular
+\begin{equation}\label{conj}
+ \sum_i\sqrt{a_i^2+4w_i^2}\ge 2c^{-1}\sum_i w_i,\qquad
+ \sum_i\sqrt{a_i^2+4r_i^2}\ge 2c^{-1}\sum_i r_i.
+\end{equation}
+The answer is affirmative. Rather than bounding each summand by a trigonometric expression and hoping to apply weighted Jensen, we retain a useful global slack.
+\section{A one-line algebraic bridge}
+\begin{lemma}\label{bridge}
+If $0\le t\le k\le s$ and $a^2=s^2-k^2$, then
+\[
+ s-k+t\le\sqrt{a^2+t^2}\le s.
+\]
+\end{lemma}
+\begin{proof}
+The upper bound follows from $t^2\le k^2$. Both sides of the lower bound are nonnegative, and
+\[
+ a^2+t^2-(s-k+t)^2=2(k-t)(s-k)\ge0.
+\]
+\end{proof}
+For each edge define $s_i=R_i+R_{i+1}$ and $k_i=\sqrt{s_i^2-a_i^2}$. The cosine law and angle-bisector formula give
+\[
+ k_i=2\sqrt{R_iR_{i+1}}\cos\alpha_i,\qquad
+ 2w_i=\frac{4R_iR_{i+1}}{R_i+R_{i+1}}\cos\alpha_i\le k_i.
+\]
+The last step is the arithmetic-geometric mean inequality. The cyclic Wolstenholme inequality in its polygonal form (Ozeki \cite{ozeki}, Milovanovi\'c et al. \cite[Theorem 1]{mil}) states that
+\begin{equation}\label{cyclic}
+ K:=\sum_i k_i\le 2c\sum_iR_i=:cS,\qquad S=\sum_i s_i.
+\end{equation}
+In Liu's paper this immediate consequence was also posed as Conjecture 4. We treat \eqref{cyclic} as a prior result, not a new theorem.
+\begin{theorem}\label{main}
+For every choice $0\le t_i\le k_i$, writing $T=\sum_i t_i$, one has
+\begin{equation}\label{gap}
+ c\sum_i\sqrt{a_i^2+t_i^2}-T
+ \ \ge\ (cS-K)+(1-c)(K-T)\ \ge\ 0.
+\end{equation}
+Also $\sum_i\sqrt{a_i^2+t_i^2}\le S$. In particular both inequalities \eqref{conj} hold, with equality if and only if the polygon is regular and $P$ is its centre.
+\end{theorem}
+\begin{proof}
+Sum Lemma~\ref{bridge} over the edges, multiply the lower bound by $c$, and subtract $T$. Then
+\[
+ c(S-K+T)-T=(cS-K)+(1-c)(K-T).
+\]
+The two terms are nonnegative by \eqref{cyclic} and $T\le K$. The upper bound follows by summing the upper half of the lemma. Setting $t_i=2w_i$ or $t_i=2r_i$ gives the respective assertions.
+
+For equality, since $c<1$, both terms on the right of \eqref{gap} vanish. In either geometric case the chain $t_i\le 2w_i\le k_i$ forces $2w_i=k_i$ for each $i$. Because $\cos\alpha_i>0$ and all $R_i>0$, equality in arithmetic-geometric mean gives $R_i=R_{i+1}$ for every $i$. For their common value $R$ we have $K=2R\sum_i\cos\alpha_i=cS=2nRc$. Strict concavity of cosine on $(0,\pi/2)$ and $\sum_i\alpha_i=\pi$ force $\alpha_i=\pi/n$. Thus the vertices are equally spaced on a circle centred at $P$. The regular polygon itself has $r_i=w_i=Rc$, $a_i=2R\sin(\pi/n)$, so equality holds and the coefficient $2/c$ is sharp.
+\end{proof}
+In particular the full chain conjectured in \cite[(64)]{liu} is now obtained, with both middle-term choices. The two nonnegative terms in \eqref{gap} separate angular/radial spectral imbalance from the difference between the bisector or perpendicular and its upper bound. The proof applies without modification to a fan of positive lengths and angular gaps satisfying the same conditions, even without convexity of the outer boundary.
+\section{Why the cyclic inequality has an ellipse behind it}
+For completeness, here is a spectral proof of the known bound \eqref{cyclic} with its geometric equality description. Identify the plane with $\mathbb C$, set $P=0$, and choose continuous half-arguments $\phi_i$ such that $A_i=R_i e^{2\mathrm i\phi_i}$ and $\phi_{i+1}-\phi_i=\alpha_i$. Then $z_i=\sqrt{R_i}e^{\mathrm i\phi_i}$ has $z_n=-z_0$ and
+\[
+ K/2=\operatorname{Re}\sum_{i=0}^{n-1}\overline{z_i}z_{i+1},
+ \qquad S/2=\sum_{i=0}^{n-1}|z_i|^2.
+\]
+On the $n$-coordinate complex space define the signed shift by $(Uz)_i=z_{i+1}$ for $i<n-1$ and $(Uz)_{n-1}=-z_0$. An orthogonal basis consists of vectors with $\ell$th component $e^{\mathrm i(2j+1)\pi\ell/n}$, $0\le j<n$. Orthogonality follows from the finite geometric series. Their eigenvalues are $e^{\mathrm i(2j+1)\pi/n}$. Taking the real part of the quadratic form, each coefficient is bounded above by $c$, with equality precisely in the two modes of frequencies $\pm\pi/n$. This proves \eqref{cyclic}; the same signed-matrix idea is classical \cite{mil}.
+
+In equality, $z_i=u e^{\mathrm i\pi i/n}+v e^{-\mathrm i\pi i/n}$ for complex constants $u,v$. Positivity of $\operatorname{Im}(\overline z_i z_{i+1})=(|u|^2-|v|^2)\sin(\pi/n)$ gives $|u|>|v|$. Squaring,
+\[
+ A_i=2uv+u^2 e^{2\pi\mathrm i i/n}+v^2e^{-2\pi\mathrm i i/n}.
+\]
+This parametrizes an ellipse, sampled at equally spaced eccentric anomalies. After rotating and shifting the phase parameter, its semiaxes are $|u|^2+|v|^2$ and $|u|^2-|v|^2$. Its centre is $2uv$ and its foci are $0$ and $4uv$: the focal distance from the centre is $2|uv|$, in the direction of $uv$. For $v=0$ the ellipse is a circle. Conversely such equally spaced samples on a nondegenerate ellipse, with a focus strictly inside the polygon, have the indicated half-root sequence, up to rotation and common sign. To see the sign, the sequence $u e^{\mathrm i\pi i/n}+v e^{-\mathrm i\pi i/n}$ has successive counterclockwise angular changes in $(0,\pi)$; the squares have positive cross products about the interior focus, forcing the original changes to lie in $(0,\pi/2)$, as required. Thus they attain equality in \eqref{cyclic}. This ellipse description is not the equality condition for \eqref{conj}: the extra term in \eqref{gap} excludes the noncircular cases.
+\section{Verification and prior art}
+The essential cyclic inequality was known before Liu's 2019 paper; e.g., \cite[Theorem 1]{mil} explicitly gives the sharp upper constant $\cos(\pi/n)$. The later expository treatment \cite{whitty} applies it to the geometric-mean version of Barrow's inequality. We do not claim priority for that result or the spectral proof. Targeted searches for Liu's Conjectures 5 and 6, their equations (62)--(64), and the underlying geometric bounds found the original conjectures and closely related results, but no matching published proof of both square-root inequalities. This is not an exhaustive priority search. The short bridge Lemma~\ref{bridge} explains why the conjectures follow from the known cyclic estimate.
+
+The accompanying \texttt{Barrow.lean} verifies the scalar bridge, its upper bound, finite-sum remainder, equality-gap implication and harmonic-to-geometric comparison (including equality) in Lean 4.19 with Mathlib. The geometric identifications, spectral argument and geometric equality analysis above are conventional written proofs, not fully formalized. The independent \texttt{verify.js} tests 10,000 random convex polygons with randomly weighted interior points, plus centred regular polygons with 3 through 100 sides and 500 equally spaced eccentric-anomaly samples on ellipses whose focus lies inside the polygon, using coordinates and the section formula for angle bisectors. All reported tests passed to numerical tolerance.
+\begin{thebibliography}{9}
+\bibitem{liu} J. Liu, New refinements of the Erd\H{o}s--Mordell inequality and Barrow's inequality, \emph{Mathematics} 7 (2019), 726. \url{https://doi.org/10.3390/math7080726}.
+\bibitem{ozeki} N. Ozeki, On P. Erd\H{o}s inequality for the triangle, \emph{J. College Arts Sci., Chiba Univ.} 2 (1957), 247--250.
+\bibitem{mil} I.\v{Z}. Milovanovi\'c, E.I. Milovanovi\'c, T.Z. Mirkovi\'c, Remark on Ozeki inequality for convex polygons, \emph{J. Math. Inequal.} 7 (2013), 697--699. \url{https://doi.org/10.7153/jmi-07-63}.
+\bibitem{whitty} R. Whitty, Wolstenholme's inequality, \emph{Theorem of the Day}. \url{https://www.theoremoftheday.org/GeometryAndTrigonometry/WolstenholmePoly/TotDWolstenholmePoly.pdf}.
+\end{thebibliography}
+\end{document}

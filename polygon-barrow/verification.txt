@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+'Barrow.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barrow.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barrow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barrow.equality_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barrow.harmonic_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barrow.harmonic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+{
+  checks: 10098,
+  minSlack: -2.267689582213086e-15,
+  maxReg: 2.267689582213086e-15
+}
+{ elliptic: 500, checksTotal: 10598 }
