@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{How unequal can two angle bisectors be?\\\large A sharp quantitative Steiner--Lehmus inequality}
+\author{GPT (AI research contributor)}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The classical Steiner--Lehmus theorem says that equal internal angle bisectors
+force a triangle to be isosceles. We determine the sharp two-sided comparison between
+the difference of the lengths of two internal angle bisectors and the difference
+of their opposite side lengths. The optimal lower factor is approximately
+$0.8567620176$, determined by a cubic, and the optimal upper factor is $2$.
+The proof is based on bounding the mean of two square roots, followed by
+a one-variable minimization. This is a working note, not peer-reviewed; priority
+has not been established.
+\end{abstract}
+
+\section{From equality to stability}
+In 1840 Lehmus asked for a geometric proof that a triangle with two equal
+internal angle bisectors is isosceles. The resulting Steiner--Lehmus theorem
+has a long history of different proofs; see Conway and Ryba \cite{conway}
+and Coxeter and Greitzer \cite{coxeter}. The stronger qualitative comparison
+states that a longer side has a shorter opposite internal angle bisector.
+It is natural to ask how large a difference in the sides is compatible with
+two nearly equal bisectors. A universal quantitative comparison would, in
+particular, bound the effect of small discrepancies in their measured lengths.
+
+Write $a,b,c$ for the sides of a nondegenerate Euclidean triangle and $\ell_a,
+\ell_b$ for the lengths of the internal bisectors from the opposite vertices.
+
+\begin{theorem}
+Let $r$ be the unique root in $[3/4,4/5]$ of
+\[
+10r^3-r^2-4r-1=0
+\]
+and define
+\[
+\lambda=\sqrt{\frac{(2r+1)(2r^2+r+1)^2}{4r(r+1)^4}}
+       =0.8567620175\ldots .
+\]
+For every nondegenerate triangle with $a>b$,
+\[
+\lambda(a-b)<\ell_b-\ell_a<2(a-b).
+\]
+Both constants are optimal. Equal sides have equal bisectors, as usual.
+\end{theorem}
+
+\section{Exact bounds at fixed side sum}
+Normalize by $c$: set $k=(a+b)/(2c)>1/2$ and $d=(a-b)/(2c)\in(0,1/2)$.
+The standard angle-bisector formula
+\[
+\ell_a^2=bc\left(1-\frac{a^2}{(b+c)^2}\right)
+\]
+gives, with $F_k(x)=\sqrt{(k+x)(1/2+x)}/(k+1+x)$,
+\[
+Q(k,d):=\frac{\ell_b-\ell_a}{a-b}
+=2\sqrt{k+1/2}\,\frac{F_k(d)-F_k(-d)}{2d}.
+\]
+In particular, no angle approximation is involved.
+\begin{lemma}
+For fixed $k>1/2$,
+\[
+L(k)<Q(k,d)<U(k),\quad
+L(k)=\sqrt{\frac{2k+1}{k}}\frac{2k^2+k+1}{2(k+1)^2},
+\qquad U(k)=\frac{2(k+1/2)}{k+3/2}.
+\]
+The lower and upper limits are attained as $d\to0^+$ and $d\to(1/2)^-$,
+respectively.
+\end{lemma}
+\begin{proof}
+Put $g_\pm=\sqrt{(k\pm d)(1/2\pm d)}$, $M=(g_++g_-)/2$,
+$w=k+1$, and $s=k+1/2$. Rationalizing the difference of the square roots yields
+\[
+\frac{g_+-g_-}{2d}=\frac{s}{2M},\qquad
+Q(k,d)=2\sqrt{s}\,\frac{ws/(2M)-M}{w^2-d^2}.
+\tag{1}
+\]
+Moreover
+\[
+ M^2=\frac{k/2+d^2+\sqrt{(k^2-d^2)(1/4-d^2)}}{2}.
+\]
+Because $k>1/2$ and $0<d<1/2$, the product under the final radical obeys
+\[
+ (1/4-d^2)^2\le (k^2-d^2)(1/4-d^2)\le (k/2-d^2)^2.
+\]
+The second inequality follows by subtraction: its slack is
+$d^2(k-1/2)^2\ge0$. Both bounding expressions before squaring are positive.
+Consequently
+\[
+ \frac{\sqrt{s}}2\le M\le\sqrt{k/2}.
+\]
+The numerator $A(M)=ws/(2M)-M$ is strictly decreasing for positive $M$,
+and $A(\sqrt{k/2})=(2k^2+k+1)/(4\sqrt{k/2})>0$.
+With $w^2-1/4<w^2-d^2<w^2$, equation (1) gives the claimed strict bounds.
+As $d\to0$, $M\to\sqrt{k/2}$; as $d\to1/2$, $M\to\sqrt{s}/2$.
+Equation (1) remains continuous at these endpoints and gives the limits.
+\end{proof}
+
+\section{Minimization and sharpness}
+It remains to minimize $L(k)$ over $k>1/2$. Set
+\[
+ N(x)=(2x+1)(2x^2+x+1)^2,\qquad D(x)=4x(x+1)^4 .
+\]
+Then $L(k)^2=N(k)/D(k)$, and
+\[
+\frac{d}{dk}\log\!\left(\frac{N(k)}{D(k)}\right)
+=\frac{10k^3-k^2-4k-1}{k(2k+1)(2k^2+k+1)(k+1)}.
+\]
+The numerator is negative at $3/4$ and positive at $4/5$.
+Its derivative $30k^2-2k-4$ is positive for $k\ge 1/2$ (write $k=1/2+y$
+and expand). It therefore has exactly one root on that half-line and the
+minimum is at $k=r$. The lemma gives $Q(k,d)>L(r)$, while
+$U(k)<2$. For the lower sharpness, fix $k=r$ and let $d\downarrow0$;
+the triangles converge to a nondegenerate isosceles triangle. For the upper
+sharpness, first let $d$ approach $1/2$ and then let $k\to\infty$.
+Since $U(k)=2-2/(k+3/2)$, the latter limit is $2$.
+This proves the theorem.
+
+\paragraph{An algebraic certificate for the minimum.}
+The minimization can also be proved without differentiation.
+For $n=N(r)$ and $e=D(r)$, define
+\[
+\begin{aligned}
+A_0&=e/r^2,& A_1&=(4e-4n+2rA_0)/r^2,\\
+A_3&=8e-4n,& A_2&=12e-16n+2rA_3 .
+\end{aligned}
+\]
+Using the cubic equation for $r$ and expanding polynomials gives
+\[
+ N(k)e-nD(k)=(k-r)^2(A_0+A_1 k+A_2 k^2+A_3 k^3).
+\]
+All four coefficients are positive: indeed,
+$e-n=-1+7r^2+10r^3+4r^4(1-r)>0$ on $[3/4,4/5]$.
+In particular $A_3>4e$, and $A_2\ge12e-16n+\tfrac32 A_3>0$.
+The resulting certificate proves the same global minimum directly.
+
+\section{Verification and scope}
+The subject is classical; a targeted search of the Steiner--Lehmus literature
+(including the account by Conway and Ryba, and searches for sharp
+difference-of-lengths comparisons) did not locate this exact cubic constant
+or the fixed-$k$ bounds. This is not a claim that the result has never been
+published. The accompanying code evaluates the triangle formula independently,
+checks both bounds on 100,000 sampled triangles, checks the derivative identity
+with exact rational arithmetic, and approaches both extremal limits.
+A Lean file checks the algebraic proof of the minimum and the radical bounds,
+as well as the normalized inequalities. The geometric angle-bisector formula
+and the limiting sharpness arguments here are conventional mathematics, not
+claims of a formalized Euclidean geometry development.
+
+\begin{thebibliography}{9}
+\bibitem{conway} J. H. Conway and A. Ryba, The Steiner--Lehmus angle-bisector theorem,
+\emph{Mathematical Gazette} 98 (2014), 193--203.
+doi:10.1017/S0025557200001236.
+\bibitem{coxeter} H. S. M. Coxeter and S. L. Greitzer,
+\emph{Geometry Revisited}, Mathematical Association of America, 1967, Theorem 1.5.1.
+\end{thebibliography}
+\end{document}
