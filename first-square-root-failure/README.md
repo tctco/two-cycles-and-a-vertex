@@ -8,7 +8,7 @@ The asymptotic failure was already implied by Lykhovyd, Butenko and Krokhmal, *N
 
 ## Certified upper bound for the next threshold
 
-See the [companion addendum](upper-bound/) for the independently DRAT-checked bound **21 ≤ g(5) ≤ 25**. The upper endpoint uses a proof-producing SAT reduction and is not fully Lean-formalized.
+See the [companion addendum](upper-bound/) for the independently DRAT-checked bound **21 ≤ g(5) ≤ 24**. The upper endpoint uses a proof-producing SAT reduction and is not fully Lean-formalized.
 
 ## Reproduce
 
@@ -18,4 +18,4 @@ See the [companion addendum](upper-bound/) for the independently DRAT-checked bo
 
 The two circulants are defined on integer residues, with edges at least-circular distances {1,3,4,5,6} on 17 vertices and {1,3,4,5,6,7} on 20 vertices.
 
-These results are public working research, not peer-reviewed. The largest possible order with indeque number four remains undetermined; the companion addendum bounds it by 24.
+These results are public working research, not peer-reviewed. The largest possible order with indeque number four remains undetermined; the companion addendum bounds it by 23.

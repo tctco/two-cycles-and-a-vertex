@@ -8,6 +8,7 @@ parser.add_argument("n", type=int)
 parser.add_argument("profiles")
 parser.add_argument("outdir")
 parser.add_argument("--conf-budget", type=int, default=3000000)
+parser.add_argument("--cnf-only", action="store_true", help="generate the formula without solving")
 args = parser.parse_args()
 n=args.n; k=4; filename=args.profiles
 assert n >= 22
@@ -66,6 +67,8 @@ base=os.path.join(args.outdir,f'cert_{n}_{k}')
 with open(base+'.cnf','w') as f:
     f.write(f'p cnf {pool.top} {len(clauses)}\n')
     for cl in clauses:f.write(' '.join(map(str,cl))+' 0\n')
+if args.cnf_only:
+    raise SystemExit(0)
 start=time.monotonic()
 with Cadical195(bootstrap_with=clauses,with_proof=True) as solver:
     solver.conf_budget(args.conf_budget)
