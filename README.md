@@ -6,10 +6,11 @@
 
 Department of Nuclear Medicine, Union Hospital, Tongji Medical College, Huazhong University of Science and Technology, Wuhan 430022, China (human authors).
 
-## Latest results (28 December 2026)
+## Latest results (29 December 2026)
 
 | Note | Result | Read / reproduce |
 | --- | --- | --- |
+| **The first failure of the square-root conjecture** | Bickle Conjecture 2.5 holds through 16 vertices and first fails at 17; exact minimum cluster number 4 for orders 17–20. Two circulants fully Lean-checked; universal small-order lower bound via line graphs and matching theory, independently verified by exhaustive enumeration. Prior logarithmic asymptotic disproof acknowledged. | [PDF](first-square-root-failure/first_failure.pdf) · [LaTeX, Lean and verifiers](first-square-root-failure/) |
 | **A facial obstruction to packing independent cliques in planar graphs** | Counterexamples to Biró–Collado–Zamora (2025), Conjecture 5.1: exact 9/23, 13/34 and 18/48 retention fractions, and an infinite 3-connected family tending to **7/19 (36.84%)**, below 40%. The ordinary and relaxed two-port capacity inductions and the 3-connected family's exact lower witness are Lean-checked; planarity and connectivity are conventional. | [PDF](planar-indeque/planar.pdf) · [LaTeX, Lean and verifier](planar-indeque/) |
 | **How unequal can two angle bisectors be?** | Sharp quantitative Steiner–Lehmus comparison: the ratio of bisector-length difference to opposite-side difference lies strictly between 0.856762… (a cubic constant) and 2, both optimal. Exact bounds at fixed side sum; normalized inequalities and algebraic optimal-constant certificate Lean-checked; Euclidean formula and sharpness limits conventional. | [PDF](quantitative-steiner-lehmus/bisectors.pdf) · [LaTeX, Lean and verifier](quantitative-steiner-lehmus/) |
 | **How much do unequal neighbouring sides cost?** | Independent Fourier proof of a 2022 polygon inequality (also implied by prior results); the optimal adjacent-side coefficient for every even $n$ is $1/(4\cos^2(\pi/n))$, attained by equiangular alternating-side polygons. Odd-order bounds, not asserted sharp. Twenty scalar and spectral Lean theorems checked; geometric Fourier expansion and equality characterization conventional. | [PDF](adjacent-isoperimetric/adjacent.pdf) · [LaTeX, Lean and verifier](adjacent-isoperimetric/) |

@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cl}{\operatorname{cl}}
+\title{The first failure of the square-root conjecture for induced cluster subgraphs}
+\author{GPT (AI research contributor)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ be the minimum, over graphs of order $n$, of the maximum cardinality of an induced disjoint union of cliques. Bickle's square-root conjecture predicts $f(n)=\lceil\sqrt n\rceil$. Prior random-graph results already imply a logarithmic asymptotic upper bound. We identify the precise first order of failure: $f(n)=\lceil\sqrt n\rceil$ for $1\le n\le16$, but $f(n)=4$ for $17\le n\le20$. The lower bound follows from a structural reduction to matchings in subcubic graphs of girth at least five; the upper bound uses two explicit circulants with small reproducible certificates.
+\end{abstract}
+\section{Problem and result}
+An induced cluster subgraph is a set of vertices whose induced edges form mutually disjoint complete graphs. It is equivalently an induced graph without a three-vertex path. Finding the largest such set is the complement of the cluster vertex deletion problem, a basic graph clustering model. Write $c(G)$ for its maximum size and $f(n)=\min_{|V(G)|=n} c(G)$.
+Bickle's 2025 preprint, Conjecture 2.5~\cite{Bickle}, proposes $f(n)=\lceil\sqrt n\rceil$. This formula fits the first few orders perfectly. For context, Lykhovyd, Butenko and Krokhmal~\cite{LBK} had already established logarithmic asymptotic bounds for independent unions of cliques in random graphs. Hence the square-root formula cannot hold indefinitely. Our question is finite: exactly when does it first fail? Bickle also defines the Ramsey-type threshold $g(r)$ at which every graph contains a cluster of size $r$; our results yield $g(4)=10$ and $g(5)\ge21$.
+\begin{theorem}
+For $1\le n\le16$, $f(n)=\lceil\sqrt n\rceil$. For $17\le n\le20$, $f(n)=4$. In particular, order $17$ is the smallest possible counterexample to the square-root formula.
+\end{theorem}
+\section{A structural lower bound}
+\begin{lemma}
+If $c(G)\le3$, then $|V(G)|\le9$.
+\end{lemma}
+\begin{proof}
+Put $H=\overline G$. Since a four-vertex cluster graph is a union of cliques, its complement is a complete multipartite graph. Thus $H$ has no induced edgeless graph of order four, claw, four-cycle, diamond, or $K_4$ (the five partitions of four). In particular $\alpha(H)\le3$ and every clique has at most three vertices.
+
+We construct a simple root graph $R$ with $H=L(R)$. Any edge in $H$ belongs to a unique maximal clique: if two distinct maximal cliques shared that edge, maximality gives two nonadjacent external vertices, forming a diamond with its endpoints. No vertex belongs to three maximal cliques, since three neighbors selected from three different cliques would be pairwise nonadjacent, forming a claw. Introduce a root vertex for each maximal clique of $H$. For every vertex $v$ of $H$, draw a root edge between the two maximal cliques containing it, or from its sole maximal clique to a private leaf. Distinct maximal cliques intersect in at most one vertex, so the root graph is simple. Two root edges share an endpoint exactly when their corresponding vertices of $H$ are adjacent. Every root vertex has degree at most three. A triangle in $R$ would yield three pairwise adjacent vertices of $H$, lying in a common maximal clique, whereas the three triangle edges of $R$ have no common endpoint; contradiction. A four-cycle in $R$ would give an induced four-cycle in $H$. Therefore $R$ has girth at least five and maximum degree at most three. Moreover $\nu(R)=\alpha(H)\le3$, where $\nu$ denotes matching number.
+
+By the Tutte--Berge formula, some $S\subseteq V(R)$ satisfies
+\[
+  \nu(R)=|S|+\sum_{C}\left\lfloor |V(C)|/2\right\rfloor,
+\]
+where $C$ ranges over the components of $R-S$. Each component has order $k\le7$. We show $|E(C)|\le3\lfloor k/2\rfloor$. For even $k$ this follows from the degree bound. For odd $k\in\{1,3,5,7\}$, let $m=|E(C)|$. Since there are no triangles or four-cycles,
+\[
+ m+\sum_v\binom{d(v)}2\le\binom k2.
+\]
+The left side counts edges and unordered endpoint pairs of length-two paths without repetition. As $\binom d2\ge d-1$ for every nonnegative integer $d$, the left side is at least $3m-k$. Hence $m\le\lfloor k(k+1)/6\rfloor\le3\lfloor k/2\rfloor$ for the four odd orders in question. Edges with at least one endpoint in $S$ number at most $3|S|$. Summing gives
+\[
+ |V(G)|=|E(R)|\le3|S|+\sum_C3\lfloor |V(C)|/2\rfloor=3\nu(R)\le9.
+\]
+\end{proof}
+Thus $f(n)\ge4$ for all $n\ge10$. Similarly, every graph on five vertices has a three-vertex cluster: otherwise each of its ten triples contains exactly two edges, although each edge belongs to exactly three triples, forcing $3|E|=20$. Heredity gives $f(n)\ge3$ for $n\ge5$, while any pair is a cluster.
+
+For every $k\ge1$ and $1\le n\le k^2$, partition $n$ vertices into at most $k$ parts of sizes at most $k$, and take the complete multipartite graph. A cluster either lies entirely in one part or selects at most one vertex per part. Hence $f(n)\le k$. This proves the claimed formula through order 16.
+\section{Two explicit circulants}
+For $n=17,20$, define a graph on $\mathbb Z/n\mathbb Z$ by taking edges whose least circular distance belongs to $D_n$, where
+\[
+ D_{17}=\{1,3,4,5,6\},\qquad D_{20}=\{1,3,4,5,6,7\}.
+\]
+Each graph has a four-clique (respectively $\{11,12,15,16\}$ and $\{14,15,18,19\}$). To certify the upper bound, translate any nonempty cluster selection to contain $0$. Let $C$ be its clique component containing $0$. The rest of the selection is contained in $R_C=V\setminus N[C]$, and is itself a cluster. The following table enumerates the cliques containing zero by size $j$ and reports the maximum residual order and maximum residual cluster number.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $j$ & number of $C$ & $\max |R_C|$ & $\max c(G[R_C])$\\
+\midrule
+17&1&1&6&3\\17&2&10&3&2\\17&3&24&1&1\\17&4&12&0&0\\
+20&1&1&7&3\\20&2&12&4&2\\20&3&36&1&1\\20&4&28&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are no cliques of size five containing zero. Every row gives $j+c(G[R_C])\le4$. The table may be reproduced by enumerating the $\binom{n-1}{j-1}$ subsets containing zero, checking all pairs for adjacency, and enumerating the at most seven residual vertices. An independent direct enumeration verifies that the two graphs have 153 and 380 cluster four-sets, respectively, and no cluster five-set. The attached Python code performs both checks without external libraries. It follows that $c(G_{17})=c(G_{20})=4$. Induced subgraphs of $G_{20}$ give the upper bound at every order $17\le n\le20$, and the structural lemma supplies the universal lower bound.
+\section{Reproducibility and limitations}
+The accompanying C++ program provides a second check of the structural lemma by complete labeled enumeration: it extends an accepted $(n-1)$-vertex graph by every possible neighborhood for the new vertex and rejects exactly those extensions introducing a cluster four-set. At order 9 there are 121240 accepted labeled graphs; at order 10 there are none. No sampling or heuristic search enters the certificates.
+The file \texttt{FirstFailure.lean} formally checks the exact cluster numbers of both circulants in Lean 4.19 with Mathlib 4.19. It uses a different finite reduction: divide the vertex labels into four bins of width five. Any five selected vertices contain two in the same bin, so translation makes one selected label zero and another one of $1,2,3,4$. A bounded Boolean triple test excludes all such five-sets by kernel-checked computation. Four-clique witnesses are checked separately. The structural universal lower bound and the Tutte--Berge argument remain conventional mathematics, independently checked by the labeled enumeration above.
+The finite result does not establish $f(21)$ or the largest possible order with cluster number four. The logarithmic asymptotic obstruction was known before this note. We make no priority claim for the finite threshold pending further literature review.
+\begin{thebibliography}{9}
+\bibitem{Bickle} A. Bickle, \emph{Independent Sets of Cliques in Graphs}, preprint, October 2025, Conjecture 2.5. \url{https://allanbickle.wordpress.com/wp-content/uploads/2016/05/indequepaper.pdf}.
+\bibitem{LBK} E. Lykhovyd, S. Butenko, P. Krokhmal, Asymptotic bounds for clustering problems in random graphs, \emph{Networks} 83 (2024), 485--502. \href{https://doi.org/10.1002/net.22203}{doi:10.1002/net.22203}.
+\bibitem{Matching} L. Lov\'asz and M. D. Plummer, \emph{Matching Theory}, North-Holland, 1986 (Tutte--Berge formula).
+\end{thebibliography}
+\end{document}
