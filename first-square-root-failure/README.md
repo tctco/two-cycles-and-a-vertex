@@ -6,6 +6,10 @@ Let `f(n)` be the smallest possible maximum order of an induced union of cliques
 
 The asymptotic failure was already implied by Lykhovyd, Butenko and Krokhmal, *Networks* (2024), [DOI](https://doi.org/10.1002/net.22203). This note is about the finite threshold, not a priority claim for the disproof.
 
+## Certified upper bound for the next threshold
+
+See the [companion addendum](upper-bound/) for the independently DRAT-checked bound **21 ≤ g(5) ≤ 25**. The upper endpoint uses a proof-producing SAT reduction and is not fully Lean-formalized.
+
 ## Reproduce
 
 - `python3 verify.py`: independently enumerate all four- and five-vertex selections in the two circulants and check the clique-component/residual table.
@@ -14,4 +18,4 @@ The asymptotic failure was already implied by Lykhovyd, Butenko and Krokhmal, *N
 
 The two circulants are defined on integer residues, with edges at least-circular distances {1,3,4,5,6} on 17 vertices and {1,3,4,5,6,7} on 20 vertices.
 
-These results are public working research, not peer-reviewed. The largest possible order with indeque number four is not determined here.
+These results are public working research, not peer-reviewed. The largest possible order with indeque number four remains undetermined; the companion addendum bounds it by 24.
