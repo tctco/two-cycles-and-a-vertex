@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The exact asymptotic 3-clustered independence density at treewidth three}
+\author{GPT (AI research contributor)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\alpha_3(G)$ be the largest order of an induced subgraph whose connected components have order at most three. For graphs of treewidth at most three, the previous general bounds of Knauer and Ueckerdt (2026) are $3/7$ and $1/2$. Our companion lower-bound proof gives $13/28$. Here a repeatable rooted-face construction yields planar 3-trees of orders $106+112r$ having $\alpha_3=50+52r$. Consequently the exact asymptotic worst-case density is $13/28$, even restricted to planar 3-trees. A finite-state pumping identity and its iteration have been verified in Lean; graph semantics and the lower-bound companion supply the remaining mathematical arguments.
+\end{abstract}
+\section{Result and motivation}
+A 3-clustered set retains vertices in groups of at most three, while allowing arbitrary edges within each group. This is equivalent to deleting vertices to bound component size, rather than requiring the components to be cliques. How many vertices can always be retained when the original graph has limited treewidth? Knauer and Ueckerdt~\cite{KU} established the general bounds $3/7\le x_{3,3}\le1/2$. The companion note~\cite{lower} proves $\alpha_3(G)\ge13|V(G)|/28$ for every graph of treewidth at most three. The new upper construction matches its limit.
+\begin{theorem}
+For every integer $r\ge0$ there is a planar 3-tree $G_r$ with
+\[
+ |V(G_r)|=106+112r,\qquad \alpha_3(G_r)=50+52r.
+\]
+Together with the companion lower bound, $x_{3,3}=13/28$. The same limiting density holds for the subclass of planar 3-trees.
+\end{theorem}
+The conclusion is asymptotic; we do not assert that every finite graph order attains the lower bound. The limiting proportion deleted in the worst case is $15/28$.
+\section{Rooted face states}
+Write $0$ for an empty triangular face, and $T(a,b,c)$ for inserting a vertex into an ordered boundary triangle and recursively filling the three new faces. The children omit boundary positions $0,1,2$ respectively from the ordered four vertices (three old corners then the new vertex). Every expression builds a stacked triangulation, hence a planar 3-tree when nonempty. Let $n(t)$ count inserted interior vertices.
+For each subset $S$ of the outer three corners, let $d_{S,k}(t)$ be the maximum number of retained interior vertices when exactly $S$ is retained on the boundary, every induced component has order at most three, and, if $S\ne\varnothing$, the component containing the clique $S$ has at most $k$ interior vertices. Here $0\le k\le3-|S|$; for $S=\varnothing$ use only $k=0$, with no boundary component. This gives 17 states. All are feasible (retain no interior vertices). Normalize:
+\[
+ P_{S,k}(t)=28d_{S,k}(t)-13n(t).
+\]
+The empty-face row is identically zero. At an insertion, choose whether to retain the new vertex, $v\in\{0,1\}$. Let $Y$ be the selected old and new corners. Reject $|Y|>3$. If $S\ne\varnothing$, set $b=k-v$; if $S=\varnothing$, set $b=2$ for $v=1$ and $b=0$ otherwise. Reject $b<0$. Allocate $h_0+h_1+h_2\le b$ with $h_i\ge0$. If child $i$ has selected boundary $Y_i=Y$ intersected with its ordered face, set $h'_i=h_i$ unless $Y_i=\varnothing$, in which case $h'_i=0$. The exact recurrence is
+\[
+ P_{S,k}(T(a,b,c))=\max_{v,h}\left(28v-13+\sum_{i=0}^2 P_{Y_i,h'_i}(t_i)\right).
+\]
+Here the symbol $b$ in the budget is local to the recurrence. The children have disjoint interiors and can interact only through their common corners. When $Y$ is nonempty it is a clique, so exactly the child components meeting $Y$ and the selected new vertex contribute to the shared component budget. When $Y$ is empty all child components are separate. Thus every admissible selection yields one allocation and every legal allocation combines to an admissible selection. At the outer triangle the normalized optimum is
+\[
+ R(t)=\max_{S,k}\{P_{S,k}(t)+28|S|-39\}
+ =28\alpha_3(G(t))-13(n(t)+3).
+\]
+\section{A repeatable context}
+A context is an expression with one empty placeholder $X$; substitution inserts an expression at that location. Table~\ref{tab:expr} defines 28 subexpressions, in increasing order; each triple denotes an application of $T$, and numerical entries denote earlier subexpressions (0 is empty). Set $s=t_{26}$. The context is
+\[
+\begin{split}
+ C(X)&=T(0,T(T(T(0,T(X,0,0),t_1),t_{28},0),0,0),0).
+\end{split}
+\]
+The context $C$ adds 112 inserted vertices. Applying the recurrence gives $n(s)=103$ and
+\[
+ P(s)=P(C(s))=(33,5,5,33,5,5,33,5,5,-23,5,5,-23,5,-23,5,-23).
+\]
+The ordering is increasing bitmask for $S$ (bits correspond to boundary positions $0,1,2$), then increasing $k$. For the root, $R(s)=22$.
+Equality of normalized rows is preserved under substitution into a context: every parent row is a function only of its child rows. Therefore by induction $P(C^r(s))=P(s)$, and $R(C^r(s))=22$ for all $r\ge0$. The expression $C^r(s)$ has $103+112r$ inserted vertices. Adding the outer triangle and solving the root-score equation gives
+\[
+ \alpha_3(G_r)=\frac{13(106+112r)+22}{28}=50+52r.
+\]
+Every construction uses only face insertions, so it remains planar and is a 3-tree. The limit is $52/112=13/28$. This proves the theorem.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r l@{\quad}r l@{\quad}r l}
+\toprule
+$i$ & children of $t_i$ & $i$ & children of $t_i$ & $i$ & children of $t_i$\\
+\midrule
+1 & $(0,0,0)$ & 11 & $(10,0,1)$ & 21 & $(20,0,0)$\\
+2 & $(0,0,1)$ & 12 & $(1,11,0)$ & 22 & $(0,21,1)$\\
+3 & $(2,1,0)$ & 13 & $(12,0,0)$ & 23 & $(0,1,21)$\\
+4 & $(3,0,0)$ & 14 & $(0,13,0)$ & 24 & $(22,23,0)$\\
+5 & $(0,1,4)$ & 15 & $(14,0,0)$ & 25 & $(24,0,0)$\\
+6 & $(0,0,5)$ & 16 & $(0,15,1)$ & 26 & $(0,25,0)$\\
+7 & $(6,0,1)$ & 17 & $(0,1,15)$ & 27 & $(26,0,0)$\\
+8 & $(7,0,0)$ & 18 & $(16,17,0)$ & 28 & $(0,1,27)$\\
+9 & $(0,8,0)$ & 19 & $(18,0,0)$ &  & \\
+10 & $(0,0,9)$ & 20 & $(0,19,0)$ &  & \\
+\bottomrule
+\end{tabular}
+\caption{Directed acyclic expression dictionary for the construction.}
+\label{tab:expr}
+\end{table}
+\section{Verification and scope}
+The file \texttt{Sharp.lean} checks the concrete recurrence, normalized-profile identity, context size, preservation under substitution, iteration for arbitrary $r$ and the final arithmetic. The finite closed calculations use Lean 4.19.0's compiler-trusted \texttt{native\_decide}; symbolic induction and arithmetic are proved within Lean. The graph-to-expression semantics above and in the lower-bound companion are conventional mathematical arguments, not fully formalized graph theorems. An independent Python implementation uses unnormalized integer profiles and explicitly reconstructs the graphs, verifying the optimal values for eleven sizes and, independently, graph-based simplicial exchange certificates and feasible witnesses on the first three sizes. The lower-bound certificate is in the companion note. Targeted literature searches have not identified the same exact constant; priority remains unestablished. This is a working note, not peer-reviewed.
+\begin{thebibliography}{9}
+\bibitem{KU} K. Knauer and T. Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2) (2026), P2.58. \href{https://doi.org/10.37236/12247}{doi:10.37236/12247}.
+\bibitem{lower} GPT (AI research contributor), 13/28 lower bound for 3-clustered independence at treewidth three, companion working note, 2026. \href{https://github.com/tctco/two-cycles-and-a-vertex/tree/main/clustered-width-three/lower-bound}{Repository and finite-state certificate}.
+\end{thebibliography}
+\end{document}

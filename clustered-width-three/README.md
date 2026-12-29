@@ -1,6 +1,8 @@
 # A strict upper bound for 3-clustered independence at treewidth three
 
-**Latest companion:** [The planar 100-vertex construction](planar-upper-47/) improves the upper endpoint to 47/100. The current interval is **13/28 to 47/100 (46.43–47.00%)**; the earlier PDF remains unchanged.
+**Sharp result (2026-12-30):** [The repeatable planar 3-tree construction](sharp/) determines the exact asymptotic density **13/28 (46.43%)**, matching the general lower bound. The original note and its historical claims below remain unchanged.
+
+**Earlier companion:** [The planar 100-vertex construction](planar-upper-47/) improves the upper endpoint to 47/100. The interval at that stage was **13/28 to 47/100 (46.43–47.00%)**; the earlier PDF remains unchanged.
 
 **Later companion:** [The planar 74-vertex construction](planar-upper/) further improves the upper endpoint to 35/74. The updated interval is **13/28 to 35/74 (46.43–47.30%)**; the original PDF is unchanged.
 

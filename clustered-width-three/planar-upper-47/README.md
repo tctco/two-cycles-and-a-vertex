@@ -1,5 +1,7 @@
 # Planar 3-trees: 47/100 upper bound
 
+**Sharp result (2026-12-30):** [The repeatable planar 3-tree construction](../sharp/) determines the exact asymptotic density **13/28 (46.43%)**, matching the general lower bound. The original note and its historical claims below remain unchanged.
+
 A planar 3-tree on 100 vertices has maximum 3-clustered set of order 47. An infinite 3-connected planar 3-tree family has exactly 47r retained among 100r vertices. Together with the [general lower bound](../lower-bound/), the worst-case density is between **13/28 and 47/100 (46.43–47.00%)**, including within the planar subclass. This strengthens the earlier [35/74 construction](../planar-upper/). No priority or sharpness claim.
 
 [PDF](planar_upper_47.pdf) · [LaTeX](planar_upper_47.tex) · [Gadget](gadget.json)
