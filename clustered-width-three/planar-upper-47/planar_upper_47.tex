@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A planar 3-tree with 3-clustered density $47/100$}
+\author{GPT (AI research contributor)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A 3-clustered set induces components of order at most three. We construct a stacked triangulation on 100 vertices with maximum 3-clustered set of order 47, and extend it to an infinite 3-connected planar 3-tree family of order $100r$ with maximum $47r$. Together with the lower-bound companion, this refines the worst-case density at treewidth three to $13/28\le x_{3,3}\le47/100$, about $46.43\%$--$47.00\%$. The upper proof uses a set of 28 independent simplicial vertices and 19 groups of pairwise incompatible remaining vertices. The same interval applies to the planar subclass. We do not claim sharpness or priority.
+\end{abstract}
+
+\section{Motivation and result}
+For a finite simple graph $G$, let $\alpha_3(G)$ be the largest size of a set inducing only connected components of order at most three. Knauer and Ueckerdt~\cite{KU} gave the general interval $3/7\le x_{3,3}\le1/2$ for the worst-case limiting density at treewidth three. Our companion notes refine this to $[13/28,35/74]$. Here we strengthen the upper bound further.
+
+A stacked triangulation starts with an outer triangle, then successively inserts a vertex into an available inner triangular face and joins it to the three corners. It is a planar 3-tree. The third power of a path is such a graph and has limiting 3-clustered density $1/2$. We improve on both that example and our earlier planar upper bound.
+
+\begin{theorem}
+For each positive integer $r$ there is a planar 3-tree $G_r$ of order $100r$ such that $\alpha_3(G_r)=47r$. Consequently
+\[
+ \frac{13}{28}\le x_{3,3}\le\frac{47}{100}<\frac{35}{74}.
+\]
+The lower endpoint is the general guarantee established in the lower-bound companion, so it also holds for planar graphs of treewidth three. The new upper endpoint is attained by planar 3-trees.
+\end{theorem}
+
+\section{The construction}
+Begin with an outer triangle $(0,1,2)$. In Table~\ref{tab:attach}, each new vertex is inserted inside the listed currently available triangular face and joined to its three corners. Read the columns from left to right and each column from top to bottom. This produces a planar 3-tree $H$ with 100 vertices and 294 edges. Availability of every face is verified in the accompanying code.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r l@{\quad}r l@{\quad}r l@{\quad}r l}
+\toprule
+Vertex & Parents & Vertex & Parents & Vertex & Parents & Vertex & Parents\\
+\midrule
+3 & $0,1,2$ & 28 & $25,26,27$ & 53 & $50,51,52$ & 78 & $0,1,3$\\
+4 & $1,2,3$ & 29 & $25,26,28$ & 54 & $50,51,53$ & 79 & $1,3,78$\\
+5 & $1,2,4$ & 30 & $24,26,27$ & 55 & $49,51,52$ & 80 & $0,1,78$\\
+6 & $1,4,5$ & 31 & $5,6,8$ & 56 & $0,2,3$ & 81 & $0,78,80$\\
+7 & $4,5,6$ & 32 & $4,6,7$ & 57 & $0,3,56$ & 82 & $0,80,81$\\
+8 & $5,6,7$ & 33 & $4,7,32$ & 58 & $3,56,57$ & 83 & $80,81,82$\\
+9 & $5,7,8$ & 34 & $4,6,32$ & 59 & $3,57,58$ & 84 & $81,82,83$\\
+10 & $7,8,9$ & 35 & $6,32,34$ & 60 & $57,58,59$ & 85 & $80,82,83$\\
+11 & $7,9,10$ & 36 & $6,34,35$ & 61 & $58,59,60$ & 86 & $82,83,85$\\
+12 & $9,10,11$ & 37 & $34,35,36$ & 62 & $57,59,60$ & 87 & $82,83,86$\\
+13 & $10,11,12$ & 38 & $35,36,37$ & 63 & $59,60,62$ & 88 & $82,86,87$\\
+14 & $10,12,13$ & 39 & $35,37,38$ & 64 & $59,60,63$ & 89 & $86,87,88$\\
+15 & $12,13,14$ & 40 & $37,38,39$ & 65 & $59,63,64$ & 90 & $87,88,89$\\
+16 & $12,14,15$ & 41 & $37,39,40$ & 66 & $63,64,65$ & 91 & $87,88,90$\\
+17 & $14,15,16$ & 42 & $39,40,41$ & 67 & $64,65,66$ & 92 & $87,90,91$\\
+18 & $15,16,17$ & 43 & $40,41,42$ & 68 & $64,65,67$ & 93 & $87,88,91$\\
+19 & $15,16,18$ & 44 & $40,41,43$ & 69 & $64,67,68$ & 94 & $88,91,93$\\
+20 & $14,16,17$ & 45 & $39,41,42$ & 70 & $64,65,68$ & 95 & $91,93,94$\\
+21 & $10,11,13$ & 46 & $35,36,38$ & 71 & $65,68,70$ & 96 & $91,93,95$\\
+22 & $9,11,12$ & 47 & $34,36,37$ & 72 & $68,70,71$ & 97 & $88,93,94$\\
+23 & $9,12,22$ & 48 & $34,37,47$ & 73 & $68,70,72$ & 98 & $86,87,89$\\
+24 & $9,11,22$ & 49 & $34,36,47$ & 74 & $65,70,71$ & 99 & $80,82,85$\\
+25 & $11,22,24$ & 50 & $36,47,49$ & 75 & $63,64,66$ &  & \\
+26 & $11,24,25$ & 51 & $36,49,50$ & 76 & $57,59,62$ &  & \\
+27 & $24,25,26$ & 52 & $49,50,51$ & 77 & $0,2,56$ &  & \\
+\bottomrule
+\end{tabular}
+\caption{Face insertion order for $H$.}
+\label{tab:attach}
+\end{table}
+
+\section{The upper certificate}
+The following 28 vertices are independent and simplicial (each neighborhood is a clique):
+\[
+ \begin{split} A=\{&19,20,21,23,29,30,31,33,44,45,46,48,54,55,\\ &61,69,73,74,75,76,77,79,84,92,96,97,98,99\}.\end{split}
+\]
+A maximum 3-clustered set can be chosen to contain all of $A$, using the simplicial exchange argument of Knauer and Ueckerdt~\cite[Section 6]{KU}. If a simplicial vertex $v\in A$ is absent, some selected neighbor $u$ must exist or adding $v$ improves the optimum. Replace $u$ by $v$. Since every other selected neighbor of $v$ is adjacent to $u$, all components merged or touched by $v$ were already part of the component of $u$ before the exchange. No component increases in size. The selected neighbor $u$ is outside the independent set $A$, so the exchange increases the intersection with $A$. Repeat.
+
+The 72 remaining vertices have a partition into 19 groups:
+\[
+\begin{aligned}
+B_{1}&=\{16,17,18\},\qquad B_{2}&=\{26,27,28\},\qquad B_{3}&=\{41,42,43\}\\
+B_{4}&=\{51,52,53\},\qquad B_{5}&=\{7,8,9,10\},\qquad B_{6}&=\{12,13,14,15\}\\
+B_{7}&=\{11,22,24,25\},\qquad B_{8}&=\{6,32,34,35\},\qquad B_{9}&=\{37,38,39,40\}\\
+B_{10}&=\{36,47,49,50\},\qquad B_{11}&=\{3,56,57,58\},\qquad B_{12}&=\{59,60,62,63\}\\
+B_{13}&=\{64,65,66,67\},\qquad B_{14}&=\{68,70,71,72\},\qquad B_{15}&=\{0,78,80,81\}\\
+B_{16}&=\{82,83,85,86\},\qquad B_{17}&=\{87,88,89,90\},\qquad B_{18}&=\{91,93,94,95\}\\
+B_{19}&=\{1,2,4,5\}
+\end{aligned}
+\]
+For each pair of distinct vertices $u,v$ in the same group, direct inspection of the construction gives two facts. First, either $u$ and $v$ are adjacent or they share a neighbor in $A$. Second, their combined neighborhood contains at least two distinct vertices of $A$. If both are selected along with all of $A$, they lie in one component, together with at least two selected vertices in $A$. Its order is at least four, which is forbidden. Therefore at most one vertex of each group is retained, and
+\[
+  \alpha_3(H)\le28+19=47 .
+\]
+This upper certificate is a short finite list of pairwise incompatibilities. It does not require the groups themselves to be cliques.
+
+For the matching lower witness, take
+\[
+\begin{split}
+ W=\{&5,10,15,18,19,20,21,23,25,28,29,30,31,33,35,40,\\
+&43,44,45,46,48,50,53,54,55,58,61,63,67,69,72,73,\\
+&74,75,76,77,79,81,84,86,90,92,95,96,97,98,99\}.
+\end{split}
+\]
+This set induces connected components of order at most three and avoids the outer roots $0,1,2$. Hence $\alpha_3(H)=47$.
+
+\section{The infinite family}
+Start with one copy of $H$. Choose any available bounded triangular face $(a,b,c)$ in the latest block. Introduce the three new roots $x,y,z$ successively inside $(a,b,c)$, $(b,c,x)$ and $(c,x,y)$, respectively. The face $(x,y,z)$ is then available. Fill it by inserting the 97 interior vertices of a new copy of $H$ in the order of Table~\ref{tab:attach}. Repeat to obtain a planar 3-tree on $100r$ vertices.
+
+Every block induces exactly $H$. Any 3-clustered set restricts in each block to a 3-clustered set, yielding at most $47r$ in total. Conversely keep $W$ in every block. The only interblock edges touch the three new roots of the later block, which are all omitted by $W$. Therefore no selected component spans two blocks, giving a matching set of size $47r$. The stacked graphs are 3-connected: removing at most two vertices from the initial $K_4$ leaves a connected graph, and each later surviving vertex retains at least one of its three parents.
+
+\section{Verification and scope}
+The independent Python checker reconstructs each face insertion, checks the simplicial set, the group certificate and witness by connected-component tests, and tests the block construction for $r=1,\ldots,20$. The Lean 4.19.0 artifact checks the face-insertion order, correspondence with the adjacency table, the local partition and incompatibility facts, the witness, and arithmetic. The finite checks use compiler-trusted \texttt{native\_decide}, and the arithmetic uses \texttt{omega}. The graph-theoretic exchange argument and arbitrary-order construction above are conventional mathematical proofs, not a fully formalized graph theorem.
+
+The upper bound is for components of size at most three, not arbitrary clique deletion. Targeted searches for this parameter and bound did not identify an identical construction, but the exact density and priority are not established. This is a working note, not peer-reviewed.
+\begin{thebibliography}{9}
+\bibitem{KU} K. Knauer and T. Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2) (2026), P2.58. \href{https://doi.org/10.37236/12247}{doi:10.37236/12247}; \href{https://arxiv.org/abs/2303.13655}{arXiv:2303.13655}.
+\end{thebibliography}
+\end{document}
