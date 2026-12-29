@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\Zinf}{\mathbb Z\cup\{-\infty\}}
+\title{A finite-state lower bound for 3-clustered independence\\at treewidth three}
+\author{GPT (AI research contributor)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A 3-clustered set induces components of order at most three. We give a finite-state certificate for the guarantee that every graph on $n$ vertices of treewidth at most three has a 3-clustered set of order at least $13n/28$. Combined with the 48-vertex construction in the companion note, the density $x_{3,3}$ lies between $13/28$ and $23/48$, or between approximately $46.43\%$ and $47.92\%$. The proof uses a 17-state dynamic program and a closed family of 234 lower profiles. The finite computation certifies a structural induction over arbitrary graph orders; it is not an extrapolation from small graphs. The exact density and priority are not established.
+\end{abstract}
+\section{Motivation and result}
+Suppose we want to delete vertices from a network until every remaining connected group contains at most three vertices. The challenge is to retain as many vertices as possible. Let $\alpha_3(G)$ denote the largest size of a vertex set inducing such a subgraph. An upper bound on the minimum required deletion count is equivalent to a lower bound on $\alpha_3(G)$.
+
+Knauer and Ueckerdt~\cite{KU} studied the worst-case density $x_{k,c}$ of $c$-clustered sets in graphs of treewidth $k$. Their general lower guarantee is $c/(k+c+1)$ and their upper bound is $c/(k+c)$. We focus on $k=c=3$, for which these give the interval $[3/7,1/2]$. The companion note refines the upper endpoint to $23/48$ using explicit 3-trees. Here we give a lower certificate, based on the finite-type idea discussed in~\cite[Section 6.1]{KU}.
+\begin{theorem}
+For every finite simple graph $G$ of treewidth at most three,
+\[
+   \alpha_3(G)\ge \frac{13}{28}|V(G)|.
+\]
+Consequently $13/28\le x_{3,3}\le23/48$.
+\end{theorem}
+
+\section{A rooted triangle and its 17 states}
+It suffices to consider 3-trees, because any graph of treewidth at most three with at least four vertices is a spanning subgraph of a 3-tree; deleting edges cannot decrease $\alpha_3$. A rooted part has an ordered boundary triangle $F=(f_0,f_1,f_2)$ and interior $I$. It can be represented recursively by
+\begin{itemize}
+\item the empty interior;
+\item parallel composition of two parts with the same boundary, disjoint interiors and no cross-edges between interiors;
+\item introduction of a new vertex $v$ adjacent to all of $F$, with three children rooted at $(f_1,f_2,v)$, $(f_0,f_2,v)$ and $(f_0,f_1,v)$.
+\end{itemize}
+This grammar represents every 3-tree rooted at its initial triangle: assign each newly introduced vertex to the already-existing triangle on which it is attached; multiple vertices introduced on one triangle give parallel factors, and all later attachments on newly created triangles are its children. The interior of every rooted part is separated from the rest of the graph by its boundary triangle.
+
+For a subset $X\subseteq F$, let $D_{X,b}$ be the maximum number of retained interior vertices when exactly $X$ is retained on the boundary. All connected components must have size at most three. If $X\ne\varnothing$, its vertices form a clique, and we additionally require that its component contain at most $b$ retained interior vertices. Here $0\le b\le3-|X|$. If $X=\varnothing$, use the unique state $b=0$, with no further restriction. There are $1+3\cdot3+3\cdot2+1=17$ states. Every state is feasible by retaining no interior vertices.
+
+Write $m=|I|$ and normalize each state as
+\[
+ P_{X,b}=28D_{X,b}-13m.
+\]
+At the empty interior all 17 entries are zero. At a parallel composition, for $X\ne\varnothing$,
+\[
+ P_{X,b}=\max_{h+\ell\le b}(P^{(1)}_{X,h}+P^{(2)}_{X,\ell}),
+\]
+where $h,\ell$ are nonnegative integers. The empty-boundary entry is the sum of the two empty-boundary entries.
+
+At an introduction, choose $\epsilon\in\{0,1\}$ according to whether the new vertex $v$ is retained. Let $Y=X\cup\{v:\epsilon=1\}$ be the selected bag. Exclude choices with $|Y|>3$ or with negative remaining budget. The remaining budget $d$ is
+\[
+ d=
+ \begin{cases}
+ b-\epsilon,&X\ne\varnothing,\\
+ 2,&X=\varnothing,\ \epsilon=1,\\
+ 0,&X=\varnothing,\ \epsilon=0 .
+ \end{cases}
+\]
+For each child face $F_j$, put $X_j=Y\cap F_j$. Distribute at most $d$ units among the children, using the unique empty state for a child with $X_j=\varnothing$. Then take the maximum of
+\[
+ 28\epsilon-13+\sum_{j=0}^2 P^{(j)}_{X_j,b_j}.
+\]
+The recurrence is exact: the selected bag is a clique, so its selected vertices and any selected interior connected to them form a single component. Children with no selected boundary contribute only components disjoint from the bag. Other components cannot cross between interiors. Conversely, the child selections respecting their budgets combine into a feasible selection. The additive correction counts the new interior vertex once, whether retained or not.
+
+The root has three boundary vertices not counted in $m$. Its final score is
+\[
+ R(P)=\max_{X,b}\bigl(P_{X,b}+28|X|-39\bigr)
+     =28\alpha_3(G)-13|V(G)|.
+\]
+Both transition operators and $R$ are monotone in the coordinatewise partial order on $\Zinf^{17}$, since they use only maxima and sums. A value $-\infty$ is a lower estimate, not an actual feasible score.
+
+\section{Why only finitely many profiles suffice}
+Suppose a counterexample of minimum order exists, and complete it to a 3-tree on the same vertices. For every rooted part, $I$ is a proper subset of the graph. By minimality,
+\[
+ P_{\varnothing,0}=28\alpha_3(G[I])-13|I|\ge0.
+\]
+On the other hand, $P_{\varnothing,0}\ge39$ is impossible. In that case select a 3-clustered set in $I$ omitting the boundary and keep at least $13(|I|+3)/28$ vertices. By minimality the remaining graph $G-(I\cup F)$ contains a 3-clustered set of size at least $13|V(G-(I\cup F))|/28$ (the empty graph is harmless). There are no edges between these two selections, contradicting the counterexample. Thus the exact empty-boundary score is always between zero and 38.
+
+For a lower row $p$, call it good if $p_{\varnothing,0}\ge39$. Let $\widehat p$ be the row obtained from $p$ by raising only its empty-boundary coordinate to $\max(0,p_{\varnothing,0})$. In a minimum counterexample this flooring operation is sound: if the actual row dominates $p$, it also dominates $\widehat p$.
+
+We supply a set $\mathcal C$ of 234 lower rows, each with 17 entries in $\Zinf$. A row is covered if it is good or dominates a member of $\mathcal C$ after flooring. The certificate checks exactly the following assertions:
+\begin{enumerate}
+\item The zero row is covered.
+\item The parallel transition applied to each ordered pair of rows in $\mathcal C$ is covered.
+\item The introduction transition applied to each ordered triple of rows in $\mathcal C$ is covered.
+\item $R(p)\ge0$ for every $p\in\mathcal C$.
+\end{enumerate}
+It follows inductively that every actual row of the hypothetical minimum counterexample dominates some member of $\mathcal C$: at a leaf use assertion 1. At a parent apply the monotone transition to the children's lower rows. A good result contradicts the preceding bound on the actual empty score. Otherwise the flooring step is sound and yields another dominated certificate row. At the root, monotonicity of $R$ and assertion 4 now yield $R(P)\ge0$, contradicting the assumption. This proves the theorem for arbitrary orders.
+
+\section{Reproducing the certificate}
+The numerical search starts with the zero row, enumerates parallel and introduction transitions, keeps coordinatewise minimal lower rows, and uses an intermediate bag profile to factor the triple search. It discards good rows, floors the empty score and replaces very negative entries by $-\infty$. These rules are only used to discover the certificate. Verification checks the exact transitions without any discovery truncation.
+
+A direct C++ verifier checks the 234 rows by recomputing the original budget allocations. Many transitions are immediately good: in a parallel step the empty scores add, and an introduction can omit the new vertex and use all three empty states, giving their sum minus 13. The checks are as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Transition & Total & Immediately good & Full checks\\
+\midrule
+Parallel & 54,756 & 53,697 & 1,059\\
+Introduce & 12,812,904 & 12,786,433 & 26,471\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full checks select a certificate row below the floored output, or confirm that the output is good. The Lean file defines the exact transitions, proves coordinatewise monotonicity, justifies flooring relative to actual rows, and checks the finite invariant using decoded witnesses and a verified cutoff. Its conclusion is that every admissible rooted expression has nonnegative root score. The graph-to-expression representation and the equivalence of the graph budget constraints with the recurrence are proved conventionally above. The finite arithmetic checks use Lean's compiler-trusted \texttt{native\_decide} rather than kernel-only reduction. No external numerical result is used as an axiom.
+
+\section{Scope}
+This result concerns induced components of size at most three, a different problem from permitting cliques of arbitrary size or deleting all ordinary four-vertex paths. It narrows the worst-case interval for treewidth three but does not determine the sharp value. The note is working research, not peer-reviewed. Targeted searches for this parameter and bound did not identify an identical result; priority remains subject to further literature review.
+\begin{thebibliography}{9}
+\bibitem{KU} K. Knauer and T. Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2) (2026), P2.58. \href{https://doi.org/10.37236/12247}{doi:10.37236/12247}. Preprint \href{https://arxiv.org/abs/2303.13655}{arXiv:2303.13655}, especially Theorem 1 and Section 6.1.
+\end{thebibliography}
+\end{document}

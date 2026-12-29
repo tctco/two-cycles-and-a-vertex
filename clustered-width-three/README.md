@@ -4,6 +4,8 @@
 
 **3/7 ≤ x₃,₃ ≤ 23/48 < 1/2.**
 
+**Companion update:** [The finite-state lower-bound note](lower-bound/) improves the lower guarantee to 13/28 for every graph of treewidth at most three. The new interval is **13/28 ≤ x₃,₃ ≤ 23/48 (46.43–47.92%)**. Its abstract recurrence and finite certificate are Lean-checked with compiler-trusted finite computation, and graph semantics are conventional. The original upper-bound PDF remains unchanged.
+
 The construction uses a 22-vertex gadget attached along a triangle. Its unrestricted optimum is 11, while omitting the neighbors of any one external root lowers the optimum to 10. Two copies attached to different triangular faces of a four-vertex clique give exactly 23. Repeat the blocks along the third power of a path to obtain a family of arbitrarily large 3-trees.
 
 - [Mathematical note (PDF)](clustered_width_three.pdf)

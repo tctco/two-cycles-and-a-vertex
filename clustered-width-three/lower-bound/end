@@ -1,0 +1,151 @@
+
+def cert (i : Fin 234) : Row := fun s => certArray[i.val]![s.val]!
+def parallel (a b : Row) : Row := evalRow parTerms (inputs a b zero)
+def introduce (a b c : Row) : Row := evalRow introTerms (inputs a b c)
+def good (r : Row) : Prop := sle (some 39) (r 0)
+instance (r : Row) : Decidable (good r) := by unfold good; infer_instance
+def nonnegative (r : Row) : Prop := sle (some 0) (r 0)
+def floorEmpty (r : Row) : Row := fun i => if i = 0 then smax (some 0) (r i) else r i
+def cached (r : Row) : Row := let a := Array.ofFn r; fun i => a[i.val]!
+theorem cached_eq (r : Row) : cached r = r := by
+  funext i
+  have h : i.val < (Array.ofFn r).size := by simp
+  simp [cached, getElem!_pos, h, Array.getElem_ofFn]
+def Covered (r : Row) : Prop := good r ∨ (let b := cached (floorEmpty r); (List.finRange 234).any (fun i => decide (rowLe (cert i) b)) = true)
+instance (r : Row) : Decidable (Covered r) := by unfold Covered; infer_instance
+def weights : Array Int := #[-39,-11,-11,-11,-11,-11,-11,17,17,-11,-11,-11,17,17,17,17,45]
+def rootScore (r : Row) : Score := (List.finRange 17).foldl (fun x i => smax x (sadd (some (weights[i.val]!)) (r i))) none
+def rootOK (r : Row) : Prop := sle (some 0) (rootScore r)
+instance (r : Row) : Decidable (rootOK r) := by unfold rootOK; infer_instance
+theorem floor_le {a b : Row} (hle : rowLe a b) (h : nonnegative b) : rowLe (floorEmpty a) b := by
+  intro i
+  simp only [floorEmpty]
+  split
+  · rename_i hi
+    subst i
+    have hm := smax_mono h (hle 0)
+    cases e : b 0 with
+    | none => simp [nonnegative,e,sle] at h
+    | some x => simpa [e,smax] using hm
+  · exact hle i
+theorem sound {a b : Row} (h : rowLe a b) (h0 : nonnegative b) (hn : ¬good b) (hc : Covered a) : ∃ i : Fin 234, rowLe (cert i) b := by
+  cases hc with
+  | inl g => exact False.elim (hn (sle_trans g (h 0)))
+  | inr e =>
+    obtain ⟨i,_,hi⟩ := List.any_eq_true.mp e
+    have hm : rowLe (cert i) (cached (floorEmpty a)) := of_decide_eq_true hi
+    rw [cached_eq] at hm
+    exact ⟨i,fun s => sle_trans (hm s) (floor_le h h0 s)⟩
+theorem fold_mono {a b : Row} (h : rowLe a b) (l : List (Fin 17)) (x y : Score) (hxy : sle x y) :
+    sle (l.foldl (fun x i => smax x (sadd (some (weights[i.val]!)) (a i))) x)
+        (l.foldl (fun y i => smax y (sadd (some (weights[i.val]!)) (b i))) y) := by
+  induction l generalizing x y with
+  | nil => exact hxy
+  | cons i l ih =>
+    simp only [List.foldl_cons]
+    apply ih
+    apply smax_mono hxy
+    exact sadd_mono (by simp [sle]) (h i)
+theorem root_mono {a b : Row} (h : rowLe a b) : sle (rootScore a) (rootScore b) :=
+  fold_mono h _ _ _ (by simp [sle])
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+theorem base_checked : Covered zero := by native_decide
+theorem roots_checked : ∀ i : Fin 234, rootOK (cert i) := by native_decide
+def easyTerm : Term := (-13, [(0,0),(1,0),(2,0)])
+def easy (a b c : Row) : Prop := sle (some 39) (evalTerm (inputs a b c) easyTerm)
+instance (a b c : Row) : Decidable (easy a b c) := by unfold easy; infer_instance
+theorem left_le (a b : Score) : sle a (smax a b) := by cases a <;> cases b <;> simp [sle,smax] <;> omega
+theorem easy_sound {a b c : Row} (h : easy a b c) : Covered (introduce a b c) := by
+  apply Or.inl
+  unfold good introduce evalRow
+  change sle (some 39) (smax (evalTerm (inputs a b c) easyTerm) _)
+  exact sle_trans h (left_le _ _)
+
+def indices := List.finRange 234
+theorem mem_prefix (i : Fin 234) (n : Nat) (h : i.val < n) :
+    i ∈ indices.take n := by
+  apply List.mem_take_iff_getElem.mpr
+  have hm : i.val < min n indices.length := by simp [indices]; omega
+  exact ⟨i.val, hm, by simp [indices]⟩
+theorem mem_indices (i : Fin 234) : i ∈ indices := by
+  exact List.mem_of_mem_take (mem_prefix i 234 i.isLt)
+def p0 (i : Fin 234) : Nat := ((cert i 0).getD 0).toNat
+theorem p0_ok : ∀ i : Fin 234, cert i 0 = some (Int.ofNat (p0 i)) := by native_decide
+def cutTable : Array Nat := #[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 5, 5, 5, 11, 17, 20, 23, 26, 32, 38, 56, 62, 63, 63, 78, 88, 103, 116, 137, 158, 164, 188, 200, 234, 234, 234, 234, 234, 234, 234, 234, 234, 234, 234, 234, 234, 234]
+def cutoff (t : Nat) : Nat := cutTable[t]!
+theorem cutoff_check : ∀ (t : Fin 53) (k : Fin 234), cutoff t.val ≤ k.val → t.val ≤ p0 k := by native_decide
+theorem cutoff_valid (t : Nat) (ht : t < 53) (k : Fin 234) (hk : cutoff t ≤ k.val) : t ≤ p0 k :=
+  cutoff_check ⟨t,ht⟩ k hk
+def parThresh (i : Fin 234) : Nat := 39 - p0 i
+def introThresh (i j : Fin 234) : Nat := 52 - (p0 i + p0 j)
+theorem par_easy (i j : Fin 234) (h : 39 ≤ p0 i + p0 j) : Covered (parallel (cert i) (cert j)) := by
+  apply Or.inl
+  unfold good parallel evalRow
+  change sle (some 39) (smax (evalTerm (inputs (cert i) (cert j) zero) (0,[(0,0),(1,0)])) none)
+  simp [evalTerm,evalList,inputs,sadd,smax,sle,p0_ok]
+  omega
+theorem intro_easy (i j k : Fin 234) (h : 52 ≤ p0 i + p0 j + p0 k) : Covered (introduce (cert i) (cert j) (cert k)) := by
+  apply easy_sound
+  simp [easy,easyTerm,evalTerm,evalList,inputs,sadd,sle,p0_ok]
+  omega
+def parCheck (i : Fin 234) : Bool :=
+  (indices.take (cutoff (parThresh i))).all (fun j => decide (Covered (parallel (cert i) (cert j))))
+theorem par_check_all : indices.all parCheck = true := by native_decide
+theorem parallel_checked (i j : Fin 234) : Covered (parallel (cert i) (cert j)) := by
+  by_cases h : j.val < cutoff (parThresh i)
+  · have hh := List.all_eq_true.mp par_check_all i (mem_indices i)
+    exact of_decide_eq_true (List.all_eq_true.mp hh j (mem_prefix j _ h))
+  · apply par_easy
+    have hh := cutoff_valid (parThresh i) (by unfold parThresh; omega) j (by omega)
+    unfold parThresh at hh
+    omega
+def introCheck (i : Fin 234) : Bool :=
+  (indices.take (cutoff (52 - p0 i))).all (fun j =>
+    (indices.take (cutoff (introThresh i j))).all (fun k => decide (Covered (introduce (cert i) (cert j) (cert k)))))
+theorem intro_check_all : indices.all introCheck = true := by native_decide
+theorem introduce_checked (i j k : Fin 234) : Covered (introduce (cert i) (cert j) (cert k)) := by
+  by_cases hj : j.val < cutoff (52 - p0 i)
+  · by_cases hk : k.val < cutoff (introThresh i j)
+    · have h1 := List.all_eq_true.mp intro_check_all i (mem_indices i)
+      have h2 := List.all_eq_true.mp h1 j (mem_prefix j _ hj)
+      exact of_decide_eq_true (List.all_eq_true.mp h2 k (mem_prefix k _ hk))
+    · apply intro_easy
+      have hh := cutoff_valid (introThresh i j) (by unfold introThresh; omega) k (by omega)
+      unfold introThresh at hh
+      omega
+  · apply intro_easy
+    have hh := cutoff_valid (52 - p0 i) (by omega) j (by omega)
+    omega
+
+inductive Expr where
+  | empty
+  | par (a b : Expr)
+  | intro (a b c : Expr)
+def eval : Expr → Row
+  | .empty => zero
+  | .par a b => parallel (eval a) (eval b)
+  | .intro a b c => introduce (eval a) (eval b) (eval c)
+def admissible : Expr → Prop
+  | .empty => nonnegative zero ∧ ¬ good zero
+  | .par a b => (nonnegative (eval (.par a b)) ∧ ¬ good (eval (.par a b))) ∧ admissible a ∧ admissible b
+  | .intro a b c => (nonnegative (eval (.intro a b c)) ∧ ¬ good (eval (.intro a b c))) ∧ admissible a ∧ admissible b ∧ admissible c
+theorem dominates (e : Expr) (h : admissible e) : ∃ i : Fin 234, rowLe (cert i) (eval e) := by
+  induction e with
+  | empty => exact sound (rowLe_refl zero) h.1 h.2 base_checked
+  | par a b ha hb =>
+    obtain ⟨⟨h0,hn⟩,h1,h2⟩ := h
+    obtain ⟨i,hi⟩ := ha h1
+    obtain ⟨j,hj⟩ := hb h2
+    exact sound (evalRow_mono (inputs_mono hi hj (rowLe_refl zero)) parTerms) h0 hn (parallel_checked i j)
+  | intro a b c ha hb hc =>
+    obtain ⟨⟨h0,hn⟩,h1,h2,h3⟩ := h
+    obtain ⟨i,hi⟩ := ha h1
+    obtain ⟨j,hj⟩ := hb h2
+    obtain ⟨k,hk⟩ := hc h3
+    exact sound (evalRow_mono (inputs_mono hi hj hk) introTerms) h0 hn (introduce_checked i j k)
+theorem admissible_root_nonnegative (e : Expr) (h : admissible e) : rootOK (eval e) := by
+  obtain ⟨i,hi⟩ := dominates e h
+  exact sle_trans (roots_checked i) (root_mono hi)
+#print axioms admissible_root_nonnegative
+end ClusterLower

@@ -1,0 +1,60 @@
+import Std
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+namespace ClusterLower
+abbrev Score := Option Int
+abbrev Row := Fin 17 → Score
+abbrev Inputs := Fin 3 → Row
+abbrev Term := Int × List (Fin 3 × Fin 17)
+def sle : Score → Score → Prop
+  | none, _ => True
+  | some _, none => False
+  | some x, some y => x ≤ y
+instance (a b : Score) : Decidable (sle a b) := by cases a <;> cases b <;> simp [sle] <;> infer_instance
+def sadd : Score → Score → Score
+  | some x, some y => some (x+y)
+  | _, _ => none
+def smax : Score → Score → Score
+  | none, b => b
+  | a, none => a
+  | some a, some b => some (max a b)
+theorem sle_trans {a b c : Score} (h : sle a b) (h' : sle b c) : sle a c := by
+  cases a <;> cases b <;> cases c <;> simp_all [sle] <;> omega
+theorem sadd_mono {a b c d : Score} (h : sle a c) (h' : sle b d) : sle (sadd a b) (sadd c d) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all [sle,sadd] <;> omega
+theorem smax_mono {a b c d : Score} (h : sle a c) (h' : sle b d) : sle (smax a b) (smax c d) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all [sle,smax] <;> omega
+def rowLe (a b : Row) : Prop := ∀ s, sle (a s) (b s)
+instance (a b : Row) : Decidable (rowLe a b) := by unfold rowLe; infer_instance
+def inputsLe (a b : Inputs) : Prop := ∀ i, rowLe (a i) (b i)
+def evalList (r : Inputs) : List (Fin 3 × Fin 17) → Score
+  | [] => some 0
+  | (i,j)::xs => sadd (r i j) (evalList r xs)
+def evalTerm (r : Inputs) (t : Term) : Score := sadd (some t.1) (evalList r t.2)
+def evalTerms (r : Inputs) : List Term → Score
+  | [] => none
+  | t::ts => smax (evalTerm r t) (evalTerms r ts)
+theorem evalList_mono {a b : Inputs} (h : inputsLe a b) (l : List (Fin 3 × Fin 17)) : sle (evalList a l) (evalList b l) := by
+  induction l with
+  | nil => simp [evalList,sle]
+  | cons p l ih => obtain ⟨i,j⟩ := p; exact sadd_mono (h i j) ih
+theorem evalTerm_mono {a b : Inputs} (h : inputsLe a b) (t : Term) : sle (evalTerm a t) (evalTerm b t) := by
+  apply sadd_mono
+  · simp [sle]
+  · exact evalList_mono h t.2
+theorem evalTerms_mono {a b : Inputs} (h : inputsLe a b) (l : List Term) : sle (evalTerms a l) (evalTerms b l) := by
+  induction l with
+  | nil => simp [evalTerms,sle]
+  | cons t ts ih => exact smax_mono (evalTerm_mono h t) ih
+def evalRow (ts : Array (List Term)) (r : Inputs) : Row := fun i => evalTerms r (ts[i.val]!)
+theorem evalRow_mono {a b : Inputs} (h : inputsLe a b) (ts : Array (List Term)) : rowLe (evalRow ts a) (evalRow ts b) := by
+  intro i; exact evalTerms_mono h (ts[i.val]!)
+def zero : Row := fun _ => some 0
+def inputs (a b c : Row) : Inputs := fun i => if i = 0 then a else if i = 1 then b else c
+theorem inputs_mono {a b c a' b' c' : Row} (ha : rowLe a a') (hb : rowLe b b') (hc : rowLe c c') : inputsLe (inputs a b c) (inputs a' b' c') := by
+  intro i; simp only [inputs]; split <;> rename_i hh
+  · exact ha
+  · split
+    · exact hb
+    · exact hc
+def rowLe_refl (a : Row) : rowLe a a := by intro i; cases a i <;> simp [sle]
