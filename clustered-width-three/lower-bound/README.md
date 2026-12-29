@@ -1,5 +1,7 @@
 # Lower bound companion: 13/28 for 3-clustered independence
 
+**Later companion:** [The planar 74-vertex construction](../planar-upper/) further improves the upper endpoint to 35/74. The updated interval is **13/28 to 35/74 (46.43–47.30%)**; the original PDF is unchanged.
+
 **Result.** Every graph on n vertices with treewidth at most three has a 3-clustered set (each induced connected component has at most three vertices) of order at least 13n/28. Together with the [48-vertex upper-bound construction](../), this narrows the worst-case density to **46.43–47.92%**. The benchmark general interval was 3/7–1/2 (Knauer–Ueckerdt, EJC 2026, [DOI](https://doi.org/10.37236/12247)). This is working research, not peer-reviewed; the exact density and priority are not established.
 
 [Read the paper](lower_bound.pdf) · [LaTeX](lower_bound.tex)

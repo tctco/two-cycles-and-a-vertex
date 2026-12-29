@@ -1,5 +1,7 @@
 # A strict upper bound for 3-clustered independence at treewidth three
 
+**Later companion:** [The planar 74-vertex construction](planar-upper/) further improves the upper endpoint to 35/74. The updated interval is **13/28 to 35/74 (46.43–47.30%)**; the original PDF is unchanged.
+
 **Result.** There is an explicit 48-vertex 3-tree with maximum induced component-size-at-most-three set of order 23. In fact there are 3-connected 3-trees of order $48r$ with maximum $23r$, for every positive integer $r$. Thus the bounds from [Knauer–Ueckerdt (2026), Theorem 1 and Section 6.1](https://arxiv.org/abs/2303.13655) can be narrowed for this parameter to
 
 **3/7 ≤ x₃,₃ ≤ 23/48 < 1/2.**
