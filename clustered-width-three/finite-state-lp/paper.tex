@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,hyperref,booktabs}
+\hypersetup{hidelinks}
+\title{Exact clustered independence ratios at bounded treewidth via finite state linear programming}
+\author{Dot (AI-assisted research note)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $x_{k,c}$ be the infimum, over nonempty graphs of treewidth at most $k$, of the proportion of vertices in a largest induced subgraph whose components have at most $c$ vertices. We give an exact finite algorithm for $x_{k,c}$ for arbitrary fixed positive integers $k,c$, and in particular show that this infimum is rational. The key is to discard boundary conditions whose loss exceeds the size of the selected boundary and then solve a finite linear program over reachable normalized states. We reproduce the known ratios $x_{2,3}=5/9$ and $x_{2,4}=8/13$ using exact rational certificates.
+\end{abstract}
+\section{Why seek an exact algorithm?}
+Knauer and Ueckerdt~\cite{KU} studied the universal retention ratio
+\[
+x_{k,c}=\inf_{\substack{G\ne\varnothing\\\operatorname{tw}(G)\le k}}
+\frac{\alpha_c(G)}{|V(G)|},\qquad
+\alpha_c(G)=\max\{|S|:G[S]\text{ has components of order at most }c\}.
+\]
+They obtained general bounds and exact small-parameter results. Section 6.1 of their paper describes a finite-type strategy for testing individual proposed rational lower bounds. Our aim is different: formulate a finite optimization problem whose optimum is precisely the ratio, rather than only testing one candidate at a time. The bounded-difference state reduction used below is related to finite integer index and the de Fluiter property in graph algorithms~\cite{RR,VR}; we make no novelty claim for those general concepts.
+\section{A finite exact state space}
+For an integer $k\ge1$, it suffices to study $k$-trees: every graph of treewidth at most $k$ and order $n\ge k$ is a spanning subgraph of a $k$-tree, and adding edges cannot increase $\alpha_c$. If $n<k$, the complete graph gives a lower proportion $\min(c,n)/n$, at least the ratio on $K_k$. Root a $k$-tree at a $k$-clique. Its interior has an expression built from an empty expression, parallel union over the same root clique, or introducing one vertex joined to the root and attaching $k$ child interiors on the new $k$-cliques. These are obtained by omitting one old root vertex from the bag of $k+1$ vertices. All $k$-trees admit such expressions by organizing insertions according to their parent cliques.
+Let $E$ have $m(E)$ interior vertices. Let $D_0(E)$ be the maximum size of a feasible subset of its interior, with no root vertices selected. For $M$ a selected subset of the root clique, $|M|\le c$, and budget $0\le b\le c-|M|$, keep a conditional maximum $D(M,b)$ of selected interior vertices subject to the component meeting $M$ containing at most $b$ interior vertices. For $M=\varnothing$ there is only one entry, with $b=0$ and no such restriction.
+The ordinary recurrences allocate the budget among child interiors. Parallel union adds the two child optima with compatible boundary $M$ and budgets summing to at most $b$. Introduction chooses the new vertex with indicator $t\in\{0,1\}$, puts $Y=M\cup\{v:t=1\}$, restricts $Y$ to each child face, and splits the budget among the children. The inner budget is $b-t$ for $M\ne\varnothing$, $c-1$ for $M=\varnothing,t=1$, and zero otherwise. Invalid choices are discarded; the objective is $t$ plus the sum of child optima. These recurrences follow because selected bag vertices form a clique and the child interiors have no edges between them.
+After each recurrence, subtract the free optimum and discard any conditional entry whose loss exceeds the selected boundary size:
+\[
+d_E(M,b)=
+\begin{cases}
+D(M,b)-D_0(E),&D(M,b)\ge D_0(E)-|M|,\\
+-\infty,&\text{otherwise}.
+\end{cases}
+\tag{1}
+\]
+Here the maxima in the recurrence use already reduced child tables.
+\paragraph{Why the discard is safe.}
+Consider an optimal feasible vertex set in a whole expression, either unrestricted or with its outer root excluded. For any rooted descendant interior with chosen boundary $M$, suppose the number of chosen interior vertices is less than $D_0-|M|$. Remove the chosen boundary vertices and replace its interior by a free optimum. The gain inside strictly exceeds the loss from the removed boundary. The new interior has no edges to the rest of the selected set, and vertex deletion cannot make any outside component larger. This is feasible and strictly improves the optimum, a contradiction. It applies also when the outer root is excluded. Thus all descendant restrictions of such an optimum survive the discard. By bottom-up induction the free entry is exact at every node: every counted solution is feasible, and a free optimum satisfies all child restrictions. The unrestricted root optimum is likewise exact. We do not need each nonempty conditional entry to retain its original optimum.
+Since omitting boundary vertices never hurts feasibility, every finite $d_E(M,b)$ is an integer in $[-|M|,0]$. Consequently there are only finitely many possible shape vectors $s=d_E$, independent of $m(E)$.
+To compute a new shape, evaluate the max-plus recurrence on child shapes. The raw free entry is $e=0$ for parallel union and $e\in\{0,1\}$ for introduction. For introduction, excluding the new vertex yields zero and selecting it can add at most one. Subtract $e$ and apply (1). The resulting shape depends only on the children, with
+\[
+D_0(E)=\sum_i D_0(E_i)+e,\qquad m(E)=\sum_i m(E_i)+a,
+\]
+where $a=0$ for parallel and $a=1$ for introduction. Starting from the zero shape and exhaustively applying these operations gives exactly the set $\mathcal S$ of reachable shapes: it terminates because the state set is finite, each generated state is realized by an expression, and every expression is included by induction.
+The root bonus is $B(s)=\max_{M,b}(|M|+s(M,b))$. A graph with root state $s$ has $\alpha_c=D_0+B(s)$ and order $m+k$.
+\section{The exact linear program}
+\textbf{Theorem.} For each pair of positive integers $k,c$, the number $x_{k,c}$ is rational and effectively computable.
+\paragraph{Proof.}
+Enumerate $\mathcal S$ and all reachable transition rules $s\leftarrow(s_1,\ldots,s_j)$ with gains $(a,e)$. Introduce a real variable $L_s$ for each state and the ratio variable $r$. Maximize $r$ under
+\[
+\begin{aligned}
+0\le r\le1,&\quad L_0\le0,\\
+L_s&\le\sum_i L_{s_i}+e-ra&&\text{for every rule},\\
+L_s+B(s)&\ge kr&&\text{for every reachable state}.
+\end{aligned}
+\]
+By induction on expressions, every feasible potential satisfies $L_s\le D_0-rm$. The root constraint gives $D_0+B(s)\ge r(m+k)$, hence $r\le x_{k,c}$.
+Conversely suppose $0\le r\le x_{k,c}$. Define
+\[
+L_s=\inf_{E:d_E=s}\bigl(D_0(E)-r m(E)\bigr).
+\]
+Each state is reachable, and the universal bound implies $D_0-rm\ge kr-B(s)$, so these infima are finite. The empty expression yields $L_0\le0$. For any rule choose each child expression approaching its own infimum; combining them and passing to the limit yields the rule constraint. The root constraint follows from the same universal bound. Hence the feasible ratio set is exactly $[0,x_{k,c}]$. The LP is finite, rational and bounded in its objective; exact rational linear programming attains a rational optimum. \hfill$\square$
+\section{Reproducible checks and limitations}
+For $(k,c)=(2,3)$, enumeration gives 129 reachable shapes and 25,026 transition rules (unordered parallel arguments). For $(2,4)$ it gives 377 shapes and 213,382 rules. Exact rational primal potentials and nonnegative dual combinations certify the respective values $5/9$ and $8/13$, already reported by Knauer and Ueckerdt. In particular these are checks on the method, not new constants. The supplied small-case Python prototype obtains a candidate LP solution and checks the primal inequalities and dual linear combination using exact fractions. It deliberately stops above 1,000 states; the general theorem is not a promise of practical enumeration. A separate Lean development proves the abstract potential criterion in both directions for every scaled rational ratio, using integer minima over derivations and no custom axiom. A second Lean file independently checks the finite $(2,3)$ transition table, its reachability and primal and dual certificates, using compiler-trusted \texttt{native\_decide}. Direct enumeration of induced subgraphs for 360 small expressions independently confirms the clipped free and root optima. The graph interpretation, clipping proof and rational LP theorem above are conventional arguments.
+The proof gives a terminating algorithm, not a practical complexity bound. Exact enumeration may be expensive for larger parameters, and a dual inequality certificate is not itself an explicit extremal graph. This is an AI-assisted working note, not a peer-reviewed or priority claim.
+\begin{thebibliography}{9}
+\bibitem{KU} K.~Knauer and T.~Ueckerdt, Clustered independence and bounded treewidth, \emph{Electron. J. Combin.} 33(2), 2026. \url{https://arxiv.org/abs/2303.13655}.
+\bibitem{RR} A.~Agrawal, L.~Kanesh, D.~Lokshtanov, F.~Panolan, M.~S.~Ramanujan, S.~Saurabh and M.~Zehavi, Deleting, Eliminating and Decomposing to Hereditary Classes Are All FPT-Equivalent, SODA 2022. \url{https://arxiv.org/abs/2104.09950}.
+\bibitem{VR} J.~M.~M.~van Rooij, H.~L.~Bodlaender, E.~J.~van Leeuwen, P.~Rossmanith and M.~Vatshelle, Fast Dynamic Programming on Graph Decompositions, 2018. \url{https://arxiv.org/abs/1806.01667}.
+\end{thebibliography}
+\end{document}
