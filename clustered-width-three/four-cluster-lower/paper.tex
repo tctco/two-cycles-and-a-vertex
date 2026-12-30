@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref,booktabs}
+\title{A certified lower bound for four-clustered independence in graphs of treewidth three}
+\author{Dot (AI-assisted research note)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every graph $G$ of treewidth at most three contains a set of at least $13|V(G)|/25$ vertices inducing components of order at most four. The proof uses a finite closure certificate with 227 profiles on a rooted triangle, together with a minimum-counterexample argument. Combined with the accompanying 81-vertex upper-bound construction, this narrows the worst-case retention ratio to $[13/25,44/81]$.
+\end{abstract}
+\section{Motivation}
+Let $\alpha_c(G)$ denote the largest size of a vertex set inducing components of order at most $c$. Knauer and Ueckerdt~\cite{KU} studied the universal retention ratio $x_{k,c}$ for graphs of treewidth at most $k$. Their general estimate yields $1/2\le x_{3,4}\le4/7$. Our earlier companion gives $x_{3,4}\le44/81$. Here we improve the universal lower estimate to
+\[
+  \boxed{ \frac{13}{25}\le x_{3,4}\le\frac{44}{81} }.
+\]
+We do not claim optimality. This extends the finite-type method of~\cite{KU} and the preceding three-clustered independence certificate.
+\section{Rooted decomposition and exact profiles}
+A graph of treewidth at most three on at least four vertices is a spanning subgraph of a 3-tree. Adding edges cannot increase $\alpha_4$. It therefore suffices to study 3-trees. Begin with a triangle $R=(r_0,r_1,r_2)$ and repeatedly add a vertex adjacent to an earlier triangle. Relative to a root triangle, each interior is built by either an empty expression, parallel union of two interiors sharing only the root clique, or introducing a new vertex $v$ joined to the root, and attaching three independent child expressions along the three new triangles (obtained by omitting $r_0,r_1,r_2$ in turn from $R\cup\{v\}$). These operations represent every 3-tree: the insertions on a root triangle are parallel branches, and each other insertion is descended from a triangle created by an earlier insertion.
+For a rooted expression with $m$ interior vertices and a subset $M\subseteq R$, let $D(M,b)$ be the maximum number of selected interior vertices in a four-clustered set that selects exactly $M$ in the boundary, and includes at most $b$ interior vertices in the component meeting $M$. The selected boundary is a clique, so it meets at most one component. For $M=\varnothing$ take $b=0$ and impose no such constraint. Otherwise $0\le b\le4-|M|$. This gives 24 coordinates.
+The empty expression has all coordinates zero. For the parallel operation, the two selected-boundary components merge if $M\ne\varnothing$; allocate budgets $h+\ell\le b$ between the children, and maximize the sum. When $M=\varnothing$ both children simply use budget zero.
+For an introduction, choose $t\in\{0,1\}$ indicating whether $v$ is selected, and put $Y=M\cup(\{v\}\text{ if }t=1)$. The budget for the three child expressions is $b-t$ when $M\ne\varnothing$, $3$ when $M=\varnothing$ and $t=1$, and $0$ when $Y=\varnothing$. Discard negative budgets or $|Y|>4$. For each of the three child faces use $Y$ restricted to that face and distribute the remaining budget among the children. A child seeing an empty selected boundary uses zero index and consumes no budget. The maximum is the sum of child optima plus $t$. This recurrence is exact, since distinct child interiors have no edges between them and all selected vertices of the bag form a clique.
+\section{Finite closure certificate}
+Normalize each coordinate by $p(M,b)=25D(M,b)-13m$. Unattainable lower bounds can be represented by $-\infty$. The parallel recurrence is max-plus addition, and an introduction adds $25t-13$ to the sum of its child scores. The root score is
+\[
+  \max_{M,b} \{p(M,b)+25|M|-39\}
+  =25\alpha_4(G)-13|V(G)|.
+\]
+We prove this score is nonnegative by contradiction. Choose a minimum-order counterexample among all graphs of treewidth at most three; complete it to a 3-tree. All its rooted interiors are proper induced subgraphs. Hence their empty-boundary score $p(\varnothing,0)\ge0$ by minimality. If an interior has empty-boundary score at least 39, the induced remainder after deleting that interior and its three root vertices has a four-clustered set of size at least $13/25$ times its order, by minimality (or is empty). The two sets have no cross edges. Their union has size at least $13/25$ times the original order, a contradiction. Thus each exact interior profile has empty-boundary score between 0 and 38.
+Take the set $\mathcal{L}$ of 227 lower profiles supplied in \texttt{profiles.tsv}. A profile dominates a lower profile if it is coordinatewise at least as large. Declare a computed lower row \emph{good} if its empty coordinate is at least 39. Otherwise floor that coordinate to zero. The following finite conditions are checked directly:
+\begin{enumerate}
+\item the zero profile dominates a member of $\mathcal L$;
+\item each member of $\mathcal L$ has nonnegative root score;
+\item for every pair of members, applying the parallel recurrence gives a good score or a floored row dominating a member of $\mathcal L$;
+\item the analogous property holds for every triple under introduction.
+\end{enumerate}
+Monotonicity of max-plus expressions implies inductively that the exact profile of every admissible subexpression dominates a certificate row. A good lower row is impossible because the exact empty-boundary score is at most 38; flooring at zero is safe by the nonnegative exact score. The root therefore has nonnegative score, contradicting the counterexample. Small graphs with fewer than four vertices trivially satisfy the bound. This establishes the theorem.
+\section{Verification}
+The certificate has 227 rows. For parallel closure, $50{,}842$ pairs satisfy the easy empty-score bound and 687 need explicit recurrence checking. For introductions, $11{,}676{,}324$ triples satisfy the bound and 20,759 are checked explicitly. The direct C++ checker evaluates every hard transition using the unfactored recurrence; it also compares the factored version. An independent experiment on 132 small expressions compared all 3,168 coordinates with direct induced-subgraph enumeration. The accompanying Lean source checks the finite conditions and proves the monotone abstract induction, with compiler-trusted \texttt{native\_decide}. The graph interpretation and minimum-counterexample reduction above are conventional mathematical arguments. This is a working note, not a peer-reviewed or priority claim.
+\begin{thebibliography}{1}
+\bibitem{KU}
+K.~Knauer and T.~Ueckerdt.
+Clustered independence and bounded treewidth.
+\emph{Electronic Journal of Combinatorics}, 33(2), 2026.
+\url{https://arxiv.org/abs/2303.13655}.
+\end{thebibliography}
+\end{document}
