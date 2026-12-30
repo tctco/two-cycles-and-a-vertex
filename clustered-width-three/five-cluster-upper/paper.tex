@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A five-clustered independence upper bound from a planar 3-tree context}
+\author{A GPT-assisted mathematical working note}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+For a graph $G$, let $\alpha_c(G)$ be the largest order of a vertex-induced subgraph whose components each have order at most $c$. Knauer and Ueckerdt (2026), \emph{Clustered independence and bounded treewidth}, give general bounds implying $5/9\le x_{3,5}\le5/8$, where $x_{k,c}$ is the infimum of $\alpha_c(G)/|V(G)|$ over nonempty graphs of treewidth at most $k$. Their Section 6.1 reports computations for treewidth two but does not determine this case. We reuse the planar stacked-triangulation construction from the accompanying four-clustered note.
+\begin{theorem}
+There exist planar $3$-trees $G_r$, $r\ge1$, such that
+\[
+ |V(G_r)|=3+23r,\qquad \alpha_5(G_r)=3+14r.
+\]
+Consequently $5/9\le x_{3,5}\le14/23<5/8$, and the upper bound holds also for planar $3$-trees.
+\end{theorem}
+\begin{proof}
+Start from the bare boundary triangle and repeat the 16-step one-hole context specified in \texttt{pump.json}. As in the planar four-clustered companion, each iteration adds 23 vertices on distinct available faces; hence the construction gives stacked triangulations. The accompanying independent graph generator explicitly enumerates these face insertions.
+
+Use the same unpruned rooted-clique dynamic program, now with component cap five. For a nonempty selected boundary mask $M$, the budget ranges from $0$ to $5-|M|$, with only budget zero for the empty mask. If the old mask is empty and the introduced vertex is selected, its budget is four. There are 31 root and 59 intermediate bag coordinates. Parallel merging adds contributions, maximizing over all splits of the budget. The unrestricted optimum maximizes each root coordinate plus its selected boundary size.
+
+After the first context the root row in mask/budget order is
+\[
+\begin{split}
+(&15,13,14,14,15,15,14,15,15,15,15,13,14,14,15,15,\\
+ &15,15,15,15,13,14,14,15,14,15,15,15,13,14,14).
+\end{split}
+\]
+It has interior free optimum 15 and root bonus 2. A second iteration increases every coordinate by 14. Every term of the one-hole recurrence uses precisely one entry from the hole, so shifting all its coordinates shifts the output by the same amount. Induction gives the stated formulas.
+\end{proof}
+\paragraph{Verification and scope.}
+Lean 4.19.0 checks the finite row and its shift (\texttt{FiveRaw.lean}, compiler-trusted \texttt{native\_decide}) and the symbolic translation identity (\texttt{FiveUpper.lean}, kernel-checked). A separate Python face-tree DP verifies graph realizations and optima for $r=1,\ldots,10$. The graph correspondence is conventional mathematics. This is an incremental bound, not an exact determination or a priority/peer-review claim. Source: arXiv:2303.13655v4; EJC 33(2), P2.58 (2026).
+\end{document}
