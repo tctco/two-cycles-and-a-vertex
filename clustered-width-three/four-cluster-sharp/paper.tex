@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\aF}{\alpha_4}
+\title{The four-clustered independence density of graphs of treewidth three}
+\author{A GPT-assisted mathematical working note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A four-clustered set induces components on at most four vertices. We prove that every graph of treewidth at most three has a four-clustered set containing at least $12/23$ of its vertices, and construct an infinite family of $3$-trees whose optimal fractions converge to $12/23$. The lower bound uses a finite monotone dynamic-programming certificate with 229 boundary lower profiles and 1,400 intermediate bag lower profiles. The upper bound follows from an explicit repeatable construction. This is a working note; priority has not been established.
+\end{abstract}
+
+\section{Question and result}
+For a graph $G$, let $\aF(G)$ denote the largest size of a vertex set inducing components of order at most four. The density
+\[
+x_{3,4}=\inf_{G\ne\varnothing,\ \tw(G)\le3}\frac{\aF(G)}{|V(G)|}
+\]
+measures how much of a bounded-treewidth graph may always be retained while excluding large connected components. Knauer and Ueckerdt~\cite{ku} gave general bounds implying $1/2\le x_{3,4}\le4/7$. We determine the value exactly.
+
+\begin{theorem}
+$x_{3,4}=12/23$. In particular, every graph $G$ of treewidth at most three satisfies $\aF(G)\ge12|V(G)|/23$. There exist $3$-trees $G_r$, $r\ge0$, such that
+\[
+ |V(G_r)|=37+23r,\qquad \aF(G_r)=21+12r.
+\]
+\end{theorem}
+The equality is an infimum; the displayed family approaches it as $r$ tends to infinity.
+
+\section{Boundary profiles and recurrences}
+It suffices to consider $3$-trees, since completing a graph of treewidth at most three to a $3$-tree on the same vertices cannot increase its clustered independence number. Graphs of fewer than three vertices satisfy the bound directly. A rooted $3$-tree has a boundary triangle. Its interior is a parallel union of rooted branches. A branch introduces a vertex on the triangle and attaches three rooted structures to the resulting faces that contain the new vertex. The new vertex and old triangle form a four-clique. For a branch calculation we first combine the subtrees on two of these faces, retaining the four-clique as boundary, then combine the third and forget the new vertex from the boundary.
+
+For a rooted structure with clique boundary $C$, use the state $(M,b)$ where $M\subseteq C$ is its selected boundary and $0\le b\le4-|M|$ bounds the number of selected interior vertices in the component touching $M$. For $M=\varnothing$ there is only $b=0$. Let $D(M,b)$ be the maximum selected interior count, with other components of order at most four. The unavailable value is $-\infty$. The root triangle has 24 states, and the four-clique has 44.
+
+Parallel composition on a fixed boundary adds contributions with a split budget:
+\[
+  (A\oplus B)(M,b)=
+  \max_{i+j\le b}\{A(M,i)+B(M,j)\}.
+\]
+This is exact because a nonempty selected boundary is a clique, and distinct interiors have no crossing edges. Projection from a three-face to its four-clique uses the mask restricted to the face, with empty-mask budget zero. When forgetting the new vertex $v$ after all three faces have been combined, consider its selection bit $t\in\{0,1\}$. For a nonempty old mask $M$, use the bag mask obtained by adding $v$ if $t=1$, and bag budget $b-t$; omit negative budgets. For an empty old mask, the bag budget is $3$ if $t=1$ and zero otherwise. Add $t$ and maximize over allowed choices. The unrestricted root optimum is $\max_{M,b}(|M|+D(M,b))$. A boundary with no interior vertices has every entry zero.
+
+\section{Exhaustive lower certificate}
+Write $m$ for the number of interior vertices and define the absolute score row
+\[
+ A(M,b)=23D(M,b)-12m .
+\]
+Here $-\infty$ remains $-\infty$. The same recurrences act on these scores, except that forgetting the introduced vertex adds $23t-12$ rather than $t$. All operations are coordinatewise monotone. In an intermediate four-clique bag, $m$ counts only interior vertices, excluding the new boundary vertex.
+
+We give finite collections $R$ of 229 root lower rows and $B$ of 1,400 intermediate bag lower rows. Their defining properties are:
+\begin{enumerate}
+\item Some row of $R$ is coordinatewise at most the zero row.
+\item For each ordered pair of rows in $R$, its parallel combination dominates some row in $R$.
+\item For each ordered pair of rows in $R$, the combination projected onto the first two faces of a four-clique dominates some row in $B$.
+\item For each ordered pair from $B\times R$, the combination with the third projected face, followed by forgetting the introduced vertex, dominates some row in $R$.
+\item Every $L\in R$ satisfies $\max_{M,b}(L(M,b)+23|M|)\ge36$.
+\end{enumerate}
+Here face order is fixed by the order of the old triangle vertices. The ordered root grammar allows arbitrary rooted $3$-trees, assigning each of the three children the order inherited from the four-clique.
+
+By induction on the rooted expression, its exact absolute score row dominates a row in $R$; the temporary pair state similarly dominates a row in $B$. The induction uses only monotonicity and the first four properties, regardless of how the lower rows were found. The last property yields $23\aF(G)-12m\ge36$, or $23\aF(G)\ge12(m+3)$.
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Transition & Number checked\\\midrule
+Root parallel & 52,441\\
+Projected pair & 52,441\\
+Pair with third face and introduction & 320,600\\\midrule
+Total & 425,482\\\bottomrule
+\end{tabular}
+\end{center}
+Each transition has an explicit index of a dominated row. A finite checker tests every coordinate of that row against a permitted recurrence term; it skips the coordinate only for $-\infty$. The Lean certificate checks the initial and root conditions and all 425,482 transitions, independently of the search and of the integer potentials used to discover the rows. Scores in the certificate are encoded by positive integers equal to score plus 64; zero encodes $-\infty$. This avoids confusing an unavailable entry with any finite score. The packed data are generated from the accompanying plain-text rows and witness indices. A separate C++ implementation computes exact maxima and verifies the row witnesses. The graph-to-expression correspondence and monotonic induction are conventional mathematical arguments, not claimed to be fully formalized in Lean.
+
+\section{Matching upper construction}
+The file \texttt{pump.json} specifies a finite seed expression and a context with one hole: each step records its composition type, its fixed companion expression, and the permutations of ordered boundary vertices. The seed has 34 interior vertices and the following unpruned, normalized row in increasing mask and budget order:
+\[
+(0,-2,-1,-1,0,-2,-1,-1,0,-2,-1,-1,
+ -1,-1,0,0,-2,-1,-1,-2,-1,-1,-2,-1).
+\]
+Its free optimum is 19 and its root bonus is 2. Thus $|V(G_0)|=37$ and $\aF(G_0)=21$. The context is a sequence of 16 operations, with fixed side expressions, adding 23 interior vertices. Exact unpruned dynamic programming gives a row increased by 12 in \emph{every} coordinate after one application. The equality is independently checked by the Python and Lean upper evaluators, with the seed row calculated rather than assumed.
+
+Every rule of the unpruned dynamic program is a maximum of sums, and in a one-hole context each term uses exactly one coordinate from the hole. Consequently adding the same number to all input coordinates adds that number to all output coordinates. The Lean symbolic checker proves this identity for the specified context. Induction therefore gives the same normalized row after any number of repetitions, with free optimum $19+12r$, root bonus 2, and interior order $34+23r$. Each completed expression is a $3$-tree because all introduced vertices are attached on a triangle, with disjoint subtree interiors. This proves $\aF(G_r)=21+12r$ and the matching limit $12/23$.
+
+\paragraph{Reproducibility and scope.}
+The certificate and verification scripts accompany this note. They depend on the displayed unpruned recurrences and finite monotone closure, not on unchecked floating-point LP output. We make no priority or peer-review claim, and the result does not assert the same sharp density for the planar subclass.
+
+\begin{thebibliography}{1}
+\bibitem{ku} K.~Knauer and T.~Ueckerdt.
+Clustered independence and bounded treewidth.
+\emph{Electron. J. Combin.} 33(2), P2.58 (2026).
+\href{https://doi.org/10.37236/12247}{doi:10.37236/12247}.
+\end{thebibliography}
+\end{document}
