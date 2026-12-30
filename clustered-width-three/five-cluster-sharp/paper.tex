@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tw}{\operatorname{tw}}
+\title{The exact five-clustered independence density of graphs of treewidth three}
+\author{A GPT-assisted mathematical working note}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the worst-case proportion of vertices that can be retained in graphs of treewidth at most three while requiring every induced connected component to have at most five vertices. The exact infimum is $4/7$. A finite monotone dynamic-programming certificate supplies the lower bound, and an explicit repeatable $3$-tree construction matches it asymptotically. This note is not peer reviewed; priority has not been established.
+\end{abstract}
+
+For a graph $G$, write $\alpha_c(G)$ for the maximum order of a vertex-induced subgraph whose components have order at most $c$. Let $x_{k,c}$ be the infimum of $\alpha_c(G)/|V(G)|$ over nonempty graphs of treewidth at most $k$. Knauer and Ueckerdt~\cite{ku} gave general bounds implying $5/9\le x_{3,5}\le5/8$ and described a finite-state approach in Section 6.1 for treewidth two. Our earlier five-clustered note improved the upper bound to $14/23$. Here we close the gap.
+
+\begin{theorem}
+Every nonempty graph $G$ of treewidth at most three and order $n$ satisfies
+\[
+  \alpha_5(G)\ge \left\lceil\frac{4n+3}{7}\right\rceil .
+\]
+There are $3$-trees $G_r$, $r\ge0$, with
+\[
+ |V(G_r)|=27+7r,\qquad \alpha_5(G_r)=17+4r.
+\]
+Consequently $x_{3,5}=4/7$. The additive constant $3$ is best possible.
+\end{theorem}
+
+\section{The monotone lower certificate}
+For $n\ge3$ complete $G$ to a $3$-tree on the same vertices. Adding edges cannot increase $\alpha_5$. Root the $3$-tree at a triangle. Each rooted structure consists of parallel branches with disjoint interiors, and each branch introduces a vertex and attaches structures to the three new faces of the resulting four-clique.
+
+For a boundary clique, let $D(M,b)$ be the optimum number of selected interior vertices when exactly the mask $M$ of the boundary is selected and at most $b$ interior vertices belong to its component. For $M\ne\varnothing$ use $0\le b\le5-|M|$; for the empty mask only $b=0$. Unavailable entries have value $-\infty$. The triangle has 31 states and the four-clique 59. Parallel composition maximizes sums over budgets with sum at most $b$. Projection from a face restricts the mask, replacing the budget by zero for the empty mask. Forgetting the introduced vertex considers its selection bit $t$, adds $t$, and uses budget $b-t$ for a nonempty old mask; for an empty old mask the budget is four if $t=1$, zero otherwise. Terms with negative budgets are omitted.
+
+In the absolute score row $A=7D-4m$, where $m$ counts interior vertices, the same monotone recurrences apply except that introduction adds $7t-4$. We provide two finite sets: $R$ of 281 lower root rows and $B$ of 2,228 lower intermediate bag rows. The certificate checks:
+\begin{enumerate}
+\item A row in $R$ is coordinatewise at most the zero row.
+\item Parallel composition of each ordered pair in $R$ dominates a row in $R$.
+\item The first two face projections of each ordered pair in $R$, combined, dominate a row in $B$.
+\item Combining each ordered pair in $B\times R$ with the third projection and introducing the vertex dominates a row in $R$.
+\item Each $L\in R$ satisfies $\max_{M,b}(L(M,b)+7|M|)\ge15$.
+\end{enumerate}
+Induction on the rooted expression shows that its exact absolute score row dominates a row in $R$. At the root, the unrestricted optimum is $\max_{M,b}(D(M,b)+|M|)$. Thus $7\alpha_5(G)-4(n-3)\ge15$, equivalently $7\alpha_5(G)\ge4n+3$. The cases $n=1,2$ follow directly. Equality in the additive inequality occurs at $n=1$, so the constant cannot be increased.
+
+\begin{center}
+\begin{tabular}{lr}\toprule
+Checked transitions & Count\\\midrule
+Parallel root pairs &78,961\\
+Projected face pairs &78,961\\
+Pair with third face and introduction &626,068\\\midrule
+Total &783,990\\\bottomrule
+\end{tabular}
+\end{center}
+Each transition records an index of a dominated row. The checker verifies every finite target coordinate against a legal recurrence term. The generation inputs are merely a way to find rows; neither pruning heuristics nor floating-point optimization is trusted by the checker.
+
+\section{A matching construction}
+The file \texttt{pump5.json} specifies the ordered seed and four-step context. The seed (node 19) has 24 interior vertices. Its exact, unpruned root row in increasing mask/budget order is
+\[
+\begin{gathered}
+(15,13,14,14,14,15,14,15,15,15,15,12,13,14,14,14,\\
+15,15,15,15,13,14,14,14,13,14,15,15,12,13,14).
+\end{gathered}
+\]
+Thus the seed has free optimum 15 and root bonus 2, giving order 27 and optimum 17. The context adds seven interior vertices using one hole and fixed side expressions. Re-evaluation gives every coordinate increased by four. Every term in a single-hole context contains exactly one entry from the hole, so adding a constant to all hole coordinates shifts every output by that constant. Induction proves the displayed family size and optimum and hence the limit $4/7$.
+
+\section{Verification and scope}
+The finite lower witness conditions are checked with Lean 4.19.0 using compiler-trusted \texttt{native\_decide}. The upper finite row and shift are checked similarly; the general symbolic shift is kernel-checked. An independent graph generator constructs actual $3$-trees by attaching vertices to cliques and uses a separate graph-based face DP to verify the seed and ten repetitions. The graph-to-profile correspondence and monotone structural induction are conventional mathematical arguments, not claimed fully formalized. No planar sharpness or priority claim is made.
+
+\begin{thebibliography}{1}
+\bibitem{ku} K. Knauer and T. Ueckerdt. Clustered independence and bounded treewidth. \emph{Electron. J. Combin.} 33(2), P2.58 (2026). arXiv:2303.13655v4.
+\end{thebibliography}
+\end{document}

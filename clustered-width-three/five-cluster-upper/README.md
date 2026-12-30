@@ -18,3 +18,5 @@ python verify_planar5.py
 ```
 
 The graph-to-profile correspondence and planarity argument are conventional mathematical proofs, not claimed fully formalized.
+
+**Update:** the [sharp unrestricted companion](../five-cluster-sharp/) determines the exact density (4/7). The planar upper bound in this note remains a separate statement.
