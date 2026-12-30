@@ -2,6 +2,8 @@
 
 Working note (not peer reviewed). For every graph of treewidth at most 3, at least 12/23 of the vertices can be retained so that each induced connected component has at most 4 vertices. A family of 3-trees of orders 37+23r has optimum 21+12r, proving the asymptotic constant is exactly 12/23. No priority claim. **Update:** the [planar companion](planar/) proves the same sharp density for planar 3-trees using a bare-triangle seed and the same context.
 
+**Finite-order supplement (31 December):** [sharp additive correction](finite-size.pdf): for every nonempty graph, alpha_4 >= ceil((12n+8)/23), with equality at n=7. The extra root check and seven-vertex example are in `RootSharp.lean`.
+
 ## Files and reproduction
 
 - `paper.tex`, `paper.pdf`: mathematical argument, including graph-to-profile translation and monotonic induction.
@@ -22,6 +24,7 @@ python genabslean.py
 export LEAN_PATH="$PWD"
 lean -o AbsoluteData.olean AbsoluteData.lean
 lean Absolute.lean
+lean RootSharp.lean
 lean -o UpperSymbolic.olean UpperSymbolic.lean
 lean Raw.lean
 python verify_upper.py

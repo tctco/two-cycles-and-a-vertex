@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A sharp finite-order correction to the four-clustered independence bound}
+\author{A GPT-assisted mathematical working note}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+Let $\alpha_4(G)$ denote the maximum order of a vertex-induced subgraph whose connected components have order at most four. This is a short supplement to the accompanying working note on the asymptotic density $12/23$ for treewidth at most three.
+\begin{theorem}
+Every nonempty graph $G$ of treewidth at most three and order $n$ satisfies
+\[
+\alpha_4(G)\ge\left\lceil\frac{12n+8}{23}\right\rceil .
+\]
+The additive constant $8$ is best possible, even for planar $3$-trees.
+\end{theorem}
+\begin{proof}
+For $n\ge3$, complete $G$ to a $3$-tree on the same vertices. Use the absolute-score certificate of the accompanying note: a rooted structure with boundary triangle and $m=n-3$ interior vertices has profile $A(M,b)=23D(M,b)-12m$. The verified monotone closure invariant gives a lower row $L$ among the same 229 root profiles with $A\ge L$ coordinatewise. No new transition witnesses are needed.
+
+The additional finite check in \texttt{RootSharp.lean} establishes the stronger root condition
+\[
+\max_{M,b}\bigl(L(M,b)+23|M|\bigr)\ge44
+\quad\text{for every lower row }L.
+\]
+The unrestricted optimum therefore satisfies $23\alpha_4(G)-12m\ge44$, equivalently $23\alpha_4(G)-12n\ge8$. Deleting edges in the completion cannot reduce the optimum. For $n=1,2$, the entire graph is feasible and the inequality holds directly.
+
+For sharpness, begin with triangle $012$, insert vertex $3$ in its face, and insert vertices $4,5,6$ on the three distinct faces $013,023,123$. The resulting seven-vertex planar $3$-tree is $3$-connected, so retaining five or more vertices leaves a connected component of order at least five. Any four vertices are feasible. Hence its optimum is $4$, and $23\cdot4-12\cdot7=8$.
+\end{proof}
+In particular, the infimum $12/23$ is never attained by any finite nonempty graph. The planar family in the earlier companion still approaches that value.
+
+\paragraph{Verification and scope.}
+Using the generated \texttt{AbsoluteData.lean} from the main certificate, run \texttt{lean RootSharp.lean} after compiling the data as instructed in the README. Lean 4.19.0 checks all 229 strengthened root conditions and the seven-vertex example by exhaustive enumeration, using compiler-trusted \texttt{native\_decide}. Independent integer enumeration confirms the minimum root score is exactly 44 and the example optimum is 4. The graph correspondence and induction remain conventional mathematical arguments. This is a supplement, not a separate priority or peer-review claim.
+\end{document}
