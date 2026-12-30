@@ -1,0 +1,40 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The same four-clustered independence density holds for stacked triangulations}
+\author{A GPT-assisted mathematical working note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The companion note establishes $x_{3,4}=12/23$ for graphs of treewidth at most three. We strengthen its upper construction: starting the same one-hole context from an empty boundary triangle gives an infinite family of planar $3$-trees, with order $3+23r$ and four-clustered independence number $4+12r$ for every $r\ge1$. Thus the constant remains sharp even for stacked triangulations.
+\end{abstract}
+\begin{theorem}
+Let $\mathcal{S}$ denote the class of planar $3$-trees, and let $\alpha_4(G)$ be the largest size of a vertex set inducing components of order at most four. Then
+\[
+\inf_{G\in\mathcal{S}}\frac{\alpha_4(G)}{|V(G)|}=\frac{12}{23}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound follows from the universal treewidth-three certificate in the \href{https://github.com/tctco/two-cycles-and-a-vertex/tree/main/clustered-width-three/four-cluster-sharp}{companion note}. For the upper bound we use its unpruned dynamic program on a rooted boundary triangle, with 24 coordinates indexed by the selected mask and permitted size of the incident interior component.
+
+Let $F$ be the 16-step one-hole context specified in the companion file \texttt{pump.json}. Unlike the original seed, use the empty boundary triangle $T$ (zero interior vertices and all-zero row). Each of the first fourteen steps introduces a vertex on the old triangle, attaching the hole to the third child face and the fixed pair of structures to the other faces. The fixed pair is either empty on both faces or has only one inserted vertex on the second face. Step fourteen (using zero-based indices) forms a pair with an empty first face and the hole on the second face. Step fifteen completes the branch with an empty third face. Its permutation $[0,1,3,2]$ preserves the first two omitted-face indices, so the pair is still placed on two distinct child faces. The remaining permutations of the three root vertices are relabellings. Thus $F$ maps a rooted stacked triangulation inside a triangular face to another such triangulation and adds 23 vertices. No parallel duplication of a face is used.
+
+The exact unpruned row of $F(T)$ has free entry 14, root bonus 2, and normalized entries
+\[
+(0,-2,-1,-1,0,-2,-1,-1,0,-2,-1,-1,
+ -1,-1,0,0,-2,-1,-1,-2,-1,-1,-2,-1).
+\]
+Applying $F$ once more adds 12 to every coordinate. These two equalities are checked by the Lean finite evaluator \texttt{PlanarRaw.lean}. By the symbolic shift identity for the same context in \texttt{UpperSymbolic.lean}, applying $F$ to a row shifted uniformly by any constant yields the corresponding output row shifted by that constant. Induction therefore gives the free entry $14+12(r-1)$ and root bonus 2 for $F^r(T)$, $r\ge1$.
+
+Consequently $G_r=F^r(T)$ is a planar $3$-tree with
+\[
+|V(G_r)|=3+23r,\qquad\alpha_4(G_r)=4+12r.
+\]
+Taking $r\to\infty$ establishes the upper bound. Combined with the universal lower bound, it proves equality.
+\end{proof}
+\paragraph{Verification.}
+The accompanying Python script independently constructs the insertion lists, requires each insertion to consume an available triangular face, and computes the exact optimum from the resulting face tree. It checks $r=1,\ldots,10$. The finite Lean checks use \texttt{native\_decide} (compiler-trusted); the shift lemma is proved symbolically. The graph-to-profile translation and planarity induction are conventional mathematics. This note is not peer reviewed; priority has not been established.
+\end{document}

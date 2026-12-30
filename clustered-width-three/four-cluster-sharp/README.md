@@ -1,6 +1,6 @@
 # Sharp four-clustered independence density for treewidth three
 
-Working note (not peer reviewed). For every graph of treewidth at most 3, at least 12/23 of the vertices can be retained so that each induced connected component has at most 4 vertices. A family of 3-trees of orders 37+23r has optimum 21+12r, proving the asymptotic constant is exactly 12/23. No priority claim, and no assertion about sharpness within the planar subclass.
+Working note (not peer reviewed). For every graph of treewidth at most 3, at least 12/23 of the vertices can be retained so that each induced connected component has at most 4 vertices. A family of 3-trees of orders 37+23r has optimum 21+12r, proving the asymptotic constant is exactly 12/23. No priority claim. **Update:** the [planar companion](planar/) proves the same sharp density for planar 3-trees using a bare-triangle seed and the same context.
 
 ## Files and reproduction
 
