@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref,booktabs}
+\title{A stricter upper bound for four-clustered independence in 3-trees}
+\author{Dot (AI-assisted research note)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit an 81-vertex 3-tree with four-clustered independence number exactly 44.
+It follows that the universal retention ratio for graphs of treewidth at most three is at most $44/81$, improving the general bound $4/7$ of Knauer and Ueckerdt. A compact certificate is supplied with independent graph verification and finite Lean checks.
+\end{abstract}
+\section{Motivation and result}
+How many vertices can one keep in a sparse graph if the remaining connected regions must each have at most four vertices? Unlike ordinary independence, this optimization allows small interacting groups. Write $\alpha_4(G)$ for the maximum cardinality of a set inducing only components of order at most four. Knauer and Ueckerdt~\cite{KU} established the general bounds
+$\frac{c}{c+k+1}\leq x_{k,c}\leq\frac{c}{c+k}$, where $x_{k,c}$ is the infimum of $\alpha_c(G)/|V(G)|$ over nonempty graphs of treewidth at most $k$. Their bounds give $1/2\le x_{3,4}\le 4/7$.
+Here we establish
+\[
+  \boxed{\quad \frac12 \le x_{3,4}\le \frac{44}{81}=0.543209\ldots\quad}
+\]
+The lower bound is the published one. We do not claim the new upper bound is sharp.
+
+\section{Construction and certificate}
+Begin with triangle $0,1,2$. Successively insert vertices $3,\ldots,80$ adjacent to the specified earlier triangles in the accompanying certificate. No other edges are inserted. The parent triples form cliques at each insertion, so the resulting graph is a 3-tree. The data are provided in machine-readable form and in the Lean source.
+Partition the vertices as $A\dot\cup C\dot\cup D$, where $A$ consists of 36 independent simplicial vertices, $C$ of 28 vertices, and $D$ of 17 vertices each adjacent to at least four members of $A$.
+
+\paragraph{Exchange.}
+Among all maximum four-clustered sets, choose one $S$ maximizing $|S\cap A|$. If $a\in A\setminus S$ has no neighbor in $S$, then adding $a$ increases the cardinality. Otherwise its selected neighbors form a clique and belong to one connected component. Replace any selected neighbor by $a$. The only component that can contain $a$ after this replacement has at most as many vertices as that old component: all selected neighbors of $a$ belong to it, and no new other component is joined. Since $A$ is independent, the removed neighbor is outside $A$. This contradicts the choice of $S$. Consequently a maximum set can be chosen to contain all of $A$.
+
+\paragraph{Upper bound.}
+With all of $A$ selected, no vertex of $D$ can be selected. A selected vertex of $D$ would lie in a component with at least four neighbors, hence at least five vertices. We need only check the subsets of $C$. The supplied certificate contains 239 forbidden extra subsets (28 pairs, 179 triples, and 32 four-sets). Each such set $F$ makes $A\cup F$ illegal. A nine-element subset of $C$ avoiding all forbidden sets does not exist: a finite search inspects legal prefixes under the hereditary forbidden-set condition, branching on selecting or omitting the next vertex; branches with insufficient remaining vertices are discarded. The exact Boolean assertion is checked in Lean. Thus eight is an upper bound on the number of additional vertices.
+
+\paragraph{Lower bound.}
+The set $A\cup\{0,3,6,15,26,38,46,56\}$ is four-clustered. Direct component-counting checks legality and cardinality 44. This proves $\alpha_4(G)=44$.
+
+\section{Independent verification}
+The independent graph-based verifier checks parent triangles, the partition, independence and simplicial neighborhoods, exclusion of $D$, and all legal extra subsets in increasing order. The counts at sizes $0,\ldots,9$ are
+\[
+1,\ 28,\ 350,\ 2405,\ 9984,\ 26030,\ 42248,\ 39426,\ 16240,\ 0.
+\]
+Every legal set of nine or more extras has a legal nine-subset, so this is final. Disjoint copies preserve the optimum fraction exactly; hence the same upper bound applies asymptotically.
+Lean 4.19.0 checks the finite graph certificate, forbidden sets, subset-search failure, and feasible witness using \texttt{native\_decide}. The exchange argument, treewidth interpretation, and graph semantics are conventional proofs. The note is not peer reviewed and does not assert priority or optimality.
+
+\begin{thebibliography}{1}
+\bibitem{KU}
+K.~Knauer and T.~Ueckerdt.
+Clustered independence and bounded treewidth.
+\emph{Electronic Journal of Combinatorics}, 33(2), 2026.
+\url{https://arxiv.org/abs/2303.13655}.
+\end{thebibliography}
+\end{document}
